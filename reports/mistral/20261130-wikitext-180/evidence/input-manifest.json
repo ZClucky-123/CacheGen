@@ -1,0 +1,3073 @@
+{
+  "source": {
+    "dataset_source": {
+      "repository": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "config": "wikitext-103-raw-v1",
+      "files": [
+        {
+          "path": "test-00000-of-00001.parquet",
+          "bytes": 732610,
+          "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+          "source_path": "wikitext-103-raw-v1/test-00000-of-00001.parquet"
+        },
+        {
+          "path": "train-00000-of-00002.parquet",
+          "bytes": 156987808,
+          "sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212",
+          "source_path": "wikitext-103-raw-v1/train-00000-of-00002.parquet"
+        },
+        {
+          "path": "train-00001-of-00002.parquet",
+          "bytes": 157088770,
+          "sha256": "ba090ac30dbf5461e8dcbdd1a1b8e6f3cf9c2c756d64f0c1220450acd514f720",
+          "source_path": "wikitext-103-raw-v1/train-00001-of-00002.parquet"
+        },
+        {
+          "path": "validation-00000-of-00001.parquet",
+          "bytes": 657209,
+          "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+          "source_path": "wikitext-103-raw-v1/validation-00000-of-00001.parquet"
+        }
+      ]
+    },
+    "source_split": "train",
+    "role": "reserved evaluation only; never calibration or parameter selection",
+    "partition": "sha256(title.strip().casefold()) as integer modulo 10 equals 0",
+    "excluded_splits": [
+      "test",
+      "validation"
+    ],
+    "counts": {
+      "train_articles": 29444,
+      "reserved_articles": 2839,
+      "excluded_duplicate_or_other_split_title": 570
+    }
+  },
+  "selection": "first 500 eligible reserved articles in source order",
+  "selected_articles": [
+    {
+      "article_id": 39,
+      "title": "Polish culture during World War II",
+      "text_sha256": "c4c8477aef755c33330695f599bfbb250b932e2444d611f52c70ddbf349bc987",
+      "article_tokens": 11130
+    },
+    {
+      "article_id": 62,
+      "title": "Joe Nathan",
+      "text_sha256": "24852d9736544e060659b838e5be116b24bdbf47680351e7a087f03b174cbeca",
+      "article_tokens": 5737
+    },
+    {
+      "article_id": 92,
+      "title": "Zhou Tong ( archer )",
+      "text_sha256": "33d7f9c7dc7072c07f62d4fa1b55b3069d003554c351becba8f82a63969a8b7e",
+      "article_tokens": 10291
+    },
+    {
+      "article_id": 153,
+      "title": "HMS Marlborough ( 1912 )",
+      "text_sha256": "343d34843d49edbeab6df0927ec2b3c1ee9d2a4e89d54dffd303e9fb5c4c4914",
+      "article_tokens": 6507
+    },
+    {
+      "article_id": 175,
+      "title": "Daydream ( Mariah Carey album )",
+      "text_sha256": "fef46f07e30de6903ac5fd62a1f719fcf1a6d1b13d58ea94712dd13b13de872f",
+      "article_tokens": 7777
+    },
+    {
+      "article_id": 195,
+      "title": "Fort Glanville Conservation Park",
+      "text_sha256": "610186876e1c414d45b709093cc47e7f04e384216228a13e564d1358992d956e",
+      "article_tokens": 10286
+    },
+    {
+      "article_id": 349,
+      "title": "Eva Per\u00f3n",
+      "text_sha256": "ec372145559e0779207dc5728cdf5216a0e6e8de6a2424a76607a1e4db966387",
+      "article_tokens": 13800
+    },
+    {
+      "article_id": 404,
+      "title": "Haifa",
+      "text_sha256": "398e4934f1a930d73d550ef8e68fb242cfb9aefb637ef34b5aabc1259bad7fb0",
+      "article_tokens": 13310
+    },
+    {
+      "article_id": 438,
+      "title": "Westminster Assembly",
+      "text_sha256": "5f14bccf5d3d989436e9638c839a4c6493d3dda331e52c954627c4ea32a7458c",
+      "article_tokens": 7609
+    },
+    {
+      "article_id": 449,
+      "title": "Magadheera",
+      "text_sha256": "6369acb0d77da571eb9656cb18b848821249b86e375a687e272b0f561d9d7b1c",
+      "article_tokens": 12736
+    },
+    {
+      "article_id": 536,
+      "title": "George Calvert , 1st Baron Baltimore",
+      "text_sha256": "d7d87b9ca9ae8dcd79cbafd5403ea4e8c53f69858a97d1a3a0f29e7d1065d89f",
+      "article_tokens": 7572
+    },
+    {
+      "article_id": 577,
+      "title": "Max Mosley",
+      "text_sha256": "96d92eee55895021a64b8d2fd6619a3bb0b51f8ac505f853b511c98f2087329d",
+      "article_tokens": 12032
+    },
+    {
+      "article_id": 628,
+      "title": "Common starling",
+      "text_sha256": "daeefa03f930c1d4970092fde9493afd408f23a3ad180f715ce5889f5b73c89c",
+      "article_tokens": 11102
+    },
+    {
+      "article_id": 641,
+      "title": "Who Wants to Be a Millionaire ( U.S. game show )",
+      "text_sha256": "7c7a117e5f5b1e9eb57d6115188edbaaaa25303768de1d8638367ee9e85c3d33",
+      "article_tokens": 14760
+    },
+    {
+      "article_id": 657,
+      "title": "Medal of Honor",
+      "text_sha256": "eeecf680856ad1bce159498ee2422a859f1b5412b7d14437afb80d92d5bc7314",
+      "article_tokens": 11245
+    },
+    {
+      "article_id": 689,
+      "title": "Clive Mantle",
+      "text_sha256": "7cc8f7d9ff0a3a018c84e862960a191aee5d072b337caad528dbf9019c4f4276",
+      "article_tokens": 5939
+    },
+    {
+      "article_id": 721,
+      "title": "Isaac Newton",
+      "text_sha256": "ee3e8ddccd7761e5b9eee0ac83b52d8a0d394d6926eb85a9dbbceba0155e944f",
+      "article_tokens": 11987
+    },
+    {
+      "article_id": 735,
+      "title": "Interstate 95 in Delaware",
+      "text_sha256": "1bb974fcec4a854ffc7337ba08967e3805a85381ef2f6fb106f26415325a5f78",
+      "article_tokens": 7239
+    },
+    {
+      "article_id": 875,
+      "title": "Social history of viruses",
+      "text_sha256": "6643b33be2124bfab96e63b4189e33911d5919400b3da58c31359c8033e7e2ae",
+      "article_tokens": 15071
+    },
+    {
+      "article_id": 879,
+      "title": "Littorio @-@ class battleship",
+      "text_sha256": "b2a3a4ceefbdbf61456abfe71127014aaa6ed6e293ae04def06559a15c813f5a",
+      "article_tokens": 7213
+    },
+    {
+      "article_id": 957,
+      "title": "Bill Brown ( cricketer )",
+      "text_sha256": "474b9d8c87d05b45e745ed3ae816f92550e3a01fd2ffa1244c55a5d6369cbece",
+      "article_tokens": 9111
+    },
+    {
+      "article_id": 966,
+      "title": "Battle of the Plains of Abraham",
+      "text_sha256": "fa428b2e3e6d73c261150b303af7f07377fb4a0b6321c293838770dcf932e49f",
+      "article_tokens": 6387
+    },
+    {
+      "article_id": 1006,
+      "title": "Dan Leno",
+      "text_sha256": "f47628f7fef2ee297988f0dec38ffa8e19f98cb053b4378f0aaf8a1dde5ba27a",
+      "article_tokens": 8735
+    },
+    {
+      "article_id": 1049,
+      "title": "Nansen 's Fram expedition",
+      "text_sha256": "ed09f28e953ecdb5c664e05906973c4620bfba8d7700d75ad2e2ac04e7f2d565",
+      "article_tokens": 10570
+    },
+    {
+      "article_id": 1081,
+      "title": "Ra.One",
+      "text_sha256": "145b736cb0abc3e6adcb814270f281abc104875dc434a512db15db2bbe98c59f",
+      "article_tokens": 9061
+    },
+    {
+      "article_id": 1089,
+      "title": "Metabolism",
+      "text_sha256": "cf923063310cc9ced60818ec7db211f54e6d05e6933e060037884420fde5ef32",
+      "article_tokens": 9978
+    },
+    {
+      "article_id": 1090,
+      "title": "Bangla Desh ( song )",
+      "text_sha256": "5afc4f6403259f4157039b35106321621cb0f774b945d83c3ac0fcbaea57790f",
+      "article_tokens": 6158
+    },
+    {
+      "article_id": 1114,
+      "title": "4 Minutes",
+      "text_sha256": "3f2a3280b30c2b08a4dd77dfa3a648539eceb12f32788eec4e70d1993fd93745",
+      "article_tokens": 6150
+    },
+    {
+      "article_id": 1115,
+      "title": "Greed ( film )",
+      "text_sha256": "7ae924103b9d1349d0bf92aca179361d9407ad9f8718d92ff11ad7b5c6b87bc4",
+      "article_tokens": 13709
+    },
+    {
+      "article_id": 1189,
+      "title": "Murali Kartik",
+      "text_sha256": "c77de1a7ceac932c56de5f9842823938e294291ea8023426bfd064be42521ba9",
+      "article_tokens": 10292
+    },
+    {
+      "article_id": 1194,
+      "title": "Forbes Field",
+      "text_sha256": "d171eda5a662683732579ba96854b9b78006e333235773722df21f785f9e414c",
+      "article_tokens": 7443
+    },
+    {
+      "article_id": 1196,
+      "title": "Steve Fossett",
+      "text_sha256": "4f57e6375882c0e423651bd2e1508a0638a960e70972c68c29d22c11947f38ba",
+      "article_tokens": 10792
+    },
+    {
+      "article_id": 1298,
+      "title": "Flag of Japan",
+      "text_sha256": "50eb4aa31fddf7b8b2510be72e71b2e0aadd5ab86566d6442a209a932b369bd2",
+      "article_tokens": 8833
+    },
+    {
+      "article_id": 1308,
+      "title": "Nonviolent Communication",
+      "text_sha256": "1852d224e29b46e0801571d22115eebb1178a98901d3071678481142a65e03d2",
+      "article_tokens": 6986
+    },
+    {
+      "article_id": 1421,
+      "title": "Mari , Syria",
+      "text_sha256": "69fb7abf6260fec17d6dbc815943265253eb0eb1f3976aaf83da8cf87fe0a8a6",
+      "article_tokens": 7161
+    },
+    {
+      "article_id": 1524,
+      "title": "Milutin Boji\u0107",
+      "text_sha256": "c9e254d7b37dd0b1d62d09641b363a07023cba1d599ef5ddc1b1204e046b3bdc",
+      "article_tokens": 5899
+    },
+    {
+      "article_id": 1568,
+      "title": "Burton v. United States",
+      "text_sha256": "71d9449bd31c7885512ec1cdd489286c5145cb51ab5915d3f07694482a0d5dc3",
+      "article_tokens": 7287
+    },
+    {
+      "article_id": 1570,
+      "title": "River Don Navigation",
+      "text_sha256": "62a08d5f452bf5fb645664ef6e377daca4df0cb5d53c9046a390ab537537151d",
+      "article_tokens": 11268
+    },
+    {
+      "article_id": 1574,
+      "title": "1988 Winter Olympics",
+      "text_sha256": "39e85f8ca1ce280ca9c9575db2c0009cfaeb92c8d1d527db9c4cbd312df6c7a0",
+      "article_tokens": 6501
+    },
+    {
+      "article_id": 1612,
+      "title": "British Aerospace Sea Harrier",
+      "text_sha256": "a64057e65dee39e2da8b4b0bf6c7f87ed4bd3626f928c755ce6076acf3ba4c0d",
+      "article_tokens": 6608
+    },
+    {
+      "article_id": 1727,
+      "title": "Connor ( Angel )",
+      "text_sha256": "6e5a83405fd6305eab9a91ab0fe49a30c0cc8c4745746aaa3f627c5dd85b3f17",
+      "article_tokens": 8377
+    },
+    {
+      "article_id": 1802,
+      "title": "Fasci Siciliani",
+      "text_sha256": "8e3800c001243d6585be8f6cdcaad844c4b01af324faf38d9dd9c49dbfc3b2e5",
+      "article_tokens": 6809
+    },
+    {
+      "article_id": 1825,
+      "title": "James VI and I",
+      "text_sha256": "6f46b3e6efac24287b9bbfa61d147310f008501a69e27030eeafbc95b7709d04",
+      "article_tokens": 11051
+    },
+    {
+      "article_id": 1884,
+      "title": "Olivia Shakespear",
+      "text_sha256": "b6d6b606a9838ff7a0b4b1aa961a65b3c5d35668aee20dddf55eb90459bd46dc",
+      "article_tokens": 7359
+    },
+    {
+      "article_id": 1979,
+      "title": "California condor",
+      "text_sha256": "05b41288a5b1042108e69d57a38f5589974b162a6bd533b5addfae58b4dd225b",
+      "article_tokens": 6041
+    },
+    {
+      "article_id": 2008,
+      "title": "Robin Olds",
+      "text_sha256": "3ba51f1d0aa65662bf7a1fecab65c333363d4e0eb4db39d1861cc8584a3b4f62",
+      "article_tokens": 10595
+    },
+    {
+      "article_id": 2014,
+      "title": "Music of Barbados",
+      "text_sha256": "065463833c9d932a20db06eddc83f7120a4bd307500995c2fe315d12f204c336",
+      "article_tokens": 6675
+    },
+    {
+      "article_id": 2075,
+      "title": "The Garden of Words",
+      "text_sha256": "75ba63f789d8c2e8f441cda64cbea0c164fa3eeee3dadd133ac2c87803012b05",
+      "article_tokens": 9307
+    },
+    {
+      "article_id": 2088,
+      "title": "F.E.A.R.",
+      "text_sha256": "0439923efcd0b5a4305d8dba52255f7894bc2c9b4da0a532e04497d5424cb714",
+      "article_tokens": 5756
+    },
+    {
+      "article_id": 2110,
+      "title": "Non @-@ constituency Member of Parliament",
+      "text_sha256": "cb4fad9b1636c1bade58201e1f1d1a1578aece965784e9039c8c62b89b98fdd4",
+      "article_tokens": 6021
+    },
+    {
+      "article_id": 2158,
+      "title": "Boys Don 't Cry ( film )",
+      "text_sha256": "b5897620e8bf4b92ba3d46f9f3974865ffb966f9759c188ea2e9dcc961bdada2",
+      "article_tokens": 12604
+    },
+    {
+      "article_id": 2177,
+      "title": "Loring Air Force Base",
+      "text_sha256": "3570eaf1792978b36598c120005c594f69e58f06a3d688c339f4452a34df61f6",
+      "article_tokens": 13053
+    },
+    {
+      "article_id": 2186,
+      "title": "Uniforms of the Confederate States military forces",
+      "text_sha256": "79827f06e0c75a609ee4730f3c23f186bd46081d17c1f15d281be1094e8812b4",
+      "article_tokens": 6917
+    },
+    {
+      "article_id": 2204,
+      "title": "CAC / PAC JF @-@ 17 Thunder",
+      "text_sha256": "4aac669cc66d6b9f06ebc8a3155788cc31a07a0277864574a6f31d068ca33db7",
+      "article_tokens": 12424
+    },
+    {
+      "article_id": 2219,
+      "title": "Steve Irwin",
+      "text_sha256": "5b9675fe6b55bea4bf3dd70f3642321a592fbf589949e99e5183b582b658625e",
+      "article_tokens": 6193
+    },
+    {
+      "article_id": 2246,
+      "title": "Louis Nolan",
+      "text_sha256": "3b6f1028c3b0d98a3afb377305626443a905cde4672255125a2707cf2a9e6543",
+      "article_tokens": 6110
+    },
+    {
+      "article_id": 2250,
+      "title": "McKinsey & Company",
+      "text_sha256": "8b371ae1f1291af1a9ee1d929515e6d322a09894a9d878f1842ee6e0255538eb",
+      "article_tokens": 7905
+    },
+    {
+      "article_id": 2272,
+      "title": "Henry Rollins",
+      "text_sha256": "43ef44160e1f5fc292279c27175632375577e330576dc894951605c4f8446cb3",
+      "article_tokens": 9088
+    },
+    {
+      "article_id": 2335,
+      "title": "Katrina Kaif",
+      "text_sha256": "18a4a9eef01ce45b79f2f3c3b1a16f093d9efbb1f5a93ec2207de69d903caa79",
+      "article_tokens": 7045
+    },
+    {
+      "article_id": 2564,
+      "title": "Military service of Ian Smith",
+      "text_sha256": "6392e9823b321738b16ed59af6bf10cb1d7ad368c2717fe5ab60faaeae2f2267",
+      "article_tokens": 5725
+    },
+    {
+      "article_id": 2615,
+      "title": "Abyssal plain",
+      "text_sha256": "76cdec5f22638ddb6feac7b3fce6b17bcd420c8d0ecfcfabfb975561e4de9cc2",
+      "article_tokens": 7704
+    },
+    {
+      "article_id": 2617,
+      "title": "Gwen Stefani",
+      "text_sha256": "130fa4624e142373cbafbc0baba5926d92bc269964e920e00621ef35eef845c7",
+      "article_tokens": 7331
+    },
+    {
+      "article_id": 2621,
+      "title": "West Virginia Mountaineers football",
+      "text_sha256": "59e123661f5607680039f0478a27254826a4ce67d62a624fd51dae9677504045",
+      "article_tokens": 18259
+    },
+    {
+      "article_id": 2638,
+      "title": "Poole",
+      "text_sha256": "765970f7745f5024e733dcd68d7605bd4691a9095321ca6e2881e10e50ec59df",
+      "article_tokens": 11575
+    },
+    {
+      "article_id": 2652,
+      "title": "Delrina",
+      "text_sha256": "65b610c7200aa8625e8f3b0ae5c2d5b5077bf8085274e6421cfba221bd72a1a2",
+      "article_tokens": 9247
+    },
+    {
+      "article_id": 2663,
+      "title": "Periodic table",
+      "text_sha256": "ffb62601bffed755e0f5bb099d82d88b109df1275fe84751d9fb2ef0a6a40d8d",
+      "article_tokens": 11723
+    },
+    {
+      "article_id": 2740,
+      "title": "History of paleontology",
+      "text_sha256": "4cadb0b11af7d35ab31ea8be680f8b289f9f0639f8d086168c1b748826fe2ab1",
+      "article_tokens": 8405
+    },
+    {
+      "article_id": 2752,
+      "title": "Green Day",
+      "text_sha256": "cbfaf4b07f76905a52b0bd75b09a4b6146bd10fd5eff67f38059f65a91103f10",
+      "article_tokens": 8082
+    },
+    {
+      "article_id": 2825,
+      "title": "Vasa ( ship )",
+      "text_sha256": "ce6a52c5f5655bf2615adc9094cfd0d52260f0838f3c9e42c03251c816209627",
+      "article_tokens": 12792
+    },
+    {
+      "article_id": 2845,
+      "title": "Bath Abbey",
+      "text_sha256": "fd51b73aa125a6e2884e2bee57ef069522794ed1f284203cb82d30000f340939",
+      "article_tokens": 5706
+    },
+    {
+      "article_id": 2911,
+      "title": "Christ lag in Todes Banden , BWV 4",
+      "text_sha256": "11d00a3501b93a751696e1b5cacf5ad290f485535648014f8c64244cad22c359",
+      "article_tokens": 6803
+    },
+    {
+      "article_id": 2912,
+      "title": "11th New York Infantry",
+      "text_sha256": "f559ad5938f5d3e37f9616c6e698981f1e28927e42d74141fa25078c036b5a27",
+      "article_tokens": 5947
+    },
+    {
+      "article_id": 3029,
+      "title": "Battle of Waterloo",
+      "text_sha256": "43f62afdd0b9fa3c25bf942342a5ca1fc765735ac8708304390a60f7b1b0b166",
+      "article_tokens": 21223
+    },
+    {
+      "article_id": 3124,
+      "title": "70th Infantry Division ( United Kingdom )",
+      "text_sha256": "f956284ba57365a9443ccec2c24d0cd706ac88470b51ac511c3c5b089f8a5198",
+      "article_tokens": 7890
+    },
+    {
+      "article_id": 3172,
+      "title": "U.S. Route 23 in Michigan",
+      "text_sha256": "70602944a0a346f45950a86e2c6034f92418d1999c8e74411a0e6f7c9fc7af87",
+      "article_tokens": 7910
+    },
+    {
+      "article_id": 3196,
+      "title": "Ganesha",
+      "text_sha256": "aea1031385778b0238ada37d6e0306aa4a123eb09f2d1c021707aa298795ce92",
+      "article_tokens": 10698
+    },
+    {
+      "article_id": 3197,
+      "title": "Trade route",
+      "text_sha256": "e6b1e08492f4c67a71a72328f8a331b7de77d68775895c774d32283b86295be6",
+      "article_tokens": 7577
+    },
+    {
+      "article_id": 3455,
+      "title": "Titanfall",
+      "text_sha256": "bfa45adde601e4e3255b825abf69bfd33ecb1ecba8d5941e2258e000bc8edd7a",
+      "article_tokens": 7376
+    },
+    {
+      "article_id": 3490,
+      "title": "George W. Bush",
+      "text_sha256": "0ed49ddc37508a703aad5053e479a808fdd639ec04759455abf76e0e0c7d9e44",
+      "article_tokens": 20916
+    },
+    {
+      "article_id": 3492,
+      "title": "Solar power",
+      "text_sha256": "bd255dd293db59c505ad9c180af0bfdfc65d92e3d6b60c7bcb2d37b234b3e7b7",
+      "article_tokens": 10076
+    },
+    {
+      "article_id": 3536,
+      "title": "Confessions ( Usher album )",
+      "text_sha256": "6406669e52271a29bdf057eb752b53f19f472940e13dfe98025cbd72e3c6bf83",
+      "article_tokens": 6392
+    },
+    {
+      "article_id": 3570,
+      "title": "HMS Indefatigable ( R10 )",
+      "text_sha256": "f3aef52c1b39a92e207db3a14cdeb7162b018de5731cb0a2f761992593febf03",
+      "article_tokens": 6835
+    },
+    {
+      "article_id": 3646,
+      "title": "Erin McLeod",
+      "text_sha256": "deef060a6efbd6acf85d85a51b36ca247cb6de12cb21a04e973cee4a317a0e96",
+      "article_tokens": 12021
+    },
+    {
+      "article_id": 3705,
+      "title": "Rape during the Bangladesh Liberation War",
+      "text_sha256": "828b2ac477c40fce8945a498ef4d3c0ce31480491c4fbe305475278f476c5575",
+      "article_tokens": 6001
+    },
+    {
+      "article_id": 3775,
+      "title": "StarCraft",
+      "text_sha256": "d1b8dffe191d7dc1f2d1ea109606575a8733c266c21e0fd50237ad871be0c660",
+      "article_tokens": 8193
+    },
+    {
+      "article_id": 3796,
+      "title": "Apt Pupil ( film )",
+      "text_sha256": "ee5bec046bef43ce3178891be4ac7d63b4dfbde7b3a3a6c7a779a6a465dbc200",
+      "article_tokens": 7127
+    },
+    {
+      "article_id": 3828,
+      "title": "Circumcision",
+      "text_sha256": "a807b9c21ff2fef30cbcbd6c1383e2e68edb2479e94f66545e163ea556620cf6",
+      "article_tokens": 11591
+    },
+    {
+      "article_id": 3845,
+      "title": "Antananarivo",
+      "text_sha256": "05ab660702fbd97113f6ab16be88f1e4e578e32c72c08cae0221df7fd524e6f8",
+      "article_tokens": 11739
+    },
+    {
+      "article_id": 3850,
+      "title": "Airbus A380",
+      "text_sha256": "69bca427084af1d872d32632db615f8b9a344e2331a932dec78e33cb6b98bf11",
+      "article_tokens": 14980
+    },
+    {
+      "article_id": 3989,
+      "title": "The Jungle Book ( 1967 film )",
+      "text_sha256": "94478f3e1279b08f9b062fa0ddf85606196450b8835c9cf7ba3387da90d32067",
+      "article_tokens": 5832
+    },
+    {
+      "article_id": 4020,
+      "title": "John Conroy",
+      "text_sha256": "c8db0e4a15e46a8a695aea86696d3b1b63bb8fe55737acb9121101ce2fc33e46",
+      "article_tokens": 5866
+    },
+    {
+      "article_id": 4041,
+      "title": "Norman conquest of England",
+      "text_sha256": "15ade4319fe9b75db1f71932e44dbd67dad53e871aef28f7eccf7ec2426308ff",
+      "article_tokens": 8797
+    },
+    {
+      "article_id": 4094,
+      "title": "B\u00e9la H. B\u00e1n\u00e1thy",
+      "text_sha256": "0f7212662944dc59dd514c5f295cde877234e917b8fef8aa2a4f4d256aca0ba6",
+      "article_tokens": 8519
+    },
+    {
+      "article_id": 4099,
+      "title": "Ashley Tisdale",
+      "text_sha256": "3be4f79ffef1cae7f67ecdc942e471bbce376db3ae183d8f89731fc9789a31db",
+      "article_tokens": 6482
+    },
+    {
+      "article_id": 4173,
+      "title": "Venus",
+      "text_sha256": "56a1c11d01714217f3252dcdb09fe44be07286eb54b665cb9b19a756e3a28dd2",
+      "article_tokens": 9482
+    },
+    {
+      "article_id": 4320,
+      "title": "Sherman Minton",
+      "text_sha256": "bcf7bb238d3a22582c0982d2d3c7f0494e4ead5e5a1eec9b0c2f49844a659445",
+      "article_tokens": 10594
+    },
+    {
+      "article_id": 4321,
+      "title": "Tom Crean ( explorer )",
+      "text_sha256": "cc07638d7e81be935e5e7d132e012b8fe8ab811515a425ab122ec8d7f1baa5c0",
+      "article_tokens": 5661
+    },
+    {
+      "article_id": 4328,
+      "title": "Proteasome",
+      "text_sha256": "3829260bd680949bb16e0a1ec829aaf8c20ec7fecb0171dfd350077bf71075ae",
+      "article_tokens": 10615
+    },
+    {
+      "article_id": 4353,
+      "title": "OPEC",
+      "text_sha256": "8359b946d4858cb23d1211bc8f56ca9324fa3e064fe8fbee92866986bd1f7ab7",
+      "article_tokens": 7792
+    },
+    {
+      "article_id": 4396,
+      "title": "History of the New York Giants",
+      "text_sha256": "85b221cf64b968ad4ca84ee21a1f6d5defbd5b9646828cc18019a3c85fd803d6",
+      "article_tokens": 15467
+    },
+    {
+      "article_id": 4411,
+      "title": "Hebron Church ( Intermont , West Virginia )",
+      "text_sha256": "e053d2fc710468bb2ee5c888287bdf2c4b83628bde05ee5917c89e3749db1fd9",
+      "article_tokens": 5815
+    },
+    {
+      "article_id": 4453,
+      "title": "James Garrard",
+      "text_sha256": "926b5444d8472eb20eb2875bf57449a243b0d9abc0bbbc09eb33846cb538370f",
+      "article_tokens": 7959
+    },
+    {
+      "article_id": 4501,
+      "title": "1998 Gator Bowl",
+      "text_sha256": "11fdaea0e36476e678e0f46ea190f1d46831bd28693700a50e6342ee53eb48a0",
+      "article_tokens": 10961
+    },
+    {
+      "article_id": 4505,
+      "title": "Arrest and assassination of Ngo Dinh Diem",
+      "text_sha256": "2ec4c9dedf5a03b9960d14f0498d2451f0627b1b53efc42494258bff01d16b96",
+      "article_tokens": 9484
+    },
+    {
+      "article_id": 4614,
+      "title": "Wall Street : Money Never Sleeps",
+      "text_sha256": "05657b5ff9856d1babbcae24bba6922277b605c8e4bc874728f040d7134ae12f",
+      "article_tokens": 8188
+    },
+    {
+      "article_id": 4629,
+      "title": "William Gibson",
+      "text_sha256": "3cbb3257c93a2e73dea48c07292b29f4b0b4f51d9e624b6d865c87c34ae7e9cc",
+      "article_tokens": 10287
+    },
+    {
+      "article_id": 4818,
+      "title": "Ottawa Senators ( original )",
+      "text_sha256": "18d1171eec3412e99d63a8198639b9e187585e85cc89813f2320082a4f99e45f",
+      "article_tokens": 17970
+    },
+    {
+      "article_id": 4859,
+      "title": "Mitochondrion",
+      "text_sha256": "55dd9bcb3c7aaa1c62f471fa5255993c0f3dce2dffb47875d022808f2c8c176b",
+      "article_tokens": 13678
+    },
+    {
+      "article_id": 4980,
+      "title": "Lobatus gigas",
+      "text_sha256": "ade4985f5f95e5404eb769891d1d291490b4591850e5af46aa1c72a7fe53449a",
+      "article_tokens": 6763
+    },
+    {
+      "article_id": 4982,
+      "title": "1991 Atlantic hurricane season",
+      "text_sha256": "b0069fb80ee1dbbba68c19a7b6a0f82f3fd1e771d0a92e5c4738a8f0d630ee9f",
+      "article_tokens": 6135
+    },
+    {
+      "article_id": 5076,
+      "title": "Blackford County , Indiana",
+      "text_sha256": "efd13505d46d0ecb43433579a9b21d2add0667b373f26008e3be91cbbc36b1e2",
+      "article_tokens": 10240
+    },
+    {
+      "article_id": 5094,
+      "title": "Leonardo da Vinci",
+      "text_sha256": "423eca585fda8d567b4c13d112f8b4d2be25e3a37cd5665c346de570e4679342",
+      "article_tokens": 12503
+    },
+    {
+      "article_id": 5105,
+      "title": "Femme Fatale Tour",
+      "text_sha256": "3f7155f1b03a306e964a64a18f3ff2e9fed44906b881f2a72199427a3160435a",
+      "article_tokens": 6781
+    },
+    {
+      "article_id": 5236,
+      "title": "Battle of San Domingo",
+      "text_sha256": "bc4761ac9424ff09ce3a2784dbb55204d507722ff506e1d6136bd4bfadc2a0f6",
+      "article_tokens": 6055
+    },
+    {
+      "article_id": 5261,
+      "title": "Insane Clown Posse",
+      "text_sha256": "da69a3beb8d1867ee458b3f68173d07c3c858c798c549e272a16a4acd6d3ad7d",
+      "article_tokens": 16442
+    },
+    {
+      "article_id": 5318,
+      "title": "Skyfall",
+      "text_sha256": "e57e012409b07ae719ada9ceec44f17c418dd01c960f412c8088057460cdb57d",
+      "article_tokens": 8350
+    },
+    {
+      "article_id": 5351,
+      "title": "Farthest South",
+      "text_sha256": "391c311df37e8823d76c0b6453bf62ba7500fcef85044994c33c3022120dc257",
+      "article_tokens": 7537
+    },
+    {
+      "article_id": 5356,
+      "title": "Silver Reef , Utah",
+      "text_sha256": "3e62d56e783aad46bcee9679212c943c4d7bb806231018360f1d234447b2070e",
+      "article_tokens": 5752
+    },
+    {
+      "article_id": 5366,
+      "title": "1998 \u2013 99 South @-@ West Indian Ocean cyclone season",
+      "text_sha256": "5f9871891c2a074aaee2a7e9e9053860052d091be11d767705e12a28cdf6adec",
+      "article_tokens": 6378
+    },
+    {
+      "article_id": 5435,
+      "title": "Spotted hyena",
+      "text_sha256": "484d884a5635f60433b09493e979b56e9d291acd91321cd14d13959fb077b658",
+      "article_tokens": 17326
+    },
+    {
+      "article_id": 5495,
+      "title": "Super Mario Bros.",
+      "text_sha256": "7911b57e34219495f5669d956754b51324509ab51c4739a55b976c688969552a",
+      "article_tokens": 7246
+    },
+    {
+      "article_id": 5524,
+      "title": "Asthma",
+      "text_sha256": "606482c65ee99efc917855a12d29c021e9641c5f05ca1bd592fee4df9a8d088e",
+      "article_tokens": 8374
+    },
+    {
+      "article_id": 5583,
+      "title": "Paul McCartney",
+      "text_sha256": "66077634e05a057c9d62f5b40d58a0a9ae77cf4b6e7581112b4bf964a68c5c44",
+      "article_tokens": 21421
+    },
+    {
+      "article_id": 5594,
+      "title": "Indian Head cent",
+      "text_sha256": "2d437cba24b8f947c78bcd41a637719447efbbe5c280af2f0d4f1c8d6182cbe9",
+      "article_tokens": 7119
+    },
+    {
+      "article_id": 5733,
+      "title": "Ralph Vary Chamberlin",
+      "text_sha256": "1ef23814ab450301b50d0069df06173a7910f7eb553ace48c26120a45e8e7da4",
+      "article_tokens": 7302
+    },
+    {
+      "article_id": 5750,
+      "title": "Back to Basics ( Christina Aguilera album )",
+      "text_sha256": "f5ace5a6843233d6df7c9b90ebb6e84459c8e71cd3ada8146eb8876992a64e72",
+      "article_tokens": 6023
+    },
+    {
+      "article_id": 5778,
+      "title": "John Morrison ( wrestler )",
+      "text_sha256": "b4cb2cc70769659ba2e7011a7b8ac483cd8cf6b5c2da2bda7a9e10768f42860c",
+      "article_tokens": 9416
+    },
+    {
+      "article_id": 5834,
+      "title": "Louis XVIII of France",
+      "text_sha256": "eb3997f542dda9706ff08b934b17246104fcc98793cf87708f23bae7b7fc70c6",
+      "article_tokens": 10350
+    },
+    {
+      "article_id": 5854,
+      "title": "Jennifer 's Body",
+      "text_sha256": "07e1942d86f202c7d3d53657c58016874b486a9b73e534f8fc834914823ec93b",
+      "article_tokens": 11152
+    },
+    {
+      "article_id": 5936,
+      "title": "Elliott Smith",
+      "text_sha256": "7ae743f163eb70c20035211e5f39f9c9d72c73faf4f5fd02474be95e271046cf",
+      "article_tokens": 10639
+    },
+    {
+      "article_id": 5994,
+      "title": "Confessions on a Dance Floor",
+      "text_sha256": "94350fd0d9ef70ce5b27ac53f0b0dda0d8c874d232a33031775fdd18257913ef",
+      "article_tokens": 7025
+    },
+    {
+      "article_id": 6024,
+      "title": "Wind",
+      "text_sha256": "265bb576a0ad0860e335aa19c93679ca8d84f84c236102df20bce4193cb14924",
+      "article_tokens": 10747
+    },
+    {
+      "article_id": 6032,
+      "title": "Assassination of Archduke Franz Ferdinand of Austria",
+      "text_sha256": "6be40f8ea33974cc291e77e182b38f728cb87c32210647568f1d1ec61ef9d4a8",
+      "article_tokens": 12263
+    },
+    {
+      "article_id": 6190,
+      "title": "Pather Panchali",
+      "text_sha256": "c364ef2310f18dddf4f23d7cf091a6037e8cdcc53eef2294fe97ca6d7ed82492",
+      "article_tokens": 7929
+    },
+    {
+      "article_id": 6203,
+      "title": "James Whale",
+      "text_sha256": "9e1b247d84b5328eb0678cd4343dce7147ca6892605a6302f087343c33cd797e",
+      "article_tokens": 7691
+    },
+    {
+      "article_id": 6223,
+      "title": "Richard Montgomery",
+      "text_sha256": "2e726d2e887cff91ef536b806df7885397afc26c8d59676962fcb78a51c91ab7",
+      "article_tokens": 9888
+    },
+    {
+      "article_id": 6225,
+      "title": "Palmyra",
+      "text_sha256": "f9572bffa097ffbe0f7a990c74a31fae0f9100eeb49fe7728c4b9dc973ce7384",
+      "article_tokens": 16428
+    },
+    {
+      "article_id": 6272,
+      "title": "Battle of Warsaw ( 1831 )",
+      "text_sha256": "38b4f9a4ccfb5691e4f8b711d6c247275ea7809845af02c2eadee80826fae034",
+      "article_tokens": 17894
+    },
+    {
+      "article_id": 6348,
+      "title": "Catherine de ' Medici",
+      "text_sha256": "25620af5b3dd92b6ed2d9eb0f0152be9d950d2db53329640e5f6a839f52c2506",
+      "article_tokens": 12989
+    },
+    {
+      "article_id": 6350,
+      "title": "Battles of Saratoga",
+      "text_sha256": "5d553425bbb099065d3b2035c96e48982fd9f3faf0f4b437ffe70ab569c78753",
+      "article_tokens": 7206
+    },
+    {
+      "article_id": 6438,
+      "title": "Operation Epsom",
+      "text_sha256": "6a7b5bc41074cf875250a970d36b4e5b8effda3b8345a897672a1836066be85f",
+      "article_tokens": 11763
+    },
+    {
+      "article_id": 6481,
+      "title": "Ludlow Castle",
+      "text_sha256": "bcd07a57961f142bb4044cc74e01d10b3735520cc40bdab13096dec0c39bcb73",
+      "article_tokens": 11672
+    },
+    {
+      "article_id": 6550,
+      "title": "Agneepath ( 2012 film )",
+      "text_sha256": "e5e8dfc643a6e9635ce84a70b2f1d6f551a657c70ec0a02107b989ceb27ae7f7",
+      "article_tokens": 8180
+    },
+    {
+      "article_id": 6565,
+      "title": "Crohn 's disease",
+      "text_sha256": "ee77deec855f1b578ff7e8415d864822067119a5748adc02e4fabf0c70f25bb3",
+      "article_tokens": 10398
+    },
+    {
+      "article_id": 6616,
+      "title": "French cuisine",
+      "text_sha256": "02d2422f4ae19cbf056c253264cd3ffc3fd3ea889ca86ae02ab6dbff21839cec",
+      "article_tokens": 10299
+    },
+    {
+      "article_id": 6642,
+      "title": "Tom Clancy 's Splinter Cell : Blacklist",
+      "text_sha256": "b5b46d8e95ce0faf656826703a141d4b89f8f09823a685702120f6e899e5ea15",
+      "article_tokens": 5735
+    },
+    {
+      "article_id": 6691,
+      "title": "Battle of Lang Vei",
+      "text_sha256": "a41e09796b9ecc1b14ae042affc5f967baebe2c78a256f694cb9877283a6af67",
+      "article_tokens": 6288
+    },
+    {
+      "article_id": 6721,
+      "title": "High @-@ level radioactive waste management",
+      "text_sha256": "5d7df7ea04a0226ba58fd0a6ca0ac0a3aed9add7e03fadb52739f99eace979be",
+      "article_tokens": 7906
+    },
+    {
+      "article_id": 6734,
+      "title": "Age of Empires II",
+      "text_sha256": "a99f7e275b0105dd9bdf0f9c152f0ef39d38afa8e56f515bb63b43aad773249e",
+      "article_tokens": 5833
+    },
+    {
+      "article_id": 6814,
+      "title": "Stephen Strasburg",
+      "text_sha256": "565817f430ec226a5245f49cc163f4355067d991831340aac4c93de1e999ca87",
+      "article_tokens": 5761
+    },
+    {
+      "article_id": 6821,
+      "title": "Economy of the Song dynasty",
+      "text_sha256": "166ff10f2eb3fa62e6b4dbcbd20cbeb5f44cb469ab52e3a122115ff574cf8683",
+      "article_tokens": 9351
+    },
+    {
+      "article_id": 6830,
+      "title": "Gray mouse lemur",
+      "text_sha256": "764e9bdef760e7ca447db07bca0f8dcc3e9879aa25a11542ad1e395c32888c65",
+      "article_tokens": 8047
+    },
+    {
+      "article_id": 6875,
+      "title": "Puerto Rico at the 2008 Summer Olympics",
+      "text_sha256": "3273f5681c71deb11a9b22633bba7a8dc1e0a2b8771cb1552f2742f94f658f32",
+      "article_tokens": 8134
+    },
+    {
+      "article_id": 6902,
+      "title": "History of the Montreal Canadiens",
+      "text_sha256": "492450a4049e4addd447379c4931a07f8dd6c2d73543cd478a4391dc3878ea42",
+      "article_tokens": 13127
+    },
+    {
+      "article_id": 6903,
+      "title": "Tell Brak",
+      "text_sha256": "427ce28ab4622a660b4dd3ab19f39f7690ed05afe1486be34dff039a5ca89316",
+      "article_tokens": 6171
+    },
+    {
+      "article_id": 6945,
+      "title": "David Irving",
+      "text_sha256": "c17fe982e082970119a39006f289a38c9db27be4a9ba42bd8998f3fe706281ab",
+      "article_tokens": 15946
+    },
+    {
+      "article_id": 6984,
+      "title": "Jacqui McQueen",
+      "text_sha256": "db1bddb22ba49914373ab44a322d7be17b9b250385eff377b524700fa9c9359b",
+      "article_tokens": 7792
+    },
+    {
+      "article_id": 7022,
+      "title": "Lindenwood University",
+      "text_sha256": "6f19985c64adfb882cf71518e4f6c15412bf931ea462013c076ad94010a55b3e",
+      "article_tokens": 10329
+    },
+    {
+      "article_id": 7050,
+      "title": "Walking Liberty half dollar",
+      "text_sha256": "3d47767d1152e2e12b7809927513ff4c0ca45991a283933ff4bd25a52ec34bae",
+      "article_tokens": 7387
+    },
+    {
+      "article_id": 7059,
+      "title": "History of the Houston Rockets",
+      "text_sha256": "314065fbec45df573b11718f7d4786409634a2570b0a213e710d6418c76e0d9d",
+      "article_tokens": 10422
+    },
+    {
+      "article_id": 7076,
+      "title": "Scouting",
+      "text_sha256": "343fd864d87519825b23ecbc4c483068c4aec5acf5336c646f6fd0835f87fc1c",
+      "article_tokens": 8445
+    },
+    {
+      "article_id": 7078,
+      "title": "Ernst Lindemann",
+      "text_sha256": "4d9e111db87b6e66f3fe0cb2734c7b7935ba3682666cfb3e1df57d46a2d054c2",
+      "article_tokens": 9967
+    },
+    {
+      "article_id": 7079,
+      "title": "Kingdom Hearts 3D : Dream Drop Distance",
+      "text_sha256": "06c97a1006c255f6b61212a153088afd4994517cc1801bb7971fe61900438dbf",
+      "article_tokens": 6082
+    },
+    {
+      "article_id": 7165,
+      "title": "Constantine II of Scotland",
+      "text_sha256": "7b39e1167d2bf2dcb6d5df11a98a1261540a18a64351c492eca7367f1389bb24",
+      "article_tokens": 6709
+    },
+    {
+      "article_id": 7168,
+      "title": "Bed\u0159ich Smetana",
+      "text_sha256": "3367bfe5516e97d44ebba1e06274fe1983211ed1b50c75437a9b448e3e0367f9",
+      "article_tokens": 12624
+    },
+    {
+      "article_id": 7191,
+      "title": "Batman Forever",
+      "text_sha256": "70a8a0fa631ed39c61a8d32a6d94da007ac43f048e3f8b408dcc9b1efd0cc6d9",
+      "article_tokens": 7066
+    },
+    {
+      "article_id": 7241,
+      "title": "Neville Chamberlain",
+      "text_sha256": "f61468320a776d8ac3afac54884b27c3ee1988ffe54b185497ba49caaea92ae7",
+      "article_tokens": 17824
+    },
+    {
+      "article_id": 7297,
+      "title": "Batman : Arkham Origins",
+      "text_sha256": "44142e1f3138b5ca1e8bb4c0278ebb2fffb4d348e06ca8bae580172baa4508ed",
+      "article_tokens": 10562
+    },
+    {
+      "article_id": 7336,
+      "title": "Prism ( Katy Perry album )",
+      "text_sha256": "b66196b3a01065ee2f88db8bc01efd56a0294511136b33ebfc20070b3b12ced8",
+      "article_tokens": 6146
+    },
+    {
+      "article_id": 7411,
+      "title": "Waddesdon Bequest",
+      "text_sha256": "2e344ea8ba29a1fe3cabe97091a21f89fb8f8161f584145c37a2b12914aeeb23",
+      "article_tokens": 7719
+    },
+    {
+      "article_id": 7413,
+      "title": "Chronic obstructive pulmonary disease",
+      "text_sha256": "195b8146cbbe7f3f70a2004458a6cdc742a3fe2ba8f5b85ebe9daaf64e235d78",
+      "article_tokens": 9262
+    },
+    {
+      "article_id": 7437,
+      "title": "Neil Armstrong",
+      "text_sha256": "3899bd30249db6bd04593fc8df2ae5cb8d7676033ab66ad5d34c4f47207105ba",
+      "article_tokens": 14360
+    },
+    {
+      "article_id": 7454,
+      "title": "Jake Long",
+      "text_sha256": "64307a2ca3ee669719a4dc60952086cfb66d84f5a9723d983f23ec8a6aa6c0e0",
+      "article_tokens": 5906
+    },
+    {
+      "article_id": 7469,
+      "title": "Ketuanan Melayu",
+      "text_sha256": "4d0dad1501314b223ae323822806c2b0b17212d4dc9bab38a375fe6c34734234",
+      "article_tokens": 23660
+    },
+    {
+      "article_id": 7557,
+      "title": "To Kill a Mockingbird",
+      "text_sha256": "b449720a467b0d1145cf3703fabef3d21612ecfaa3c41adcea1e207f893133de",
+      "article_tokens": 13634
+    },
+    {
+      "article_id": 7642,
+      "title": "Uncle Tom 's Cabin",
+      "text_sha256": "cfc254f6c9b6bb875c2a1729eda9f2840b53eabd26e446ef256442aa055c561a",
+      "article_tokens": 10964
+    },
+    {
+      "article_id": 7646,
+      "title": "Living in the Material World",
+      "text_sha256": "fac926e248096c8e7602ab607bc0c5b89226126750db45c01e8dd67ed958184d",
+      "article_tokens": 8918
+    },
+    {
+      "article_id": 7674,
+      "title": "10th Battalion ( Australia )",
+      "text_sha256": "072f93067d8025526cf515f3850ef00b8c13c5db5dd752d409226a99fe457b15",
+      "article_tokens": 6179
+    },
+    {
+      "article_id": 7690,
+      "title": "American Sign Language",
+      "text_sha256": "6400880704a98376a93281e227750947ad0f7049b47f1c8df11ab845d5547b3d",
+      "article_tokens": 6731
+    },
+    {
+      "article_id": 7709,
+      "title": "Invincible @-@ class battlecruiser",
+      "text_sha256": "bcd82fecb9580b8221699eeb2e8ee282fec3d2d7001824bf2316f7b0bf75ea66",
+      "article_tokens": 10623
+    },
+    {
+      "article_id": 7737,
+      "title": "Breaking Benjamin",
+      "text_sha256": "6aa99b393442fe105aab21c34392d14d8a5eb5d75421400e2789eba449f48c50",
+      "article_tokens": 7358
+    },
+    {
+      "article_id": 7848,
+      "title": "Dinosaur",
+      "text_sha256": "f527dad1e2fd0bcae108908719d5dd80a1af0f2dd75647f662be3a5e4918fce7",
+      "article_tokens": 19208
+    },
+    {
+      "article_id": 7872,
+      "title": "English cricket team in Bangladesh in 2009 \u2013 10",
+      "text_sha256": "1e77a89f567995bd167cef2630881e7ed9159271d924a28fb6900332d22dbc4c",
+      "article_tokens": 5677
+    },
+    {
+      "article_id": 7914,
+      "title": "Till the World Ends",
+      "text_sha256": "4bc872943e283e8cb872a7f08a6a62ead4d2159ebc391b5fd5cee42ef7dc34e1",
+      "article_tokens": 8264
+    },
+    {
+      "article_id": 7915,
+      "title": "Resident Evil 5",
+      "text_sha256": "315a5ab34a821c587e5a5fcfb93049e2f2a2b044d3886c3cdf803091801f3109",
+      "article_tokens": 6316
+    },
+    {
+      "article_id": 7936,
+      "title": "Kingdom of the Isles",
+      "text_sha256": "a888264c97547ed7b9acf11d65e5979dee9011cb861cf9263729f9f05899e1bd",
+      "article_tokens": 7191
+    },
+    {
+      "article_id": 7955,
+      "title": "22nd Regiment Massachusetts Volunteer Infantry",
+      "text_sha256": "85f298def8e8b7d5e867cad2f855f4c1a4e30fa04eed4f61bf85b001b0f9d86c",
+      "article_tokens": 8001
+    },
+    {
+      "article_id": 7999,
+      "title": "Patrick Moore",
+      "text_sha256": "1c55afeda14bafa6855a69f0e1b85d7de6a9a8ac1eb53fd6ff474eff100bcce1",
+      "article_tokens": 6058
+    },
+    {
+      "article_id": 8025,
+      "title": "Ernest Hemingway",
+      "text_sha256": "977718514646b9b0ce7773670aca8ee2df468b39e06849c4ef47dc5c4439a63d",
+      "article_tokens": 14175
+    },
+    {
+      "article_id": 8040,
+      "title": "Jonathan Belcher",
+      "text_sha256": "c2bff6cac3d79fcb65e84bd2b0fe6c6705c9b90bdb0c80fca54f641d3c61e8f3",
+      "article_tokens": 6769
+    },
+    {
+      "article_id": 8043,
+      "title": "Ruff",
+      "text_sha256": "be36ec02cd76d90af560397a655b14a79326106b8355fc019c66605ef8d90838",
+      "article_tokens": 7279
+    },
+    {
+      "article_id": 8048,
+      "title": "Asperger syndrome",
+      "text_sha256": "742ff6d54849df9b32e98f1c9e85cd72858d12540e684efd9b6682b5e9cb0a5b",
+      "article_tokens": 8395
+    },
+    {
+      "article_id": 8067,
+      "title": "Salt March",
+      "text_sha256": "a0ca94219a3d8a58a97173b3451c91beb2e584b1477861f78f67eee821ba7a50",
+      "article_tokens": 7141
+    },
+    {
+      "article_id": 8117,
+      "title": "12 Years a Slave ( film )",
+      "text_sha256": "88deed8201c1aa25e6bde3a35d808bd03b8abd96ca03e50a500bd6c160a24e26",
+      "article_tokens": 7004
+    },
+    {
+      "article_id": 8150,
+      "title": "1979 Tampa Bay Buccaneers season",
+      "text_sha256": "e1f495935d5484bd74feb8ccdf7e15596fcc43f441575ea9dd4a2f861ca851d9",
+      "article_tokens": 7058
+    },
+    {
+      "article_id": 8173,
+      "title": "Koli Point action",
+      "text_sha256": "024ab5cc87a4694a8e2fb63416ac4eec9c0d83acb400343e9a4e15eab66ad5c0",
+      "article_tokens": 5961
+    },
+    {
+      "article_id": 8180,
+      "title": "Whitechapel murders",
+      "text_sha256": "f31e7d60ae431d70443d4cea870d3ee71b40e8176612b649744d4aea5b61d099",
+      "article_tokens": 6840
+    },
+    {
+      "article_id": 8193,
+      "title": "1928 Okeechobee hurricane",
+      "text_sha256": "89b451624051929670305872d7b52cc48121e630678dd54ec1c9a0d45fdbbc61",
+      "article_tokens": 8796
+    },
+    {
+      "article_id": 8196,
+      "title": "Rang De Basanti",
+      "text_sha256": "475f84f73f341257369a0ba2e5a3708b8619415b76572bb8313dd59254a326bf",
+      "article_tokens": 8420
+    },
+    {
+      "article_id": 8213,
+      "title": "History of Poland during the Piast dynasty",
+      "text_sha256": "8e90ef26b3c056fa37385556122e6234285673f467f394160a7f34e7338183d1",
+      "article_tokens": 9349
+    },
+    {
+      "article_id": 8237,
+      "title": "Jon Scheyer",
+      "text_sha256": "d697b1e113bce2300f68e175f5b6ea9fdd01ac3e4247e3093bb90b0e2c4a2e4c",
+      "article_tokens": 8875
+    },
+    {
+      "article_id": 8263,
+      "title": "Persona 2 : Innocent Sin",
+      "text_sha256": "cd7e457245a17ef0f030378a7684c50af7b62e5d10cf30bff619ff666aa08bbf",
+      "article_tokens": 5927
+    },
+    {
+      "article_id": 8266,
+      "title": "Metroid Prime",
+      "text_sha256": "f2033299dabcf82f8b02ce324a8ddeaeb72138d206da232b1db1971d7933ccb9",
+      "article_tokens": 5778
+    },
+    {
+      "article_id": 8278,
+      "title": "The Fifth Element",
+      "text_sha256": "09c315dbce1cdb256f1016ff06c344e47a5c6c008c00a8163a0618306bf07a50",
+      "article_tokens": 7353
+    },
+    {
+      "article_id": 8303,
+      "title": "James I of Scotland",
+      "text_sha256": "896862b3cff21a1107143b62eb5759b93f58ce4ffd8d2957793c6c96674f52bc",
+      "article_tokens": 11458
+    },
+    {
+      "article_id": 8304,
+      "title": "PlayStation",
+      "text_sha256": "4fd0fb1aa5600a762851ab6b060aac92a36a16d893aa4cf05423abc09ccb29c5",
+      "article_tokens": 13138
+    },
+    {
+      "article_id": 8308,
+      "title": "Old Trafford",
+      "text_sha256": "d72c87c2445ba88e6b5630c78b81e70ee8b12321d65cbdf29e8da9938ab8f85b",
+      "article_tokens": 10498
+    },
+    {
+      "article_id": 8357,
+      "title": "Rembrandt",
+      "text_sha256": "7757fbc02dd3cc407727b6dec2f3c8c606103d516c64e7b3c761c42e24a02f22",
+      "article_tokens": 9183
+    },
+    {
+      "article_id": 8389,
+      "title": "Lives of the Most Eminent Literary and Scientific Men",
+      "text_sha256": "660a32988fc922d03bd839a423d26e8754a662bf4382af8a271ca7edf4fe66ed",
+      "article_tokens": 6861
+    },
+    {
+      "article_id": 8425,
+      "title": "Abe Waddington",
+      "text_sha256": "bf39951b65131c46c5d8233dad90932b698ca711a778cdb608dc5007eb121879",
+      "article_tokens": 5632
+    },
+    {
+      "article_id": 8454,
+      "title": "Tang dynasty",
+      "text_sha256": "2cd8abca33e791d9470b585b7896d635757f717ceea5d7420871fd7379693a52",
+      "article_tokens": 23482
+    },
+    {
+      "article_id": 8464,
+      "title": "Happy Chandler",
+      "text_sha256": "11f8f16779540c85cdb2490a725c41978d9499e05201a43b2e0196eb201acc4b",
+      "article_tokens": 14353
+    },
+    {
+      "article_id": 8517,
+      "title": "Franklin Peale",
+      "text_sha256": "0294b3dccd0a9d135d3334b5b9a6a00a00ee335568de33d84caa54d0a0e79605",
+      "article_tokens": 11389
+    },
+    {
+      "article_id": 8527,
+      "title": "Macedonia ( terminology )",
+      "text_sha256": "633c56ad76ca9b333a63468946f605d20fa2e5bfa3f3848c98e47eb92041df6d",
+      "article_tokens": 9818
+    },
+    {
+      "article_id": 8547,
+      "title": "Planned Parenthood",
+      "text_sha256": "b77ff7dbeece9804df16c2ce1983cd25fdc808d97a780e687b748c74212c7564",
+      "article_tokens": 6965
+    },
+    {
+      "article_id": 8566,
+      "title": "Lurgan",
+      "text_sha256": "0ccdcb35e7d5fb0c30050accc08def94c017eaeeb9d37ed75cf81358a2f30b24",
+      "article_tokens": 10009
+    },
+    {
+      "article_id": 8572,
+      "title": "Rudolf Wolters",
+      "text_sha256": "f13e2b972219c687bc518dcf17d2a8c31e20e2c052593cea0c3485c956da8bd4",
+      "article_tokens": 7881
+    },
+    {
+      "article_id": 8645,
+      "title": "Evanescence ( Evanescence album )",
+      "text_sha256": "63adcbfc4d93891e5100c7384af7c5eed2a47d205c7bc5b99b302cd3ec53a492",
+      "article_tokens": 6350
+    },
+    {
+      "article_id": 8670,
+      "title": "Uttar Pradesh",
+      "text_sha256": "b2cfa14666e9cbe1bf7d7e155e6df4fedb14c5ea22b6f860c28123bcd35a112f",
+      "article_tokens": 13403
+    },
+    {
+      "article_id": 8744,
+      "title": "Operation Uranus",
+      "text_sha256": "7dd7df408c553bc23cc27189c04e0508b88caa9e52b1e5aae3007ff6f85b0078",
+      "article_tokens": 6666
+    },
+    {
+      "article_id": 8782,
+      "title": "Shen Kuo",
+      "text_sha256": "2f70eb4b18a4c8f4d03cc01eb957cd5a91377e690a888081083dd55c8e1404f0",
+      "article_tokens": 14899
+    },
+    {
+      "article_id": 8831,
+      "title": "Order of the Arrow",
+      "text_sha256": "d3678fb4b6fec17e40f048b2280654cb0443f2e716c268abc6e30ff3e84bd1a2",
+      "article_tokens": 5880
+    },
+    {
+      "article_id": 8919,
+      "title": "Ken Livingstone",
+      "text_sha256": "db61ec04771bdc6ae8acbc71e89a77726b02c3b28f71a35d94bbcc4cf77e41ff",
+      "article_tokens": 21094
+    },
+    {
+      "article_id": 8934,
+      "title": "Agharta ( album )",
+      "text_sha256": "cae6572c9ac8ac39fe5ed5a9a242d2ced0a337cc558b9ec8e2b048a90eb53b2b",
+      "article_tokens": 8438
+    },
+    {
+      "article_id": 9015,
+      "title": "John Stossel",
+      "text_sha256": "c2a1a434453b6b4f4734607ab5ca3ae1d780d7fc5335dc55fceb5f95081035f6",
+      "article_tokens": 6451
+    },
+    {
+      "article_id": 9055,
+      "title": "Jovan Vladimir",
+      "text_sha256": "7b51ef696c57c803d3746057aa36b20a6275d0d62c3de14dae0ce82e247aaf39",
+      "article_tokens": 10053
+    },
+    {
+      "article_id": 9084,
+      "title": "First Crusade",
+      "text_sha256": "345d9a9624d9ee174a1f75a28fcae45fadbb9df349185976fff38850e7eb5509",
+      "article_tokens": 12725
+    },
+    {
+      "article_id": 9096,
+      "title": "Kanae Yamamoto ( artist )",
+      "text_sha256": "5fa4aac97bc6cc378de0372bc545a2f419c15b394093129ed966887449d2d943",
+      "article_tokens": 6725
+    },
+    {
+      "article_id": 9129,
+      "title": "David A. Johnston",
+      "text_sha256": "2c03cedf1cd01b3f2ab2b0efc65596cb80cc532bd7fc022b0bdbb9ef022acbf0",
+      "article_tokens": 7893
+    },
+    {
+      "article_id": 9147,
+      "title": "Spinosaurus",
+      "text_sha256": "3b0701f35cbae4283baa8e7735862724425ae50357987a61920c21497287e8f1",
+      "article_tokens": 8530
+    },
+    {
+      "article_id": 9182,
+      "title": "Greco @-@ Persian Wars",
+      "text_sha256": "3718dc80b0912260dca4d9d45b91ffb0a8e34568f8a5ea2142115cca3ce86077",
+      "article_tokens": 15292
+    },
+    {
+      "article_id": 9185,
+      "title": "Hurricane Bonnie ( 1998 )",
+      "text_sha256": "6ca79a772aac47b82051afb563a3f1125e97fcfcd356c8f1ebffe02f3d09b287",
+      "article_tokens": 6175
+    },
+    {
+      "article_id": 9195,
+      "title": "Evan Turner",
+      "text_sha256": "ae0185fd1e80f4d3941a65634ee723308cf51f9a29ab86d9ddb3bc5ad9fed3f3",
+      "article_tokens": 6627
+    },
+    {
+      "article_id": 9339,
+      "title": "Australian magpie",
+      "text_sha256": "1049032b5dae6eab62b4f22970e47953f69c035a352495b473ab35b5f6183839",
+      "article_tokens": 7309
+    },
+    {
+      "article_id": 9369,
+      "title": "Blink @-@ 182",
+      "text_sha256": "b4152d80eebae4be4d8de74c3e2d6f55ccee100cb03a06bb8d5121d352b4291f",
+      "article_tokens": 8609
+    },
+    {
+      "article_id": 9415,
+      "title": "Battle of Belgium",
+      "text_sha256": "3d2ecb732510fd2c41324f1b2307a38a27d36bcb8d9084e83d70b885a46496f1",
+      "article_tokens": 20150
+    },
+    {
+      "article_id": 9440,
+      "title": "Alprazolam",
+      "text_sha256": "2fa701080c6b88f8c4b2724de26701111c782d2504489454e6ec2514dd11bf4e",
+      "article_tokens": 6705
+    },
+    {
+      "article_id": 9478,
+      "title": "Battle of Ettlingen",
+      "text_sha256": "70facc1ec2be79cd0384dc4b45938ab9eaef04d2f5d37e5db33b9173a2b5fa8f",
+      "article_tokens": 6996
+    },
+    {
+      "article_id": 9480,
+      "title": "Metroid : Other M",
+      "text_sha256": "c788a925106f3c4cea374926304a856d29aee73bc71103a429620f5c3f3b06b9",
+      "article_tokens": 7191
+    },
+    {
+      "article_id": 9502,
+      "title": "Phallic architecture",
+      "text_sha256": "2e9d0d098e7d588646a4a6b1d69b035294517da53f2dded38ba74b362118ddde",
+      "article_tokens": 8323
+    },
+    {
+      "article_id": 9528,
+      "title": "USS Nevada ( BB @-@ 36 )",
+      "text_sha256": "bfa9aafd4b425335f5be9d19daff8b424b62427828d90a0d0f7d341f0a3301a0",
+      "article_tokens": 6614
+    },
+    {
+      "article_id": 9626,
+      "title": "John Bauer ( illustrator )",
+      "text_sha256": "30b5e08344d8cbcea4f874ce3d2d464f642d473b37288d5fda9083eaeeb4b2a0",
+      "article_tokens": 7681
+    },
+    {
+      "article_id": 9769,
+      "title": "Randall Flagg",
+      "text_sha256": "91fabf8fd491a3567aa702d2ff028794af2476fc299c3fdd39260eb20aa74b73",
+      "article_tokens": 6753
+    },
+    {
+      "article_id": 9939,
+      "title": "Iowa @-@ class battleship",
+      "text_sha256": "f8abd13db55d1133f704b3a1161f76faaf54ccc4c3aa07b3825fd85af09e0568",
+      "article_tokens": 15088
+    },
+    {
+      "article_id": 10014,
+      "title": "Al @-@ Rahba",
+      "text_sha256": "ec3885db49bb25338f1282c2af01c87c056358e640d944e304f6534fd9cd0b4c",
+      "article_tokens": 7623
+    },
+    {
+      "article_id": 10046,
+      "title": "David Villa",
+      "text_sha256": "2109bef5e70bf47910543d837e95031581231bf5fa27ad1adc4879842ee20e35",
+      "article_tokens": 13041
+    },
+    {
+      "article_id": 10110,
+      "title": "Douglas Bruce",
+      "text_sha256": "9c09bc5806f5ecdc8235068528e1410f2dd86616e65c67ddf5ac86528353dc5d",
+      "article_tokens": 7171
+    },
+    {
+      "article_id": 10174,
+      "title": "History of Lithuania ( 1219 \u2013 95 )",
+      "text_sha256": "e1ff0c72f52c5302ced5792335b31631566cb6609fa5a1dbcda2f9b3e6997040",
+      "article_tokens": 6117
+    },
+    {
+      "article_id": 10181,
+      "title": "Rudolf Hess",
+      "text_sha256": "9545f12bf395a0fcdd2a6a318698bafb37debdd40f4bab591636fc2d61e6cc79",
+      "article_tokens": 10371
+    },
+    {
+      "article_id": 10213,
+      "title": "X @-@ 10 Graphite Reactor",
+      "text_sha256": "a4db6343a7f5e66f7d1e1ec00fb8aea1ede24974d475f829c181c732cf41119e",
+      "article_tokens": 6466
+    },
+    {
+      "article_id": 10221,
+      "title": "Saw ( 2004 film )",
+      "text_sha256": "5d8f2521814f0b6f5da6675b50bb44ebecef7b86de0deac37f2fc1988e154fea",
+      "article_tokens": 6547
+    },
+    {
+      "article_id": 10237,
+      "title": "Histoire Naturelle",
+      "text_sha256": "74e7131c14d197a8105a3a6477f4ab50eff097b0f0454c20ac5c2a96cd7b5597",
+      "article_tokens": 6125
+    },
+    {
+      "article_id": 10313,
+      "title": "Petrified Forest National Park",
+      "text_sha256": "b28beacb8707ab3398cac697034608dd64d494374b08555f68cce8fc0707b1d3",
+      "article_tokens": 8093
+    },
+    {
+      "article_id": 10322,
+      "title": "Sweetheart of the Rodeo",
+      "text_sha256": "d714b66f588c9ed9bf88d4adeb3be7a6399bcbf938d03ec40395017766effc7a",
+      "article_tokens": 6806
+    },
+    {
+      "article_id": 10355,
+      "title": "Pneumothorax",
+      "text_sha256": "a1628b697d4fda33d0054499c7dd1c9829f4d45687f4d03fd9b24d3ee8ff07d7",
+      "article_tokens": 7743
+    },
+    {
+      "article_id": 10402,
+      "title": "Lockheed C @-@ 130 Hercules in Australian service",
+      "text_sha256": "5274a8d33f6e1c37d77ac6bc503d5728da9481b9dd45a862dae9a6bc8cd18ade",
+      "article_tokens": 9172
+    },
+    {
+      "article_id": 10419,
+      "title": "Hypertension",
+      "text_sha256": "2e3fa950e85e49bd656a59dd4c409e14057584157229a785a7c7b038eb6f5951",
+      "article_tokens": 7701
+    },
+    {
+      "article_id": 10475,
+      "title": "Muslim conquest of Sicily",
+      "text_sha256": "96fd592720b133cb433c033f45ea6c50794a3abc10941fea602c19651a1e0c7d",
+      "article_tokens": 11384
+    },
+    {
+      "article_id": 10485,
+      "title": "Courageous @-@ class aircraft carrier",
+      "text_sha256": "088c18f5e906ad00557ddc9a54e593dd591edcc11bd1cc5efd8b569d887f1499",
+      "article_tokens": 9978
+    },
+    {
+      "article_id": 10530,
+      "title": "Outer Hebrides",
+      "text_sha256": "be2e03e09908f36de04e6e1a2481d614f0f8e9d600e2b4996b9ea7d3294ab1ba",
+      "article_tokens": 9614
+    },
+    {
+      "article_id": 10540,
+      "title": "Oxford United F.C.",
+      "text_sha256": "04a95e947644c3cade40ae23be04931a4febc5f2217a4880ebf34bbd1078cf04",
+      "article_tokens": 9513
+    },
+    {
+      "article_id": 10570,
+      "title": "South Jordan , Utah",
+      "text_sha256": "d244ceb4eb1639391ec8e51d15500c27bb18810f971e2f640964a07179ef98d7",
+      "article_tokens": 6491
+    },
+    {
+      "article_id": 10600,
+      "title": "Aberdaron",
+      "text_sha256": "20b8462f8dcdcb3dc39c8d6a84103ca9aa767519d72c92e8cd7fb69bbcdd59bb",
+      "article_tokens": 14492
+    },
+    {
+      "article_id": 10653,
+      "title": "Badajoz",
+      "text_sha256": "605176b03788d3a56dfd0d7652a9c4d66a441b0c51fb227df4b442f3bc7d31d5",
+      "article_tokens": 12025
+    },
+    {
+      "article_id": 10693,
+      "title": "Louis Riel ( comics )",
+      "text_sha256": "46ebb7c819a076f69261229abb3227779c9285372b0102c0c9eb84d60a6f917a",
+      "article_tokens": 6598
+    },
+    {
+      "article_id": 10701,
+      "title": "Toronto Raptors",
+      "text_sha256": "401bdf89db6dbb3e60b6c357dd61431ad4bbfdcc3de12ec4cf99ad8624036480",
+      "article_tokens": 14300
+    },
+    {
+      "article_id": 10796,
+      "title": "Stanley Cup",
+      "text_sha256": "4750228aae009412f1c05a6b5c12f2199739b78acb05638307b72ee34b9ba045",
+      "article_tokens": 9046
+    },
+    {
+      "article_id": 10797,
+      "title": "Secret ( Madonna song )",
+      "text_sha256": "c33f45e1c2429d058a11dffac18ea9cb1dabc3604e77a502eb6f9bd0961e12c8",
+      "article_tokens": 7217
+    },
+    {
+      "article_id": 10833,
+      "title": "Magic : The Gathering",
+      "text_sha256": "62f93bb44048412621a4c3a9e144049bbbb57866d8f40848e3bb7c1fc4914ecc",
+      "article_tokens": 12557
+    },
+    {
+      "article_id": 10868,
+      "title": "First Persian invasion of Greece",
+      "text_sha256": "791a4206dfb702ffb6e9f96da7cecbfdc3e2bf1cd7d84f94a9e1410a6e6dc7d9",
+      "article_tokens": 7572
+    },
+    {
+      "article_id": 10929,
+      "title": "Edward VIII",
+      "text_sha256": "b48ae23763583dd183469a80cbb7fee819661df5e68c9b509400613cf255446b",
+      "article_tokens": 10343
+    },
+    {
+      "article_id": 10958,
+      "title": "Romanticism in Scotland",
+      "text_sha256": "575ef6f4ff72d9101a27fed3ea8c7e692ec8965b073faca55dbe39d9e8d07047",
+      "article_tokens": 9231
+    },
+    {
+      "article_id": 10962,
+      "title": "Leslie Morshead",
+      "text_sha256": "f2c32f75bf7b9a51ab0681b36b63f9fd5d29decb1dca5264d6926262eb439dce",
+      "article_tokens": 7716
+    },
+    {
+      "article_id": 11024,
+      "title": "Cordelia Chase",
+      "text_sha256": "d559215e7e19329d458415d5073f77924108ff8f7b4c09de530e03e0b165d44e",
+      "article_tokens": 8041
+    },
+    {
+      "article_id": 11066,
+      "title": "Peter Jennings",
+      "text_sha256": "9695a484e8b8bdce4b139246479d79cf959fc349abd53cbff7b11c585e08107c",
+      "article_tokens": 9318
+    },
+    {
+      "article_id": 11085,
+      "title": "Malaysia Airlines Flight 370",
+      "text_sha256": "8cb1b1996d8038a2102f4242304dd19e91d5ae6ada51dc0e13b439174cbf00e2",
+      "article_tokens": 20187
+    },
+    {
+      "article_id": 11113,
+      "title": "Battle of Wanat",
+      "text_sha256": "69361607f6e06e44cc99918650d16efb368ff9ccde26563802c97fe00923c06b",
+      "article_tokens": 5936
+    },
+    {
+      "article_id": 11146,
+      "title": "Ralph Bakshi",
+      "text_sha256": "0e4832d3eb864027ad4f20355297243e474472003e96d1ff6d35e231d265e616",
+      "article_tokens": 14271
+    },
+    {
+      "article_id": 11191,
+      "title": "The Human Centipede ( First Sequence )",
+      "text_sha256": "475da9b1f0cd64f192c961bce6654943a60979955d4959cd14c4ffa408dfa1b1",
+      "article_tokens": 6678
+    },
+    {
+      "article_id": 11215,
+      "title": "Kulintang",
+      "text_sha256": "d5bd22c9f8ead425b7c4e1afdebbc91a2064de1c5e4a041a780793b380160e58",
+      "article_tokens": 6743
+    },
+    {
+      "article_id": 11275,
+      "title": "Mary McLeod Bethune",
+      "text_sha256": "9cb9a53b89760551172432c47155ca43832886d542e5118600e82eb2e5d3008a",
+      "article_tokens": 6501
+    },
+    {
+      "article_id": 11316,
+      "title": "Metric system",
+      "text_sha256": "46807d6a986c0b0986f9b5231c6c2c042bbd17909521e5d925dd66ef4c59b9a6",
+      "article_tokens": 9354
+    },
+    {
+      "article_id": 11361,
+      "title": "Mortal Kombat ( 2011 video game )",
+      "text_sha256": "a87ba173085dfa7dae0d234923d7c091a856cee4b0fc967d40c58fa6e810f68f",
+      "article_tokens": 7011
+    },
+    {
+      "article_id": 11373,
+      "title": "United States Battleship Division Nine ( World War I )",
+      "text_sha256": "c3b051350b3b982d792f5d0b0d16ff00868887e9e70920b38038947538c4e7a1",
+      "article_tokens": 8848
+    },
+    {
+      "article_id": 11379,
+      "title": "Gol Transportes A\u00e9reos Flight 1907",
+      "text_sha256": "15de423963deb82472cc5339bb0178d6825eb7614f8af5f86d7c018465ead4d5",
+      "article_tokens": 7976
+    },
+    {
+      "article_id": 11401,
+      "title": "Windows 10",
+      "text_sha256": "4e61b985dfc9653de643471e4f0f028687af90ea1b3d17a27cc0bdbf8a912a28",
+      "article_tokens": 13856
+    },
+    {
+      "article_id": 11402,
+      "title": "Sugar Ray Robinson",
+      "text_sha256": "16318bc214bae71965b7f63a66abec803bfe5786ec93353745d24eda7af9e8b7",
+      "article_tokens": 7619
+    },
+    {
+      "article_id": 11435,
+      "title": "American kestrel",
+      "text_sha256": "f0eede78f3fe54fd1b4d0cf511a7d2204783c3b690c5387c89ee6e164dc90e1d",
+      "article_tokens": 7214
+    },
+    {
+      "article_id": 11487,
+      "title": "Sam Loxton",
+      "text_sha256": "1d607cbb51d587291008a59882a9bd0b3d43cdfc15dcd174c2b0d77791bc437a",
+      "article_tokens": 14041
+    },
+    {
+      "article_id": 11505,
+      "title": "Benedict Arnold",
+      "text_sha256": "98de004080defa9afd3ff7c5738510687bd603ccd1cb34f6de48690dcb7a009a",
+      "article_tokens": 10741
+    },
+    {
+      "article_id": 11516,
+      "title": "Ronald Reagan",
+      "text_sha256": "246bb1f66bedd2945097dda0b699e96f7c21a73bdc12e39cdcd67e763b436d1d",
+      "article_tokens": 22920
+    },
+    {
+      "article_id": 11521,
+      "title": "Falun Gong outside mainland China",
+      "text_sha256": "93f74031b03dde22fd651087ed5aa58e3d0c2cd33c100fed7d372d7daa2c91f4",
+      "article_tokens": 10263
+    },
+    {
+      "article_id": 11555,
+      "title": "Alanya",
+      "text_sha256": "9c025d3a94312b6884ea63bc07971678b23a17a6abecf465d1a1670ce5160ccb",
+      "article_tokens": 8060
+    },
+    {
+      "article_id": 11557,
+      "title": "Maya stelae",
+      "text_sha256": "70488d06d5efd31a42ebe21ae503f88aa4ec9650b412ffd78323eba8d6d2e3f7",
+      "article_tokens": 9349
+    },
+    {
+      "article_id": 11598,
+      "title": "Yarralumla , Australian Capital Territory",
+      "text_sha256": "391e8642426ad38d9440afaa77b9699e4cd1876347099a5810d534dcdd773779",
+      "article_tokens": 5763
+    },
+    {
+      "article_id": 11685,
+      "title": "John Adair",
+      "text_sha256": "ef29160a76c4d144c6960ce72c7e8c75b2c3fad25ebccc8beaf87471f205a417",
+      "article_tokens": 6794
+    },
+    {
+      "article_id": 11718,
+      "title": "Siege of Dubrovnik",
+      "text_sha256": "ab39a8972cde8234175652685e6b5110a6d2c622abce7c3d63d63d746ab42d0c",
+      "article_tokens": 9968
+    },
+    {
+      "article_id": 11823,
+      "title": "Gary Cooper",
+      "text_sha256": "c8a1bed239ed2ec11c70f3e86fe9279ac0a76664cda78ae8950a74d6093ed7a4",
+      "article_tokens": 16527
+    },
+    {
+      "article_id": 11882,
+      "title": "Definition of planet",
+      "text_sha256": "bbcbbc431c84cbc306820d260a75c26257a4e7e0f82693770a013634ada1aa4b",
+      "article_tokens": 9532
+    },
+    {
+      "article_id": 11901,
+      "title": "Who 's That Girl ( 1987 film )",
+      "text_sha256": "f859d2856588104e3e3466cdac102e7938cb929a0e9996884bf90805092a9d61",
+      "article_tokens": 6540
+    },
+    {
+      "article_id": 11929,
+      "title": "The Fame",
+      "text_sha256": "762a386e3507b6c49048167d97111c8e48155bf79e8d5eb9a677c01cc7f2daab",
+      "article_tokens": 5644
+    },
+    {
+      "article_id": 12001,
+      "title": "Wilhelm Steinitz",
+      "text_sha256": "f3e6f227f5ef5ba9e50f61d7326199e26babcb160b4aea64cb600cd7d5fd124a",
+      "article_tokens": 9206
+    },
+    {
+      "article_id": 12032,
+      "title": "Chicago Pile @-@ 1",
+      "text_sha256": "38a3330144646bf1ac5282a04e1b103420ef1a8fe19289fcabbf924071bd746b",
+      "article_tokens": 8032
+    },
+    {
+      "article_id": 12065,
+      "title": "Bali Nine",
+      "text_sha256": "11b142db8d3ff488388f09394a5464d9f3cf03ef8dfdb75c7d8633d3b2e582b2",
+      "article_tokens": 6815
+    },
+    {
+      "article_id": 12121,
+      "title": "Cerebellum",
+      "text_sha256": "60fdd73f91cb81ccd50bb3192b9c17fd1637599853383b4356a8f1e4d44f9e5a",
+      "article_tokens": 12433
+    },
+    {
+      "article_id": 12156,
+      "title": "Society of the Song dynasty",
+      "text_sha256": "e6f1c3e5ff9627da4f27c552391d8d7028162ca60fe6c76fd4b76fdcc02dfc40",
+      "article_tokens": 21306
+    },
+    {
+      "article_id": 12165,
+      "title": "Jos\u00e9 Sarria",
+      "text_sha256": "7c45b7a4f153d6da30905db603afe2a10aa80fadd063cdbb8fb2347a9897f7ab",
+      "article_tokens": 6170
+    },
+    {
+      "article_id": 12183,
+      "title": "Greenlandic language",
+      "text_sha256": "14cdf462fde61049b16ec2176626d9f9e7cc2e635b531385c13aaa47e350877c",
+      "article_tokens": 12965
+    },
+    {
+      "article_id": 12187,
+      "title": "Mollusca",
+      "text_sha256": "b2e47ff70f07d55b69a9458c6abab31bd1667c455acbc2cd6900ee572e1b47b6",
+      "article_tokens": 9284
+    },
+    {
+      "article_id": 12188,
+      "title": "Baldur 's Gate II : Shadows of Amn",
+      "text_sha256": "972304486fbefd6d2b74313d4051a5343181e7330436eb4e78cb630caf85f88c",
+      "article_tokens": 7697
+    },
+    {
+      "article_id": 12200,
+      "title": "Quantum of Solace",
+      "text_sha256": "4c3b3ff7c49c90f6abc8f599fa45e9af9521724e759bc0932f5ae09044280374",
+      "article_tokens": 11692
+    },
+    {
+      "article_id": 12298,
+      "title": "Radcliffe , Greater Manchester",
+      "text_sha256": "66ce88a6a5f4e0c886734f03afdf2f8ed645aef26c0fbb1f826997f1a9cb5b77",
+      "article_tokens": 11544
+    },
+    {
+      "article_id": 12396,
+      "title": "Ann Romney",
+      "text_sha256": "e5fcc6d56dc99acf689a44426d87e95a4f55e24f1f3b1008b8ccc7acc7b4933b",
+      "article_tokens": 6303
+    },
+    {
+      "article_id": 12433,
+      "title": "Congregation Beth Elohim",
+      "text_sha256": "bd3e1251a375aca3cb413fa7f5892d4169726c6a79952dd355e7e5f9c24ff8c2",
+      "article_tokens": 7147
+    },
+    {
+      "article_id": 12463,
+      "title": "King Kong ( 2005 film )",
+      "text_sha256": "3d6dcbef935126dd87dff3a0efd9fcbecacf8d804494ce4b50e2d57093a74c32",
+      "article_tokens": 6283
+    },
+    {
+      "article_id": 12473,
+      "title": "Red River Trails",
+      "text_sha256": "abd523d4a07ad033f36362e3528406bab84b973d108033581233e7a31537a4eb",
+      "article_tokens": 6978
+    },
+    {
+      "article_id": 12510,
+      "title": "White stork",
+      "text_sha256": "70167dab23cb2f592856bdaeb2708c7ca77247a2dec1ff31888861d5aabc38cf",
+      "article_tokens": 10350
+    },
+    {
+      "article_id": 12527,
+      "title": "Mongolian language",
+      "text_sha256": "4133a322e4c22f29e2b81d2e9a22f96b897a45d189ec068cc5a9607b3c48c9a4",
+      "article_tokens": 12090
+    },
+    {
+      "article_id": 12544,
+      "title": "Caesium",
+      "text_sha256": "c04642558f945a8c5986a5ea71e96e493b7bb25b8a74b9652d4dbe52fe03b284",
+      "article_tokens": 9778
+    },
+    {
+      "article_id": 12646,
+      "title": "2010 Singapore Grand Prix",
+      "text_sha256": "ea0bdcdc8b0cbdb5d3a533c09158fef1d2156ed4d861b69ba096a6be23469498",
+      "article_tokens": 7704
+    },
+    {
+      "article_id": 12655,
+      "title": "Lockheed Martin F @-@ 22 Raptor",
+      "text_sha256": "79d9d7911da96256bd0f4f314d5ad28937681da92a8e02e7cdfb004f88acc47d",
+      "article_tokens": 15239
+    },
+    {
+      "article_id": 12690,
+      "title": "History of the Australian Capital Territory",
+      "text_sha256": "80dfdc2807d6318e762a675a4d7a35741467eb24cfae1a168b934ace27935639",
+      "article_tokens": 12629
+    },
+    {
+      "article_id": 12748,
+      "title": "Margaret Bondfield",
+      "text_sha256": "d7712d907827511bcea84302b21becfe72c58191b9045d03adadde3cfb2fc6b2",
+      "article_tokens": 9489
+    },
+    {
+      "article_id": 12770,
+      "title": "Armament of the Iowa @-@ class battleship",
+      "text_sha256": "b73eeaa40b4a8cba464489f2c22c2ba35dc3f5658b3e3b1c5c364967798a6749",
+      "article_tokens": 10686
+    },
+    {
+      "article_id": 12887,
+      "title": "Great Western Railway",
+      "text_sha256": "1acc74b8524f2e114709b6f466746080bb87c85f6722e0471cff987b175709d3",
+      "article_tokens": 12897
+    },
+    {
+      "article_id": 12927,
+      "title": "Poultry",
+      "text_sha256": "a59848841038d2dd73c97631c03cec57a308b8c45daaef3d1255e499fd551fdc",
+      "article_tokens": 7007
+    },
+    {
+      "article_id": 12962,
+      "title": "Irish phonology",
+      "text_sha256": "c4d09ffa30d6046a67d21cf60f27c23d33408ed2cfa84c147b0e769e3e3f80b5",
+      "article_tokens": 14854
+    },
+    {
+      "article_id": 12964,
+      "title": "FIS Nordic World Ski Championships 2009",
+      "text_sha256": "ba6bbf5c64542b6f26a13b17898ad3fde0f57e371fb3bfea44032e3ecc2620ae",
+      "article_tokens": 7276
+    },
+    {
+      "article_id": 12998,
+      "title": "Marrakesh",
+      "text_sha256": "98096725968d01af43cf11b8a106fafbd7417eb7b30b63a918233e8628a044b4",
+      "article_tokens": 17322
+    },
+    {
+      "article_id": 13034,
+      "title": "England national football team manager",
+      "text_sha256": "338f8f975519ddf968c3c45f52fbf79e553d7b7e61bd317d86be648a2632db81",
+      "article_tokens": 7486
+    },
+    {
+      "article_id": 13073,
+      "title": "Conte di Cavour @-@ class battleship",
+      "text_sha256": "3e99eeae99ccac704303be9912a79d66c5ed1b2a4f7a0164f8e8064c062eafa3",
+      "article_tokens": 6941
+    },
+    {
+      "article_id": 13076,
+      "title": "Ion Ag\u00e2rbiceanu",
+      "text_sha256": "907a4c74ddb40cb1cf76fcdb81f424f4e29baff89c8690b6cbd6f4732d072dc2",
+      "article_tokens": 7687
+    },
+    {
+      "article_id": 13120,
+      "title": "Wheel of Fortune ( U.S. game show )",
+      "text_sha256": "3886f6fe73583ff117bfd1a28ebfd2eef2d695693bd9e1e60397068486382aa6",
+      "article_tokens": 10705
+    },
+    {
+      "article_id": 13166,
+      "title": "Music of the Final Fantasy series",
+      "text_sha256": "41f7a48ee2906f114182979e37f9fcaea37a82113a7086b512ec890d43785e6d",
+      "article_tokens": 9379
+    },
+    {
+      "article_id": 13183,
+      "title": "2007 Monte Carlo Rally",
+      "text_sha256": "aabcce8c8c41a66ba9c1b27bb0be46801b26b6609b4048b68659617d646bd239",
+      "article_tokens": 7903
+    },
+    {
+      "article_id": 13196,
+      "title": "Attarintiki Daredi",
+      "text_sha256": "888bbfe9f08d40dc88bc00fc9ffe7b5063d7f8e954e44ee47bda73151689b493",
+      "article_tokens": 8932
+    },
+    {
+      "article_id": 13258,
+      "title": "Ernest Lucas Guest",
+      "text_sha256": "e2ddc1d33f471f8133158cf8411b860f822e6171b0163b859eab8ccc20a56f43",
+      "article_tokens": 6924
+    },
+    {
+      "article_id": 13393,
+      "title": "Enthiran",
+      "text_sha256": "84f1c149e3bc0a32b78abb1f7b262fbe698cd70b17359e47c610ca44654ff61d",
+      "article_tokens": 8723
+    },
+    {
+      "article_id": 13416,
+      "title": "Tonkin Highway",
+      "text_sha256": "7f63049564043e25d8eb3224d0c7e27bfb49f1d5c0461b933c2191e667364eb4",
+      "article_tokens": 6419
+    },
+    {
+      "article_id": 13469,
+      "title": "Apollo program",
+      "text_sha256": "c93b937a6fa068e1b747b123e72194880ef805e488c6cef3aa6948e033599157",
+      "article_tokens": 16803
+    },
+    {
+      "article_id": 13481,
+      "title": "Carol Browner",
+      "text_sha256": "cbe0d3577bfd93f9abdec6e128f9aea9d0050de06e62f49f1ecdeb0f5df4f759",
+      "article_tokens": 6696
+    },
+    {
+      "article_id": 13532,
+      "title": "Edward Wright ( mathematician )",
+      "text_sha256": "c4f79c493eeb23669953fac4797eb22d3940516711e3875c900485f9a9b8dee7",
+      "article_tokens": 9162
+    },
+    {
+      "article_id": 13572,
+      "title": "Pacific Rim ( film )",
+      "text_sha256": "b3ce7b129b1e83091d57c9b489485d5ef3de7e8ec4bad85a9aa862dfe18dd38a",
+      "article_tokens": 13807
+    },
+    {
+      "article_id": 13586,
+      "title": "Operation Goodwood ( naval )",
+      "text_sha256": "6f8291724c56e9e48f5daa5bc8b352719be4a632d2e42dfd7e50be99b494d54b",
+      "article_tokens": 6484
+    },
+    {
+      "article_id": 13606,
+      "title": "Popotan",
+      "text_sha256": "08017110dd95d55e393adfcaaea354d314b75bc97beff1672cb0b96fdfabb7aa",
+      "article_tokens": 5772
+    },
+    {
+      "article_id": 13629,
+      "title": "History of Norwich City F.C.",
+      "text_sha256": "5a924563c5d96091bf2890460109ee6d6251affa7048e33959e623d3c5ba1da1",
+      "article_tokens": 5931
+    },
+    {
+      "article_id": 13640,
+      "title": "R. Madhavan",
+      "text_sha256": "7e1d1b7e4a778b387f323a486b40bf6fd8cb51ace6e22402053b4d5632f26992",
+      "article_tokens": 10126
+    },
+    {
+      "article_id": 13669,
+      "title": "Alzheimer 's disease",
+      "text_sha256": "bdfa7c72f6a259501d1e79d51c2e0ddd88c4b9a52ad26531cf1f329a71337001",
+      "article_tokens": 12131
+    },
+    {
+      "article_id": 13677,
+      "title": "Friday the 13th ( 2009 film )",
+      "text_sha256": "b11afb8384e8cbb31b3dd41cfd5040670fed041574b1b54d12f36877778648f3",
+      "article_tokens": 7606
+    },
+    {
+      "article_id": 13792,
+      "title": "Carlos Ruiz ( baseball )",
+      "text_sha256": "446b491b993072bd056b3bb902b9287f814b66a35ae95054cd671271b57e6240",
+      "article_tokens": 6373
+    },
+    {
+      "article_id": 13939,
+      "title": "Douglas MacArthur 's escape from the Philippines",
+      "text_sha256": "299de126c7d238012d9f4d30ddd725cc3d36b65d8f666187d7e106fb555a8562",
+      "article_tokens": 8308
+    },
+    {
+      "article_id": 13948,
+      "title": "Wolfenstein : The New Order",
+      "text_sha256": "6384289bc8ce2bd493579f25a96f77cef86b2a15c73d752edc5aaf1b86e62c58",
+      "article_tokens": 6872
+    },
+    {
+      "article_id": 14117,
+      "title": "James Milner",
+      "text_sha256": "5e3e7f6b431a483c8249bb67e0d8e7f8adecef8d5b0274c7497ff809a11cfc52",
+      "article_tokens": 7151
+    },
+    {
+      "article_id": 14119,
+      "title": "Malawi",
+      "text_sha256": "3dc33c380b55461f4f1609ef0ccfb4d547567e6b42cfbce5f53c7e92b2f35690",
+      "article_tokens": 9767
+    },
+    {
+      "article_id": 14155,
+      "title": "Tree",
+      "text_sha256": "078f5c6a3c9c4d86d7805eed179779dcd4d846c99ee61f39900ae1a93883c131",
+      "article_tokens": 12405
+    },
+    {
+      "article_id": 14223,
+      "title": "Hip @-@ hop dance",
+      "text_sha256": "ad13590dbcf53d99938b78fc37f89fb092b3609fadcd8d93f927732cad6e2140",
+      "article_tokens": 12521
+    },
+    {
+      "article_id": 14227,
+      "title": "River dolphin",
+      "text_sha256": "a8096a514d72481e8e6b6fd34e33be846e881b37b92f8b88b2ed1123d3aa3050",
+      "article_tokens": 6290
+    },
+    {
+      "article_id": 14250,
+      "title": "IPad",
+      "text_sha256": "f66592188a06bb9f0ef37d4ddc2afd35d3bd5fc7cc0173d77dd323aeef56a113",
+      "article_tokens": 10460
+    },
+    {
+      "article_id": 14261,
+      "title": "Paul Kruger",
+      "text_sha256": "36d3cabd16705f795d1fc843793bdcd14fe190afc0d588489b4e7bd66974da90",
+      "article_tokens": 23378
+    },
+    {
+      "article_id": 14263,
+      "title": "Simpson family",
+      "text_sha256": "f289c217c9e8a6a8ab88bbfaf8c46bd6568cc7e68fb80846050ef9b9ef4035cc",
+      "article_tokens": 8151
+    },
+    {
+      "article_id": 14277,
+      "title": "Panzer 35 ( t )",
+      "text_sha256": "60cb8553abbcaa6ace0bd2e389e3c37394647dd933424838052c162666e8629d",
+      "article_tokens": 7098
+    },
+    {
+      "article_id": 14341,
+      "title": "William P. Halliday",
+      "text_sha256": "124122c2ebbdf4aa323aefee8f6f5d13253cfdfdd5c5a37647bd0391f3bd4226",
+      "article_tokens": 7520
+    },
+    {
+      "article_id": 14346,
+      "title": "Amir Hamzah",
+      "text_sha256": "bbff55b7c32d6cc1fcf79f4353c0a5d5ee57c83431c518d545f26084328bb545",
+      "article_tokens": 7677
+    },
+    {
+      "article_id": 14359,
+      "title": "Hours of service",
+      "text_sha256": "88f6fe47dea89c3e5d67e8e8d2f6720bd9e6d08d4df7e29fe6cc12925646992c",
+      "article_tokens": 7257
+    },
+    {
+      "article_id": 14510,
+      "title": "John Breckinridge ( U.S. Attorney General )",
+      "text_sha256": "bea214b4663b6d51e9d419699830a6f75c40d1ed0faa9894df58db0539c7cdc5",
+      "article_tokens": 11075
+    },
+    {
+      "article_id": 14542,
+      "title": "Saturn",
+      "text_sha256": "45e0d977026ce194df50b27e2fdc5e7ce09b3e200ecdeb93f9a70dbd975672bd",
+      "article_tokens": 7641
+    },
+    {
+      "article_id": 14560,
+      "title": "Relocation of Wimbledon F.C. to Milton Keynes",
+      "text_sha256": "77f24f3ce027f8ca28199547793b6c84fa3ead099e90ecd200474a7b94f93921",
+      "article_tokens": 17239
+    },
+    {
+      "article_id": 14584,
+      "title": "You and I ( Lady Gaga song )",
+      "text_sha256": "de928952c3734b3a683e562b80890c1238289cdbcd7e3c4319032eb6333001c2",
+      "article_tokens": 7821
+    },
+    {
+      "article_id": 14590,
+      "title": "Wehrmacht forces for the Ardennes Offensive",
+      "text_sha256": "722becbfa96633d9fe2e1cc3a3e81284789ebb732554fc9d3c8e8a633443f49c",
+      "article_tokens": 7065
+    },
+    {
+      "article_id": 14591,
+      "title": "2007 USC Trojans football team",
+      "text_sha256": "7658c5a1e75f08d34dc89d3fb4d99b5fe83e5b81c944d72aafe1a8c81e9e3fdc",
+      "article_tokens": 18580
+    },
+    {
+      "article_id": 14643,
+      "title": "Kenneth Horne",
+      "text_sha256": "8d7c4916e4d0e652c21844d51cb2b98d1822082e385272aa9b7f3728bb614591",
+      "article_tokens": 6579
+    },
+    {
+      "article_id": 14645,
+      "title": "Abu Bakar of Johor",
+      "text_sha256": "cff2929a4d4c87bb3e07189b35746e60f16629236644c1aea6b5590fec54d89a",
+      "article_tokens": 7346
+    },
+    {
+      "article_id": 14672,
+      "title": "Human tooth",
+      "text_sha256": "f4c982313ddf5d84f038563f5e486d2a30ab86d9fbbf0ead5a15475ce8640839",
+      "article_tokens": 7754
+    },
+    {
+      "article_id": 14699,
+      "title": "Al Khawalid",
+      "text_sha256": "f5034d7f8dc659c251f45606e46518ac801b8fc396ac80fd279687bba213ea3d",
+      "article_tokens": 10119
+    },
+    {
+      "article_id": 14728,
+      "title": "Brabham",
+      "text_sha256": "1949c2d6be7abcd8f479bd99daa337f9398e7b82b96803ce78c88495a6497cea",
+      "article_tokens": 10107
+    },
+    {
+      "article_id": 14747,
+      "title": "Mary Dyer",
+      "text_sha256": "6da1005d69100c487c7d7d4d1bb3206fd79c57028600a451931e3f7d596f9c18",
+      "article_tokens": 13697
+    },
+    {
+      "article_id": 14755,
+      "title": "On the Run Tour ( Beyonc\u00e9 and Jay Z )",
+      "text_sha256": "067f965a3f06fc9d1933780a167eb58a06ea076955b813e60cae29cd86a64ff2",
+      "article_tokens": 7869
+    },
+    {
+      "article_id": 14786,
+      "title": "Battle of Beersheba ( 1917 )",
+      "text_sha256": "7bc729e1ccb35f7c942baa10bb5a747aa76d7177fbf638d718d24c69763fc076",
+      "article_tokens": 22099
+    },
+    {
+      "article_id": 14787,
+      "title": "Blakeney Point",
+      "text_sha256": "6410be6d1ab7e44ab773c56c69e49e55e4083550c53b18e04a8090ffe82184c5",
+      "article_tokens": 6283
+    },
+    {
+      "article_id": 14794,
+      "title": "Stone Mountain Memorial half dollar",
+      "text_sha256": "c2235e41aa3fe55e66d26a01ad0f9324f472646c58fd1ee634303f8694951a45",
+      "article_tokens": 6759
+    },
+    {
+      "article_id": 14810,
+      "title": "Cathedral of the Immaculate Conception ( Moscow )",
+      "text_sha256": "38fbf06f8fd14e41c51d3a4c1e292151f7ea4008e1c6ea196a84ace69a9e02fb",
+      "article_tokens": 5931
+    },
+    {
+      "article_id": 14853,
+      "title": "Batman in film",
+      "text_sha256": "e1d041490f2888b13c361b648d2e7cfb0c5c6992358c58bfcb966133cf3bbe33",
+      "article_tokens": 8999
+    },
+    {
+      "article_id": 14918,
+      "title": "Hurricane Manuel",
+      "text_sha256": "b0429f86b3738dfc8e9b2f6c2c1bce9f0f536cb4205673d45171bb5c679c3347",
+      "article_tokens": 6042
+    },
+    {
+      "article_id": 14920,
+      "title": "USS Arkansas ( BB @-@ 33 )",
+      "text_sha256": "9caf6ff94f984966dfe5b114e15855d436657ce24d963beb484caad034155ab6",
+      "article_tokens": 6992
+    },
+    {
+      "article_id": 14945,
+      "title": "XCOM : Enemy Unknown",
+      "text_sha256": "ea2b456cf45089c128ee4a24acc24165814d17f6b64ad7d76d38f87570bf569c",
+      "article_tokens": 5712
+    },
+    {
+      "article_id": 14946,
+      "title": "Wah @-@ Wah ( song )",
+      "text_sha256": "da633eed936060c7c67f517442d5798f23696ced84546a0ec7e4560b599bc5a8",
+      "article_tokens": 6378
+    },
+    {
+      "article_id": 14965,
+      "title": "Canada",
+      "text_sha256": "d3c3075ca4f20e5e46de135cff4978760e7dff6a24630309bc1d67a71aae06c8",
+      "article_tokens": 14076
+    },
+    {
+      "article_id": 15024,
+      "title": "Scotland national football team",
+      "text_sha256": "ca3c18627c8aaa846d6d36c9b53680c104a5381db0894760ea87707210aaa4bc",
+      "article_tokens": 7699
+    },
+    {
+      "article_id": 15043,
+      "title": "Magna Carta",
+      "text_sha256": "50ddfc05457b599ce16873f87533de0e4c90e849f789c3586b6f78d63969492a",
+      "article_tokens": 15702
+    },
+    {
+      "article_id": 15059,
+      "title": "Toronto FC",
+      "text_sha256": "20000a81d10e57e658879b7d28b3f816b61b0eb1e5514332d9e17eefa2086411",
+      "article_tokens": 6552
+    },
+    {
+      "article_id": 15125,
+      "title": "Association football",
+      "text_sha256": "48d475cac361ce8377401cef366c259df475bf24ec0ad06c2c9b64045a5c96ff",
+      "article_tokens": 8708
+    },
+    {
+      "article_id": 15126,
+      "title": "Anne Rice",
+      "text_sha256": "0f0d32b80207833b1159ea5176972c80457c0d49ce09a89fc49b7460b3acb17e",
+      "article_tokens": 8032
+    },
+    {
+      "article_id": 15146,
+      "title": "Central Atlas Tamazight",
+      "text_sha256": "5b231bdd2ac4c50c42b94b45f9661b574495a4cb40b884ab3f7eed871bc42d57",
+      "article_tokens": 7567
+    },
+    {
+      "article_id": 15154,
+      "title": "History of KFC",
+      "text_sha256": "0e853fb43985c3281013f63c14ca793b31f87b4022320e8be777e00e8641af2f",
+      "article_tokens": 7701
+    },
+    {
+      "article_id": 15247,
+      "title": "Jack jumper ant",
+      "text_sha256": "cee7aac3ba39482c95661b1675628b338087fcbdd453144c515e1c6ed342d66c",
+      "article_tokens": 8941
+    },
+    {
+      "article_id": 15331,
+      "title": "Neuroblastoma",
+      "text_sha256": "e312aa1314ba51d9f21720f520693e09f328ff4aaabe459e15e7e75c47da6985",
+      "article_tokens": 7939
+    },
+    {
+      "article_id": 15357,
+      "title": "Vincent van Gogh",
+      "text_sha256": "34545ca6e860aced369e70f214f99ab519cbb4116feeeb80dea5366434b77c29",
+      "article_tokens": 15512
+    },
+    {
+      "article_id": 15436,
+      "title": "Persona ( series )",
+      "text_sha256": "f4fe7286fd65b0350801bf10a9c00899c737bd2110a63b5b883f66cd2a6f312c",
+      "article_tokens": 9688
+    },
+    {
+      "article_id": 15453,
+      "title": "John F. Bolt",
+      "text_sha256": "52394bdad477a7126ccd9a56ed9195621a5f739a464dd12129bb573c08668eac",
+      "article_tokens": 6743
+    },
+    {
+      "article_id": 15478,
+      "title": "Andromeda ( constellation )",
+      "text_sha256": "07883cb6bfa891b2a3eada51f7c2be75b8fc9d3f013ad386f164eddf945feae8",
+      "article_tokens": 5943
+    },
+    {
+      "article_id": 15560,
+      "title": "Political history of medieval Karnataka",
+      "text_sha256": "39ba06d780b98ea2ca128d9ab0315673638ce6b1225c7a092217de2b777fa4d6",
+      "article_tokens": 8318
+    },
+    {
+      "article_id": 15565,
+      "title": "Hi @-@ 5 ( Australian band )",
+      "text_sha256": "3ece6577d7c3973872f6f7aec70c20bb5be82ff3d31d311f46c35873341ed03f",
+      "article_tokens": 8196
+    },
+    {
+      "article_id": 15613,
+      "title": "1951 Atlantic hurricane season",
+      "text_sha256": "c4dda8691364b7a9dfa3dcb20322b4b9f2bd5194f400df4b8e262342499bb8be",
+      "article_tokens": 5961
+    },
+    {
+      "article_id": 15629,
+      "title": "Astral Weeks",
+      "text_sha256": "abd96034571d4f256b06c844d77d1163071836cc5cac5fb99acbb686d2189d13",
+      "article_tokens": 8955
+    },
+    {
+      "article_id": 15665,
+      "title": "Stonyhurst College",
+      "text_sha256": "7e18c4f285cb231b150bed4a33021f2485f42f2fecdf11f05b7b16d316b10a43",
+      "article_tokens": 8115
+    },
+    {
+      "article_id": 15676,
+      "title": "Early life of Samuel Johnson",
+      "text_sha256": "85d9a20951eb94dd08471dca118c460392a537519d496e655240eb9975588c52",
+      "article_tokens": 7372
+    },
+    {
+      "article_id": 15681,
+      "title": "The Years of Rice and Salt",
+      "text_sha256": "8b34401aef5d446f747ce24ff72c396ecdd23f06568aba8f8fffa65743ff161e",
+      "article_tokens": 5808
+    },
+    {
+      "article_id": 15724,
+      "title": "Star Wars : Episode II \u2013 Attack of the Clones",
+      "text_sha256": "5900317f2d69b7a06db20fd53b6ad6828233ec8482446bfaffc1838b8a38c0f6",
+      "article_tokens": 7410
+    },
+    {
+      "article_id": 15729,
+      "title": "Ernie Banks",
+      "text_sha256": "65f7bcceed15e0d9ab11d1d302c5be9c3caefa3ee650c4d428f3c9d1ce1f4f58",
+      "article_tokens": 6209
+    },
+    {
+      "article_id": 15756,
+      "title": "Sesame Workshop",
+      "text_sha256": "da0c35ea82cbcc6d1559795d999502ea5860bfe3007f36768c047b4ec54b2c97",
+      "article_tokens": 7361
+    },
+    {
+      "article_id": 15794,
+      "title": "Da 'Rel Scott",
+      "text_sha256": "8243e588f073c1dc033de4b5ca61477dd987e4b68a1f0f457685293a30916060",
+      "article_tokens": 6113
+    },
+    {
+      "article_id": 15873,
+      "title": "Alabama ( band )",
+      "text_sha256": "8c8b4770c88f01827bb90c844746eb48ec217248675a1421a0d9ad49ccc22dae",
+      "article_tokens": 7236
+    },
+    {
+      "article_id": 15930,
+      "title": "Glastonbury Abbey",
+      "text_sha256": "80bdd0fda24b0ae771f5caa34e0837ae219f217edf5d292b0361bda74eef267e",
+      "article_tokens": 5680
+    },
+    {
+      "article_id": 15955,
+      "title": "Kingdom Hearts",
+      "text_sha256": "dcf560d7704bc25ce5f6866af11be6680e5455700129cdc2b0390d5c3440e874",
+      "article_tokens": 8442
+    },
+    {
+      "article_id": 16101,
+      "title": "1893 \u2013 94 Small Heath F.C. season",
+      "text_sha256": "db3b38528ce8af916ff196fb463e237e73a6ad5741b0aa3f42c61877cf0e2169",
+      "article_tokens": 6816
+    },
+    {
+      "article_id": 16186,
+      "title": "Alexander Alekhine",
+      "text_sha256": "a04ef841665a3fecef4f0f1c62723330cceb69175b80902da64cd380bb8e435b",
+      "article_tokens": 13188
+    },
+    {
+      "article_id": 16246,
+      "title": "Mackinac Island",
+      "text_sha256": "90961788f5691c47ccd0798eeae9ba137077d67afb0b3822702225fabe62b342",
+      "article_tokens": 6393
+    },
+    {
+      "article_id": 16253,
+      "title": "1956 Winter Olympics",
+      "text_sha256": "4b6fdaf3b12e15770ed93a75795c9edf3cf33e7728f2178e4e6cf4b20bd1fa51",
+      "article_tokens": 6181
+    },
+    {
+      "article_id": 16260,
+      "title": "Asama @-@ class cruiser",
+      "text_sha256": "703fb78519e5611c1cc04d70327f7c1a366075b127380dd8c9d5c39e8c65cffb",
+      "article_tokens": 6060
+    },
+    {
+      "article_id": 16278,
+      "title": "Battle of the Coral Sea",
+      "text_sha256": "04fb22e51ea154cd594edb07f52d8b0d28b07a22e59b6ab1e422f8727282e285",
+      "article_tokens": 17628
+    },
+    {
+      "article_id": 16279,
+      "title": "Ambohimanga",
+      "text_sha256": "5ce23a12964b3eec477f2a57241396238c4b60882ade408e7a8950606779e302",
+      "article_tokens": 12584
+    },
+    {
+      "article_id": 16338,
+      "title": "United States v. Approximately 64 @,@ 695 Pounds of Shark Fins",
+      "text_sha256": "7873649f7efe002e1c50dc9ca3bc8bc642d8b6d7d1d48890254aed68283b2ff6",
+      "article_tokens": 5771
+    },
+    {
+      "article_id": 16417,
+      "title": "Chrisye",
+      "text_sha256": "ab0f0aac85896a804a6da12b9ad5bb392cc6a5c1f71bf497c14d1e35e66c734c",
+      "article_tokens": 9723
+    },
+    {
+      "article_id": 16433,
+      "title": "Mercury ( element )",
+      "text_sha256": "b448bbe70109c00556b33acf12037af344da24fc86bec1bac671a2430dfdc2d3",
+      "article_tokens": 11642
+    },
+    {
+      "article_id": 16480,
+      "title": "Cardcaptor Sakura",
+      "text_sha256": "30051447411c54c6906472bc195cf14f7a9ff78034d31de2d434ae181c874b9e",
+      "article_tokens": 7365
+    },
+    {
+      "article_id": 16492,
+      "title": "Callisto ( moon )",
+      "text_sha256": "6ace742457b3782f671a621085e064c5a34116410e9a2988e99d8ad1717bf9a9",
+      "article_tokens": 6479
+    },
+    {
+      "article_id": 16495,
+      "title": "Poliomyelitis",
+      "text_sha256": "900a34368b48c95bfe15d4919f9fa2b1d78033f520a0f143e900a76094bbabd6",
+      "article_tokens": 9873
+    },
+    {
+      "article_id": 16501,
+      "title": "Starfish",
+      "text_sha256": "1bc155be01e60d386295f9f75b14210e09f5594f43fb2291d92db7607915f494",
+      "article_tokens": 10783
+    },
+    {
+      "article_id": 16558,
+      "title": "Netley Abbey",
+      "text_sha256": "a3b58ab06d172339081dbe8420b1630e6e66fa7101695d1864d616ce79a7321e",
+      "article_tokens": 7461
+    },
+    {
+      "article_id": 16611,
+      "title": "Lee Hughes",
+      "text_sha256": "a078eecd0350e07c7c854eca21b18be39e47134f1594fc5b674e6e0778825c99",
+      "article_tokens": 6183
+    },
+    {
+      "article_id": 16624,
+      "title": "Falkland Islands",
+      "text_sha256": "d851702499bc2a08c331a050da2cad6c5dbaddfa253ab7d9032ebc3261958077",
+      "article_tokens": 6811
+    },
+    {
+      "article_id": 16813,
+      "title": "Tone cluster",
+      "text_sha256": "93144d75830ef591e998f29f767042eb83f201aaf38c4b81f39468c822479ad5",
+      "article_tokens": 8899
+    },
+    {
+      "article_id": 16846,
+      "title": "Gay bathhouse",
+      "text_sha256": "73f2b3c5d0107b0941572ac5347b21ef0fdbabce4a85eaba7af09bec5cc79d7e",
+      "article_tokens": 8755
+    },
+    {
+      "article_id": 16920,
+      "title": "Matrikas",
+      "text_sha256": "2945b98fd40a35e85b94858ee2fe7fecf14ecddcdfaef4fe01bf9283b3fb7622",
+      "article_tokens": 9821
+    },
+    {
+      "article_id": 16946,
+      "title": "Preity Zinta",
+      "text_sha256": "c0a8f377d963665e63eea5985259fc15d6ca4541a03c691a3cb8c521f0283442",
+      "article_tokens": 10753
+    },
+    {
+      "article_id": 16970,
+      "title": "1993 child sexual abuse accusations against Michael Jackson",
+      "text_sha256": "957d248962fc88dfb60f705df704954d3464a840e55478603d7b4d995eac5bdc",
+      "article_tokens": 11904
+    },
+    {
+      "article_id": 17064,
+      "title": "Alkali metal",
+      "text_sha256": "e6e9a80c643f05418866607a9071d2e894b84bcc54390ebcd55dfbc350c55d3d",
+      "article_tokens": 9928
+    },
+    {
+      "article_id": 17085,
+      "title": "Rockwell B @-@ 1 Lancer",
+      "text_sha256": "133c5bd29180d1b8b220d5526efc535f728032b17ff9bad5ad8430f13364221e",
+      "article_tokens": 16788
+    },
+    {
+      "article_id": 17096,
+      "title": "Robin Friday",
+      "text_sha256": "118341fbc14464fd0e857298fd81283a8e4c0ebb8b32d0c45d5639f9726f47ce",
+      "article_tokens": 10857
+    },
+    {
+      "article_id": 17097,
+      "title": "Ant @-@ Man ( film )",
+      "text_sha256": "a24a3eb152be351e916c110fa504706ec1f1023ff0ec44ea370c413706c31dd2",
+      "article_tokens": 13872
+    },
+    {
+      "article_id": 17143,
+      "title": "Howard Staunton",
+      "text_sha256": "446ae2741547356191410229156bc1673dc07e67d00dd38a7ccc7c87a9102865",
+      "article_tokens": 9845
+    },
+    {
+      "article_id": 17168,
+      "title": "A Song of Ice and Fire",
+      "text_sha256": "8c1753b0299f137daa331f1b7763d9d39e279840cba1846be3de274d49bdc135",
+      "article_tokens": 13639
+    },
+    {
+      "article_id": 17205,
+      "title": "Maria @-@ sama ga Miteru",
+      "text_sha256": "c5f948c368eb397afb7e6822c8ebd8e8c475e425cf54c5fbec857b36d8b63325",
+      "article_tokens": 6959
+    },
+    {
+      "article_id": 17221,
+      "title": "Maya civilization",
+      "text_sha256": "d87a685599647629621f09d026714aa291b2832024d0168e7a8f7d0931bcd445",
+      "article_tokens": 23697
+    },
+    {
+      "article_id": 17234,
+      "title": "Darby Creek ( Pennsylvania )",
+      "text_sha256": "dc9593915957b2cdb589961998c11f24a137a98c7e807287ca5362689aca6b76",
+      "article_tokens": 7290
+    },
+    {
+      "article_id": 17265,
+      "title": "Edward Elgar",
+      "text_sha256": "5061a0147a81a81cb582e83680aa9c3ee8b30b9127372954fc608dda1820e3c7",
+      "article_tokens": 16915
+    },
+    {
+      "article_id": 17282,
+      "title": "The Bella Twins",
+      "text_sha256": "0541ff445fef6eb81e8b0842d83dc73b5cae8dfbdeab04119b1111672e8c29da",
+      "article_tokens": 7226
+    },
+    {
+      "article_id": 17283,
+      "title": "Jack Swagger",
+      "text_sha256": "23fa7f68059b90b46e7562f881d7d77e68b872a3b2ad33ca23e903bfa17bf61d",
+      "article_tokens": 7045
+    },
+    {
+      "article_id": 17316,
+      "title": "Fire Emblem Awakening",
+      "text_sha256": "7dbdc1c78ef2b4971a7ffb473b8cfa351f499a4aa19493dc41fd20c29c3726de",
+      "article_tokens": 7793
+    },
+    {
+      "article_id": 17375,
+      "title": "Arab street",
+      "text_sha256": "9b3f3bfd2d7e0c910bd5cf9bcce64d181a0880048058e87484f1cd96ac7f0617",
+      "article_tokens": 6344
+    },
+    {
+      "article_id": 17393,
+      "title": "Charles Scott ( governor )",
+      "text_sha256": "c873305c460a5975feda9dccdb2fe1b2aacfffdc1d5a49a01ba53e4ca584a1e8",
+      "article_tokens": 12521
+    },
+    {
+      "article_id": 17477,
+      "title": "Colorado State Highway 82",
+      "text_sha256": "10aba7cca0450960f9ede58394392afeccb7ba1a98cbebf879e09d1aab213d8a",
+      "article_tokens": 8208
+    },
+    {
+      "article_id": 17542,
+      "title": "Interstate 68",
+      "text_sha256": "3758b0865ff52f4f56ecd53409a9a5b9cb8b550267bf98fbdb5aadf440a123a7",
+      "article_tokens": 6079
+    },
+    {
+      "article_id": 17614,
+      "title": "Distributed element filter",
+      "text_sha256": "f36c767c8840a6a2f21b5457a5cf22f9b7dda72792782d57c7ad5dafd092b874",
+      "article_tokens": 6364
+    },
+    {
+      "article_id": 17693,
+      "title": "Phoenix Wright : Ace Attorney",
+      "text_sha256": "d9c712320d0159721de71e10247f6b020aa61f20cd7b507f8e35e9518f0aad88",
+      "article_tokens": 7538
+    },
+    {
+      "article_id": 17730,
+      "title": "Baryonyx",
+      "text_sha256": "2b72c0d1d6283b696ba1c344094d31c79da80375e89b574b8199e0404e4ee7e3",
+      "article_tokens": 7830
+    },
+    {
+      "article_id": 17744,
+      "title": "Jefferson Davis",
+      "text_sha256": "db0e31b9a5ca768569ac213eef3d2ba259f25f319ded7915063ddf28ca248967",
+      "article_tokens": 12766
+    },
+    {
+      "article_id": 17768,
+      "title": "Wish You Were Here ( Pink Floyd album )",
+      "text_sha256": "a1990ca19854c571cc522a2a507cf59796454f2ed6e4f460e7ac60a59f95d68e",
+      "article_tokens": 5782
+    },
+    {
+      "article_id": 17785,
+      "title": "Military history of Australia during World War II",
+      "text_sha256": "57c9ae2365823b45f364b0b3e6bf53a636fc49fd96de9b21827785ea8cb075ef",
+      "article_tokens": 20050
+    },
+    {
+      "article_id": 17804,
+      "title": "Northern Illinois University shooting",
+      "text_sha256": "0a22ae078b8eaa5e7bc3f8b80eae92f710b8f84b718932d5fe81879dade7e517",
+      "article_tokens": 5819
+    },
+    {
+      "article_id": 17865,
+      "title": "Noble gas",
+      "text_sha256": "f3ca001a876a44fbfad40ffa815d06acd299ebfcef2dc6d2fb82e40b29bfcc16",
+      "article_tokens": 6972
+    },
+    {
+      "article_id": 17880,
+      "title": "Boeing 767",
+      "text_sha256": "d7ca99b32a2497bb366be54031a771ed17551f59378c766b31ab015d4fc6d176",
+      "article_tokens": 15304
+    },
+    {
+      "article_id": 17903,
+      "title": "Hurricane Andrew",
+      "text_sha256": "9331ac171075cbede44186ccee009716a86367858555c7df9f67eb0521ec4601",
+      "article_tokens": 9073
+    },
+    {
+      "article_id": 17967,
+      "title": "Jack Kemp",
+      "text_sha256": "e6cc46d0bb56d5da88796635dac29f9372be3c44ebd8621d4bd2600b40974a47",
+      "article_tokens": 16567
+    },
+    {
+      "article_id": 18004,
+      "title": "Honda Super Cub",
+      "text_sha256": "da2d94551c36fbe7539b9e713baf149a3dc11455de2e9c0999c8cb0698e8590e",
+      "article_tokens": 8146
+    },
+    {
+      "article_id": 18121,
+      "title": "Ontario Highway 401",
+      "text_sha256": "5189a7d7cd717d15d3a60910867f5d1bccf63f8ad0fe88f0a1c3dd70def53e68",
+      "article_tokens": 11224
+    },
+    {
+      "article_id": 18138,
+      "title": "George S. Patton",
+      "text_sha256": "1012b9928ff171e89e45ce2c70ea6106bdf84bc2bcb9826922b41defe1a70c06",
+      "article_tokens": 19071
+    },
+    {
+      "article_id": 18150,
+      "title": "Battlecruiser",
+      "text_sha256": "ada14fcf06ad1cb555e8f82330d4852333bae1700da550087b9bfd4cd9ff5ce0",
+      "article_tokens": 13295
+    },
+    {
+      "article_id": 18162,
+      "title": "Because of You ( Kelly Clarkson song )",
+      "text_sha256": "782f3e8222ee0e34a2ddede6d70622a32bafb1f6e751c124ce7c1fde95ce2593",
+      "article_tokens": 6737
+    },
+    {
+      "article_id": 18216,
+      "title": "Wallace G. Wilkinson",
+      "text_sha256": "afcbc80d2cf6e6ab1537b6f949fe10fabbf8178e21cd8773383a7d00b1fa6157",
+      "article_tokens": 9671
+    },
+    {
+      "article_id": 18227,
+      "title": "Karnataka",
+      "text_sha256": "b933321f84add7c0ed3d2941061a95fce0c58b60ca274e396fc510260e1e486a",
+      "article_tokens": 12966
+    },
+    {
+      "article_id": 18245,
+      "title": "Joss Whedon",
+      "text_sha256": "c5e997a09cfa1e77038b22eca245c5f77abbae922fd0f619a03e0cabf1f397b8",
+      "article_tokens": 11613
+    },
+    {
+      "article_id": 18249,
+      "title": "2nd Canadian Regiment",
+      "text_sha256": "161de2e52a1e76bcb5a0bebe479f0716ee5313701358e85ba8c3c3201315c88e",
+      "article_tokens": 6320
+    },
+    {
+      "article_id": 18283,
+      "title": "Silicon carbide",
+      "text_sha256": "cde0cdfe01e318f66591a3c516ace349568cd9b66188f6adbb87466c89fe9b2c",
+      "article_tokens": 5938
+    },
+    {
+      "article_id": 18315,
+      "title": "Korean Air Lines Flight 007",
+      "text_sha256": "023e8c407ee5c5ec4383827e0fbb752045c9ee7a90be8f1aca6cfd1aeb2c3fa2",
+      "article_tokens": 22676
+    },
+    {
+      "article_id": 18340,
+      "title": "Early thermal weapons",
+      "text_sha256": "56cd73d2435f105d2cbc1368ffcdd6e6eb0eae292ec0f3edab791197c9ffa90d",
+      "article_tokens": 9629
+    },
+    {
+      "article_id": 18457,
+      "title": "100 ) and californium ( Z",
+      "text_sha256": "8d3279751c538eac1b7726625c1ad7d8efe494b761d9ea540a5c8a52108422b9",
+      "article_tokens": 5931
+    },
+    {
+      "article_id": 18469,
+      "title": "City of Salford",
+      "text_sha256": "6c2a48a2746769b565f58f118d9be6bd41d76f588b3ff550f3126a0bce384a21",
+      "article_tokens": 7493
+    },
+    {
+      "article_id": 18507,
+      "title": "Feminism",
+      "text_sha256": "4d47887151af8268369982b71a2ad1b0958ac9873b21fcf79d32ac30d34acd6f",
+      "article_tokens": 12983
+    },
+    {
+      "article_id": 18523,
+      "title": "Klamath River",
+      "text_sha256": "b12f35d7f6c642b22cb6bba016f88f2786cd25540b7180359d098be35adb61e5",
+      "article_tokens": 8091
+    },
+    {
+      "article_id": 18534,
+      "title": "410 Tactical Fighter Operational Training Squadron",
+      "text_sha256": "3dbadf015fd2f9d587a564b110267f9d8ac067ea059ca2000871a27389a69d36",
+      "article_tokens": 7329
+    },
+    {
+      "article_id": 18552,
+      "title": "Ecclesiastical heraldry",
+      "text_sha256": "5f766ab3c170013a62293958a8746672b9a60d67ae438bc73cff1452a26a2df7",
+      "article_tokens": 6457
+    },
+    {
+      "article_id": 18573,
+      "title": "Chilembwe uprising",
+      "text_sha256": "c0c27302aef3fffb4be225ad9d1d79dca8a0c7ab447b4a226aa490680c8d5e9f",
+      "article_tokens": 5672
+    },
+    {
+      "article_id": 18595,
+      "title": "Battle of Yongsan",
+      "text_sha256": "c8beecd55f87e013c4c02d4d902cd72ee6b23e20c8e80787d780a3a6aeaa27e1",
+      "article_tokens": 6234
+    },
+    {
+      "article_id": 18612,
+      "title": "Borders Railway",
+      "text_sha256": "44102f8c5a4be2fd32a166f918961aaf0d7ba267985f0ecf8fdcbba8cfc3942f",
+      "article_tokens": 9634
+    },
+    {
+      "article_id": 18618,
+      "title": "Batman Begins",
+      "text_sha256": "754c3905621d827acc395803f9bc44b151b15246e936c83b3d656dac7776c133",
+      "article_tokens": 10501
+    },
+    {
+      "article_id": 18666,
+      "title": "Parkinson 's disease",
+      "text_sha256": "46a7a6b0a11be579e4619150ecc077d59df889714dc6206e51b2d8cfea43304a",
+      "article_tokens": 12636
+    },
+    {
+      "article_id": 18700,
+      "title": "Terra Nova Expedition",
+      "text_sha256": "eee5ad8c98ced65ac26207aaf4b191a5268cbf13fb7cc44f77405c5d470c4f90",
+      "article_tokens": 11603
+    },
+    {
+      "article_id": 18792,
+      "title": "Keating Five",
+      "text_sha256": "cb815307bf3a25cb29bfeeda4bcb9984bed72a5d9a33ce73b672fd7a1aca20e8",
+      "article_tokens": 8470
+    },
+    {
+      "article_id": 18846,
+      "title": "Bootleg recording",
+      "text_sha256": "97cecd88baa45d7297e4c773e2be3d2d54ca6a0abfc1bb70369d00b2609dc70b",
+      "article_tokens": 5957
+    },
+    {
+      "article_id": 18882,
+      "title": "Slayer",
+      "text_sha256": "f92cd6e74332aef8a44ba8b18b58f679165ed0f2a127ccdf66029b4c2f56b417",
+      "article_tokens": 10049
+    },
+    {
+      "article_id": 18886,
+      "title": "Homicide in English law",
+      "text_sha256": "5202c3ef836a96bcbb1ffa26ad45b0314157cad276c2437699ede74b1b866b82",
+      "article_tokens": 6248
+    },
+    {
+      "article_id": 18888,
+      "title": "2011 BMC Racing Team season",
+      "text_sha256": "81140af1461ef0a8d974b0b003d6e02ba9ff7aeecc4ca94aad11e32f380e7fd9",
+      "article_tokens": 6006
+    },
+    {
+      "article_id": 19024,
+      "title": "Matt Hughes ( fighter )",
+      "text_sha256": "70c110b845e5be08d18bd86851bc3fcbb09fd2862b5bd96a9a1752654ed65f6e",
+      "article_tokens": 6735
+    },
+    {
+      "article_id": 19067,
+      "title": "Charles Barkley",
+      "text_sha256": "dd8e3cb17d0a185df6bff82a030570e9e27eb44ff3513014e94af06637fe9dcf",
+      "article_tokens": 11851
+    },
+    {
+      "article_id": 19075,
+      "title": "Francisco Rafael Arellano F\u00e9lix",
+      "text_sha256": "1a61c8323a22e2d0dd393cbba245f529cfe9997a618e26672db4e3ce1f104d58",
+      "article_tokens": 5760
+    },
+    {
+      "article_id": 19126,
+      "title": "Jessica Mauboy",
+      "text_sha256": "ad181c2e20f192ac72c91a4d6d4683d29bb82548c4fa0f6f8ee4c1f129b04ac4",
+      "article_tokens": 7928
+    },
+    {
+      "article_id": 19178,
+      "title": "French colonization of Texas",
+      "text_sha256": "e6ab62c31b781526adb9378b967cd0c698b87cae903bda6de47b3b7f25c9a165",
+      "article_tokens": 5845
+    },
+    {
+      "article_id": 19280,
+      "title": "Hurricane Gonzalo",
+      "text_sha256": "bf8b4fa2f795ee544b3ce35996624cab59e5d155b75b33ecda1fec385f48c80e",
+      "article_tokens": 6212
+    },
+    {
+      "article_id": 19307,
+      "title": "Simeon I of Bulgaria",
+      "text_sha256": "e8dc75cbb1d3a22e1504194b762e658a7e6e55e1c225de768ef57d56f0bbd08f",
+      "article_tokens": 7309
+    }
+  ],
+  "model": {
+    "name": "mistral",
+    "id": "mistral-community/Mistral-7B-v0.2",
+    "revision": "80cf49b18de6354fd8a6d1e81c177dd830e05eea",
+    "weight_loading": "fp16",
+    "layers": 32,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "context_limit": 32768,
+    "key_boundaries": [
+      10,
+      20,
+      32
+    ],
+    "value_boundary": 2
+  },
+  "target_tokens": 512,
+  "windows_per_article": 3,
+  "context_lengths": [
+    1024,
+    4096
+  ],
+  "cases_sha256": "267f94c77bc4e70725ee97006b2074d0aa7a6fcbab96a85ddb1bff2aaa6911ae"
+}

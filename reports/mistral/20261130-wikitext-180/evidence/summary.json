@@ -1,0 +1,306 @@
+[
+  {
+    "context_tokens": 1024,
+    "method": "cachegen1",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6714143947196793,
+    "ppl": 5.319686615298415,
+    "delta_nll": 0.009671591678876814,
+    "ppl_ratio_to_raw": 1.0097185126665618,
+    "delta_nll_article_bootstrap_ci95": [
+      0.009090580252493598,
+      0.010230909831829033
+    ],
+    "article_delta_nll_p95": 0.01660924990636787,
+    "token_delta_nll_p95": 0.22451600432395916,
+    "token_delta_nll_p99": 0.49878377556800896,
+    "token_delta_nll_positive_fraction": 0.5889467592592592
+  },
+  {
+    "context_tokens": 1024,
+    "method": "cachegen2",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6676363735257764,
+    "ppl": 5.299626643879881,
+    "delta_nll": 0.005893570484967653,
+    "ppl_ratio_to_raw": 1.0059109717398764,
+    "delta_nll_article_bootstrap_ci95": [
+      0.005393110426230392,
+      0.006384410130889753
+    ],
+    "article_delta_nll_p95": 0.011595741164487973,
+    "token_delta_nll_p95": 0.17058782577514647,
+    "token_delta_nll_p99": 0.3763635027408613,
+    "token_delta_nll_positive_fraction": 0.579343894675926
+  },
+  {
+    "context_tokens": 1024,
+    "method": "cachegen3",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.663106397322398,
+    "ppl": 5.275673755264822,
+    "delta_nll": 0.0013635942815926436,
+    "ppl_ratio_to_raw": 1.0013645243989946,
+    "delta_nll_article_bootstrap_ci95": [
+      0.0010795168216026086,
+      0.0016602096826461462
+    ],
+    "article_delta_nll_p95": 0.0041822827990354305,
+    "token_delta_nll_p95": 0.08583297133445733,
+    "token_delta_nll_p99": 0.18958347320556657,
+    "token_delta_nll_positive_fraction": 0.5395941840277778
+  },
+  {
+    "context_tokens": 1024,
+    "method": "no-delta-r10",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6659460843680542,
+    "ppl": 5.290676308881841,
+    "delta_nll": 0.00420328132725065,
+    "ppl_ratio_to_raw": 1.0042121275041895,
+    "delta_nll_article_bootstrap_ci95": [
+      0.0037768376844290004,
+      0.004666633498470821
+    ],
+    "article_delta_nll_p95": 0.008507122961381381,
+    "token_delta_nll_p95": 0.1312482118606567,
+    "token_delta_nll_p99": 0.29094461441040187,
+    "token_delta_nll_positive_fraction": 0.5607819733796297
+  },
+  {
+    "context_tokens": 1024,
+    "method": "paper-r8-original",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6803982801969977,
+    "ppl": 5.3676933914289915,
+    "delta_nll": 0.01865547715618902,
+    "ppl_ratio_to_raw": 1.018830577736908,
+    "delta_nll_article_bootstrap_ci95": [
+      0.016962734661663703,
+      0.020623203624393672
+    ],
+    "article_delta_nll_p95": 0.041977119425356216,
+    "token_delta_nll_p95": 0.2975802421569823,
+    "token_delta_nll_p99": 0.7185690331459054,
+    "token_delta_nll_positive_fraction": 0.5711118344907408
+  },
+  {
+    "context_tokens": 1024,
+    "method": "raw",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6617428030408132,
+    "ppl": 5.268484779237861,
+    "delta_nll": 0.0,
+    "ppl_ratio_to_raw": 1.0,
+    "delta_nll_article_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
+    "article_delta_nll_p95": 0.0,
+    "token_delta_nll_p95": 0.0,
+    "token_delta_nll_p99": 0.0,
+    "token_delta_nll_positive_fraction": 0.0
+  },
+  {
+    "context_tokens": 1024,
+    "method": "uniform4",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6686901722756855,
+    "ppl": 5.305214327442073,
+    "delta_nll": 0.006947369234881208,
+    "ppl_ratio_to_raw": 1.0069715581886094,
+    "delta_nll_article_bootstrap_ci95": [
+      0.006439935556425398,
+      0.007444965644357006
+    ],
+    "article_delta_nll_p95": 0.012470423838183241,
+    "token_delta_nll_p95": 0.18509442210197447,
+    "token_delta_nll_p99": 0.40884923696517955,
+    "token_delta_nll_positive_fraction": 0.5816767939814815
+  },
+  {
+    "context_tokens": 1024,
+    "method": "uniform8",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6617484137765417,
+    "ppl": 5.268514339396574,
+    "delta_nll": 5.61073572833785e-06,
+    "ppl_ratio_to_raw": 1.0000056107514685,
+    "delta_nll_article_bootstrap_ci95": [
+      -3.983158151976758e-05,
+      4.883391828789269e-05
+    ],
+    "article_delta_nll_p95": 0.0003932106464089664,
+    "token_delta_nll_p95": 0.013377666473388672,
+    "token_delta_nll_p99": 0.027848255634307886,
+    "token_delta_nll_positive_fraction": 0.5016384548611111
+  },
+  {
+    "context_tokens": 4096,
+    "method": "cachegen1",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6182651654812452,
+    "ppl": 5.044331640679651,
+    "delta_nll": 0.011139497510000587,
+    "ppl_ratio_to_raw": 1.0112017727358134,
+    "delta_nll_article_bootstrap_ci95": [
+      0.010382124407182105,
+      0.011847596287100193
+    ],
+    "article_delta_nll_p95": 0.019987464060487896,
+    "token_delta_nll_p95": 0.23990238904952987,
+    "token_delta_nll_p99": 0.5263731098175048,
+    "token_delta_nll_positive_fraction": 0.5871057581018518
+  },
+  {
+    "context_tokens": 4096,
+    "method": "cachegen2",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6135391599410187,
+    "ppl": 5.020548345657973,
+    "delta_nll": 0.006413491969773802,
+    "ppl_ratio_to_raw": 1.006434102447549,
+    "delta_nll_article_bootstrap_ci95": [
+      0.005821423827056056,
+      0.006999916964162904
+    ],
+    "article_delta_nll_p95": 0.012382554426636378,
+    "token_delta_nll_p95": 0.17932329177856443,
+    "token_delta_nll_p99": 0.3965469098091128,
+    "token_delta_nll_positive_fraction": 0.5802300347222222
+  },
+  {
+    "context_tokens": 4096,
+    "method": "cachegen3",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.608628193045778,
+    "ppl": 4.9959530417297895,
+    "delta_nll": 0.0015025250745262357,
+    "ppl_ratio_to_raw": 1.001503654430884,
+    "delta_nll_article_bootstrap_ci95": [
+      0.00121557563278219,
+      0.0017526525339481335
+    ],
+    "article_delta_nll_p95": 0.004390762922265433,
+    "token_delta_nll_p95": 0.08571344017982482,
+    "token_delta_nll_p99": 0.1891353750228882,
+    "token_delta_nll_positive_fraction": 0.5506076388888889
+  },
+  {
+    "context_tokens": 4096,
+    "method": "no-delta-r10",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6108707889843272,
+    "ppl": 5.007169518041608,
+    "delta_nll": 0.003745121013085068,
+    "ppl_ratio_to_raw": 1.0037521427417913,
+    "delta_nll_article_bootstrap_ci95": [
+      0.003355581479338132,
+      0.004115512683486239
+    ],
+    "article_delta_nll_p95": 0.008101873929982469,
+    "token_delta_nll_p95": 0.13316596150398252,
+    "token_delta_nll_p99": 0.2958050155639653,
+    "token_delta_nll_positive_fraction": 0.5551215277777778
+  },
+  {
+    "context_tokens": 4096,
+    "method": "paper-r8-original",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.621557184231313,
+    "ppl": 5.060965038729578,
+    "delta_nll": 0.014431516260068441,
+    "ppl_ratio_to_raw": 1.0145361533421688,
+    "delta_nll_article_bootstrap_ci95": [
+      0.012893083236562394,
+      0.016219836508146224
+    ],
+    "article_delta_nll_p95": 0.030990989493771597,
+    "token_delta_nll_p95": 0.24412001967430105,
+    "token_delta_nll_p99": 0.6288048142194753,
+    "token_delta_nll_positive_fraction": 0.5625
+  },
+  {
+    "context_tokens": 4096,
+    "method": "raw",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.607125667971241,
+    "ppl": 4.988452133575832,
+    "delta_nll": 0.0,
+    "ppl_ratio_to_raw": 1.0,
+    "delta_nll_article_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
+    "article_delta_nll_p95": 0.0,
+    "token_delta_nll_p95": 0.0,
+    "token_delta_nll_p99": 0.0,
+    "token_delta_nll_positive_fraction": 0.0
+  },
+  {
+    "context_tokens": 4096,
+    "method": "uniform4",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6144780092426914,
+    "ppl": 5.025264097309994,
+    "delta_nll": 0.007352341271455876,
+    "ppl_ratio_to_raw": 1.0073794360953008,
+    "delta_nll_article_bootstrap_ci95": [
+      0.006782979711115895,
+      0.007927325030401661
+    ],
+    "article_delta_nll_p95": 0.014101418546754117,
+    "token_delta_nll_p95": 0.19525147452950467,
+    "token_delta_nll_p99": 0.43094639062881607,
+    "token_delta_nll_positive_fraction": 0.5808629918981482
+  },
+  {
+    "context_tokens": 4096,
+    "method": "uniform8",
+    "articles": 180,
+    "windows": 540,
+    "target_tokens": 276480,
+    "nll": 1.6071399706676734,
+    "ppl": 4.988523482402606,
+    "delta_nll": 1.4302696430601035e-05,
+    "ppl_ratio_to_raw": 1.0000143027987147,
+    "delta_nll_article_bootstrap_ci95": [
+      -1.6290214104354036e-05,
+      4.7202258684038145e-05
+    ],
+    "article_delta_nll_p95": 0.0003958011940984104,
+    "token_delta_nll_p95": 0.012758976221084593,
+    "token_delta_nll_p99": 0.02685965657234205,
+    "token_delta_nll_positive_fraction": 0.5053096064814815
+  }
+]

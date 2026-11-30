@@ -1,0 +1,26 @@
+{
+  "source_archive_sha256": "bd1fc81dbf57cb4e7dff5c6c07c92b4e94803a8b6a09058bc9dd85686926003a",
+  "server_files_verified": 16,
+  "raw_rows_repacked_losslessly": 8640,
+  "files": {
+    "1024-raw": 540,
+    "1024-uniform8": 540,
+    "1024-uniform4": 540,
+    "1024-cachegen1": 540,
+    "1024-cachegen2": 540,
+    "1024-cachegen3": 540,
+    "1024-paper-r8-original": 540,
+    "1024-no-delta-r10": 540,
+    "4096-raw": 540,
+    "4096-uniform8": 540,
+    "4096-uniform4": 540,
+    "4096-cachegen1": 540,
+    "4096-cachegen2": 540,
+    "4096-cachegen3": 540,
+    "4096-paper-r8-original": 540,
+    "4096-no-delta-r10": 540
+  },
+  "local_vs_recorded_source_differences": [
+    "mini_repro/transport.py"
+  ]
+}

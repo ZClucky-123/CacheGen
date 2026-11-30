@@ -1,0 +1,45 @@
+{
+  "dataset_source": {
+    "repository": "Salesforce/wikitext",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "config": "wikitext-103-raw-v1",
+    "files": [
+      {
+        "path": "test-00000-of-00001.parquet",
+        "bytes": 732610,
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+        "source_path": "wikitext-103-raw-v1/test-00000-of-00001.parquet"
+      },
+      {
+        "path": "train-00000-of-00002.parquet",
+        "bytes": 156987808,
+        "sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212",
+        "source_path": "wikitext-103-raw-v1/train-00000-of-00002.parquet"
+      },
+      {
+        "path": "train-00001-of-00002.parquet",
+        "bytes": 157088770,
+        "sha256": "ba090ac30dbf5461e8dcbdd1a1b8e6f3cf9c2c756d64f0c1220450acd514f720",
+        "source_path": "wikitext-103-raw-v1/train-00001-of-00002.parquet"
+      },
+      {
+        "path": "validation-00000-of-00001.parquet",
+        "bytes": 657209,
+        "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+        "source_path": "wikitext-103-raw-v1/validation-00000-of-00001.parquet"
+      }
+    ]
+  },
+  "source_split": "train",
+  "role": "reserved evaluation only; never calibration or parameter selection",
+  "partition": "sha256(title.strip().casefold()) as integer modulo 10 equals 0",
+  "excluded_splits": [
+    "test",
+    "validation"
+  ],
+  "counts": {
+    "train_articles": 29444,
+    "reserved_articles": 2839,
+    "excluded_duplicate_or_other_split_title": 570
+  }
+}

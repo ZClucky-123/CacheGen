@@ -1,0 +1,11 @@
+{
+  "unique_complete_rows": 8640,
+  "articles": 180,
+  "windows_per_article": 3,
+  "tokens_per_row": 512,
+  "target_tokens_per_method_and_length": 276480,
+  "exitcode": 0,
+  "all_token_losses_finite": true,
+  "all_paired_token_deltas_verified": true,
+  "summary_and_cluster_bootstrap_recomputed_exactly": true
+}

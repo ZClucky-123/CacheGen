@@ -1,0 +1,18 @@
+{
+  ".local/wikitext-full-20261130-1h/protocol.json": "11b252cbb37ed9ae1d89e452eefad3f0a21f530d7ad8ad5f58e7ba18720e7bff",
+  ".local/wikitext-full-20261130-1h/rows.jsonl": "7f0b0031da74fca8f6d0cac5589e7963cb0769f05e758ab91ea8b8495bf166d0",
+  ".local/wikitext-full-20261130-1h/input-manifest.json": "cf254230dfbc017c8dfb4798e152aab430e9ba81639e401ac3d56cfd147577d4",
+  ".local/wikitext-full-20261130-1h/scoring-check-1024.json": "b28e2b786a03de4ad59c38e239fc4bb3ac4e3d5273198575acaec8a6ad2b0634",
+  ".local/wikitext-full-20261130-1h/scoring-check-4096.json": "b28e2b786a03de4ad59c38e239fc4bb3ac4e3d5273198575acaec8a6ad2b0634",
+  ".local/wikitext-full-20261130-1h/budget-amendment.json": "16ca5fa6c901e70c83c645051952cb2bedb2e05bc3c55929c311e6021d051f9b",
+  ".local/wikitext-full-20261130-1h/progress.json": "ce9d32cd96efb6e7eced858dd8f5f5128428f2a9d599abb1a0b00d7e079a8082",
+  ".local/wikitext-full-20261130-1h/summary.json": "f987d050315b660d30a58d508e0bc471bf9628d2fb593de16e4c462f3d249783",
+  ".local/wikitext-full-20261130-1h/complete.json": "69fb49a4da05698490f298ea1498efa5eee7d0503e7c1919ccb2acac0b813922",
+  ".local/wikitext-full-20261130-1h/verification.json": "93b92df3f6080574701e067b6b8c1f4fe9f7b747202ebb94dde58450ef558ecd",
+  ".local/wikitext-full-20261130-1h-launch/run.sh": "8a85bdcf996351db5dd484aa2620056e7fe5d294efada2dce85260b1eb364a5d",
+  ".local/wikitext-full-20261130-1h-launch/pid": "2a642a6f3c66ecf785441997af98d3c90c1171252aaff2f5e88457b478e8df30",
+  ".local/wikitext-full-20261130-1h-launch/run.log": "76d022ddec573034d65f847bca0ac4517bff5937ed39afba493fe03a8a853c0e",
+  ".local/wikitext-full-20261130-1h-launch/exitcode": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  ".local/wikitext-full-20261130-inputs/cases.jsonl.manifest.json": "cf254230dfbc017c8dfb4798e152aab430e9ba81639e401ac3d56cfd147577d4",
+  ".local/wikitext-full-20261130-inputs/source.json": "12a1fcb00a1b0c4471421a5a1eab12236df8e04816d92ee6a06ed40f5c7ce1b3"
+}

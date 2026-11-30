@@ -34,6 +34,8 @@ results/mistral/*
 !/reports/README.md
 !/reports/mistral/
 /reports/mistral/*
+!/reports/mistral/20261130-wikitext-180/
+!/reports/mistral/20261130-wikitext-180/**
 !/reports/mistral/README.md
 !/reports/mistral/20261024-mistral7b/
 !/reports/mistral/20261024-mistral7b/evidence/*.log

@@ -1,0 +1,12 @@
+{
+  "reason": "user requested completion within about one hour",
+  "changed_at_utc": "2026-11-30T14:29:12.743209+00:00",
+  "original_articles": 500,
+  "retained_articles": 180,
+  "selection": "first 180 from original fixed 500-article list; no quality-dependent selection",
+  "expected_rows": 8640,
+  "reused_completed_rows": 416,
+  "source_run": ".local/wikitext-full-20261130",
+  "original_exitcode": 143,
+  "methods_windows_targets_and_parameters_unchanged": true
+}

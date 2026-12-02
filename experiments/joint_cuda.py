@@ -173,11 +173,17 @@ class CudaCodec:
         return fields
 
     def restore(self,wire,final,start):
-        self._check_stream(); t=self.torch
-        self.bytes_h2d=0
+        t=self.torch
         meta=inspect_wire(wire); l,_,h,n,d=meta['shape']; q=meta['q']
         if meta['start']!=start or final.dtype!=t.float16 or not final.is_contiguous() or tuple(final.shape[:3])!=(l,2,h) or final.shape[-1]!=d or final.shape[3]!=meta['total_tokens']:
             raise ValueError('final KV geometry or restore prefix mismatch')
+        self.restore_fields(wire,final,start,meta)
+
+    def restore_fields(self,wire,final,start,meta):
+        """Restore validated standalone fields into a caller-owned token interval."""
+        self._check_stream(); t=self.torch
+        self.bytes_h2d=0
+        l,_,h,n,d=meta['shape']; q=meta['q']
         if wire[:4]==b'M45F':
             body=self._h2d(wire[64:],'fixed_body')
             self.ext.unpack_dequant_write(body,final,start,n,q)

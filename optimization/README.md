@@ -21,6 +21,8 @@ tests/test_joint*.py      CPU 参考、状态、集成及目标 GPU 检查
 
 首轮执行顺序、重点指标与结果驱动的优化方向见[首轮实验与结果分析指导](docs/experiment-guide.md)。
 
+全长 LongChat 的 Huffman、同码流发送消融与一次动态选择入口见[全长实验运行手册](docs/full-length-runbook.md)。
+
 代码接收、职责边界、设备待验证项、阶段通过条件及问题回传格式见[代码交接说明](docs/handoff.md)。交接提交与独立验收后的档案冻结分别记录。
 
 在仓库根目录执行功能测试与无设备预检：

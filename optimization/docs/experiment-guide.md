@@ -1,5 +1,7 @@
 # CacheGen首轮实验与结果分析指导
 
+全长压缩与传输实验以 `274ecfaf80be252955b933cd54ccdd10d6c65cb3` 为固定复现基线，采用[全长压缩与传输优化实验方案](full-length-experiment-design.md)。本页记录 `cachegen-joint-v2` 的首轮执行口径。
+
 ## 1 实验目标与适用版本
 
 适用代码版本为 `ce56636dc041b81f2a05adeebeac3eaebbf4a823`，分支为 `feat/cachegen-joint-optimization`，协议为 `cachegen-joint-v2`。原接口与算法对照基线为 `d6b6626014c30b64011e4348c02510fdfbdb7204`。后续版本记录实际提交号，并使用独立批次保存结果。

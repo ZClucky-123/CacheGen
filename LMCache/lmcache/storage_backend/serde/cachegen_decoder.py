@@ -142,8 +142,14 @@ class CacheGenDeserializer(Deserializer):
         return self.output_buffer[:ntokens, :]
 
     @_lmcache_nvtx_annotate
-    def from_bytes(self, bs: bytes) -> torch.Tensor:
-        encoder_output = CacheGenGPUEncoderOutput.from_bytes(bs, device='cuda')
+    def from_bytes(self, bs: bytes, *, context=None, first=False) -> torch.Tensor:
+        external = None if first or context is None else context.cdf
+        if context is not None and not first and external is None:
+            raise ValueError('Restore chunk zero before external CDF frames')
+        encoder_output = CacheGenGPUEncoderOutput.from_bytes(bs, device='cuda', external_cdf=external)
+        if context is not None and first:
+            # The CDF is the first view of the staged body, before arithmetic decode.
+            context.cdf = encoder_output.cdf
 
         ntokens = encoder_output.max_tensors_key.shape[1]
         layers_in_key = encoder_output.max_tensors_key.shape[0]

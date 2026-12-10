@@ -1,4 +1,4 @@
-"""Shared application chunks and self-contained, byte-counted wire envelopes."""
+"""Shared application chunks and byte-counted wire envelopes."""
 import hashlib
 import json
 import struct
@@ -36,6 +36,11 @@ def unframe(wire):
     return metadata, bytes(payload) if metadata.get('method') == 'text' else payload
 
 
+@dataclass(eq=False)
+class DecodeContext:
+    cdf: torch.Tensor | None = None
+
+
 @dataclass(frozen=True)
 class PreparedChunk:
     index: int
@@ -47,16 +52,23 @@ class PreparedChunk:
     encode_seconds: float
     metadata: dict
     total_tokens: int = 0
+    context: DecodeContext | None = None
 
     @cached_property
     def sha256(self):
         return hashlib.sha256(self.wire).hexdigest()
 
 
-def prepare_chunk(engine, ids, blob, method, index, start, end):
+def prepare_chunk(engine, ids, blob, method, index, start, end, *,
+                  context=None, cdf=None, setup_seconds=0.):
     if method == 'text':
         payload, seconds = timed(lambda: engine.text_payload(ids[start:end]))
         restore = engine.restore_text
+    elif context is not None:
+        encoder, decoder = engine.codec(end - start, int(method[-1]))
+        payload, seconds = timed(lambda: encoder.to_bytes(
+            blob[:, :, :, start:end, :], cdf=cdf, include_cdf=index == 0))
+        restore = decoder.from_bytes
     else:
         payload, seconds, restore = engine.encode(blob[:, :, :, start:end, :], method)
     meta = {'chunk_index': index, 'token_start': start, 'token_end': end,
@@ -69,11 +81,19 @@ def prepare_chunk(engine, ids, blob, method, index, start, end):
                 for i in range(0, end - start, INTERNAL_SEGMENT_TOKENS)] if method.startswith('cachegen') else []}
     wire, frame_seconds = timed(lambda: frame(payload, meta))
     meta['payload_bytes'] = len(payload)
-    return PreparedChunk(index, start, end, method, wire, restore, seconds + frame_seconds, meta, len(ids))
+    return PreparedChunk(index, start, end, method, wire, restore,
+                         seconds + frame_seconds + setup_seconds, meta, len(ids), context)
 
 
 def prepare(engine, ids, blob, method, chunk_size):
-    return tuple(prepare_chunk(engine, ids, blob, method, index, start, min(start + chunk_size, len(ids)))
+    context = cdf = None
+    setup = 0.
+    if method.startswith('cachegen') and chunk_size < len(ids):
+        encoder, _ = engine.codec(chunk_size, int(method[-1]))
+        cdf, setup = timed(lambda: encoder.context_cdf(blob))
+        context = DecodeContext()  # Never seed the receiver with sender-side tensors.
+    return tuple(prepare_chunk(engine, ids, blob, method, index, start, min(start + chunk_size, len(ids)),
+                               context=context, cdf=cdf, setup_seconds=setup if index == 0 else 0.)
                  for index, start in enumerate(range(0, len(ids), chunk_size)))
 
 
@@ -112,7 +132,10 @@ def restore_chunk(engine, prepared, wire, merged):
             raise ValueError('Text chunk token count differs')
         result = engine.prefill(ids, merged)
     else:
-        decoded = prepared.restore(payload)
+        if prepared.context is None:
+            decoded = prepared.restore(payload)
+        else:
+            decoded = prepared.restore(payload, context=prepared.context, first=prepared.index == 0)
         if list(decoded.shape) != meta['shape']:
             raise ValueError('Decoded chunk geometry differs')
         result = _append(merged, decoded, prepared.start, prepared.end,

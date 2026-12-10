@@ -253,7 +253,7 @@ def encode_function(
         config: CacheGenConfig, 
         key_bins: torch.Tensor,
         value_bins: torch.Tensor,
-        chunk_size: int) -> CacheGenGPUEncoderOutput:
+        chunk_size: int, cdf_int=None) -> CacheGenGPUEncoderOutput:
     """
     Given the path to the original key value cache, encode the KV cache
     """
@@ -266,9 +266,9 @@ def encode_function(
     new_value, max_tensors_value = torch_quant_vectorized(value_bins, fp_v)
     encode_input = torch.cat((new_key, new_value), dim=0).reshape(nlayers, chunk_size, nchannels)
 
-    new_cdf_key = torchac_cuda.calculate_cdf(new_key, int(key_bins.max()))
-    new_cdf_value = torchac_cuda.calculate_cdf(new_value, int(value_bins.max()))
-    cdf_int = torch.cat([new_cdf_key, new_cdf_value])
+    if cdf_int is None:
+        cdf_int = torch.cat([torchac_cuda.calculate_cdf(new_key, int(key_bins.max())),
+                             torchac_cuda.calculate_cdf(new_value, int(value_bins.max()))])
 
     output_buffer = torch.zeros(
             (nlayers, nchannels, CGBasics.CACHEGEN_GPU_OUTPUT_BYTES_PER_CHANNEL),
@@ -325,10 +325,20 @@ class CacheGenSerializer(Serializer):
         ret[:config.value_first_layers] = config.value_first_bins
         return ret.cuda()
         
+    def context_cdf(self, tensor):
+        """Build the histogram from all tokens using the unchanged per-layer bins."""
+        if self.fmt == "huggingface":
+            tensor = tensor.permute(0, 1, 3, 2, 4)
+        tables = []
+        for groups, bins in zip(_split_kv(tensor.cuda()), (self.key_bins, self.value_bins)):
+            symbols, _ = torch_quant_vectorized(bins, groups)
+            tables.append(torchac_cuda.calculate_cdf(symbols, int(bins.max())))
+        return torch.cat(tables)
+
     @_lmcache_nvtx_annotate
     def to_bytes(
             self,
-            tensor: torch.Tensor
+            tensor: torch.Tensor, *, cdf=None, include_cdf=True
         ) -> bytes:
         """
         Serialize a pytorch tensor to bytes. The serialized bytes should contain
@@ -348,5 +358,5 @@ class CacheGenSerializer(Serializer):
         ''' expecting a tensor of shape [num_layers, 2, num_tokens, num_heads, head_size] '''
         ntokens = tensor.shape[2]
         output_dict = encode_function(tensor.cuda(), self.cachegen_config, 
-                                      self.key_bins, self.value_bins, ntokens)
-        return output_dict.to_bytes()
+                                      self.key_bins, self.value_bins, ntokens, cdf)
+        return output_dict.to_bytes(include_cdf=include_cdf)

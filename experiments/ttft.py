@@ -5,7 +5,7 @@ import os
 import shutil
 import time
 import torch
-from experiments.chunks import PreparedChunk, prepare, preparation_metadata, restore_chunk, unframe
+from experiments.chunks import DecodeContext, PreparedChunk, prepare, preparation_metadata, restore_chunk, unframe
 from experiments.config import ttft_variants
 from experiments.engine import timed, validate_blob
 from experiments.records import save, ttft_key
@@ -81,13 +81,15 @@ def _persist(folder, packets, prefill_s):
 def _load(engine, folder):
     obj = json.loads((folder / 'prepared.json').read_text())
     packets = []
-    for c in obj['packets']:
+    entries = obj['packets']
+    context = DecodeContext() if len(entries) > 1 and entries[0]['method'].startswith('cachegen') else None
+    for c in entries:
         wire = (folder / c['file']).read_bytes()
         if hashlib.sha256(wire).hexdigest() != c['sha256']:
             raise ValueError('Persisted prepared TTFT bytes corrupted')
         packets.append(PreparedChunk(c['index'], c['start'], c['end'], c['method'], wire,
             engine.restore_function(c['method'], c['end'] - c['start']), c['encode_seconds'], c['metadata'],
-            obj['packets'][-1]['end']))
+            entries[-1]['end'], context))
     return tuple(packets), obj['offline_prefill_seconds']
 
 

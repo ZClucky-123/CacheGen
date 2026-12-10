@@ -86,6 +86,25 @@ def main():
             raise AssertionError('corrupt frame accepted')
         print(dtype, len(wire), 'OK')
 
+    shared = None
+    for index in range(16):
+        src = sample(cdf, torch.uint8)
+        wire = src.to_bytes(include_cdf=index == 0)
+        if index:
+            assert len(src.to_bytes()) - len(wire) == cdf.nbytes
+            for invalid in (None, shared[:, :, :-1]):
+                try:
+                    type(src).from_bytes(wire, external_cdf=invalid)
+                except ValueError:
+                    continue
+                raise AssertionError('absent or incompatible CDF accepted')
+        out = type(src).from_bytes(bytearray(wire), external_cdf=shared)
+        check(src, out)
+        if index:
+            assert out.cdf is shared
+        shared = out.cdf
+    print('16 frames, one embedded CDF, 15 external references OK')
+
 
 if __name__ == '__main__':
     main()

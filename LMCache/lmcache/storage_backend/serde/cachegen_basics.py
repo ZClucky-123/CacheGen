@@ -188,7 +188,7 @@ class CacheGenGPUEncoderOutput:
         return getattr(self, key)
 
     @_lmcache_nvtx_annotate
-    def to_bytes(self) -> bytes:
+    def to_bytes(self, *, include_cdf=True) -> bytes:
         key, value = self.max_tensors_key, self.max_tensors_value
         layers, tokens, _ = key.shape
         geometry = (2 * layers, self.num_heads * self.head_size)
@@ -198,10 +198,10 @@ class CacheGenGPUEncoderOutput:
             raise ValueError('Invalid CacheGen tensor geometry')
         length_type = self.data_chunks[0].bytestream_lengths.dtype
         width = {torch.uint8: 1, torch.int32: 4}[length_type]
-        header = _HEADER.pack(b'CGF1', 1, _SCALES.index(key.dtype), width, 1,
+        header = _HEADER.pack(b'CGF1', 1, _SCALES.index(key.dtype), width, int(include_cdf),
                               layers, self.num_heads, self.head_size, self.cdf.shape[2],
                               tokens, len(self.data_chunks))
-        body = bytearray(_raw(self.cdf))
+        body = bytearray(_raw(self.cdf) if include_cdf else b'')
         body.extend(_raw(key))
         body.extend(_raw(value))
         table = bytearray()
@@ -218,17 +218,21 @@ class CacheGenGPUEncoderOutput:
 
     @staticmethod
     @_lmcache_nvtx_annotate
-    def from_bytes(bs, *, device=None) -> "CacheGenGPUEncoderOutput":
+    def from_bytes(bs, *, device=None, external_cdf=None) -> "CacheGenGPUEncoderOutput":
         if len(bs) < _HEADER.size:
             raise ValueError('Truncated CGF1 header')
         magic, version, scale, width, flags, layers, heads, dim, bins, tokens, count = _HEADER.unpack_from(bs)
         start = _HEADER.size + count * _SEGMENT.size
-        if (magic != b'CGF1' or version != 1 or flags != 1 or scale >= len(_SCALES)
+        if (magic != b'CGF1' or version != 1 or flags not in (0, 1) or scale >= len(_SCALES)
                 or width not in (1, 4) or not min(layers, heads, dim, bins, tokens, count)
                 or start >= len(bs)):
             raise ValueError('Invalid CGF1 header')
         geometry = (2 * layers, heads * dim)
-        cdf_bytes = 2 * geometry[0] * geometry[1] * bins
+        if bool(flags) == (external_cdf is not None):
+            raise ValueError('Expected exactly one embedded or external CDF')
+        if not flags and (external_cdf.shape != (*geometry, bins) or external_cdf.dtype != torch.int16):
+            raise ValueError('External CDF geometry differs')
+        cdf_bytes = flags * 2 * geometry[0] * geometry[1] * bins
         scale_bytes = layers * tokens * (4 if scale == 2 else 2)
         length_bytes = geometry[0] * geometry[1] * width
         end = cdf_bytes + 2 * scale_bytes
@@ -258,7 +262,9 @@ class CacheGenGPUEncoderOutput:
             device = 'cuda' if torch.cuda.is_available() else 'cpu'
         host = torch.frombuffer(bs, dtype=torch.uint8, offset=start)
         raw = host.to(device, non_blocking=True)
-        cdf = raw[:cdf_bytes].view(torch.int16).view(*geometry, bins)
+        cdf = raw[:cdf_bytes].view(torch.int16).view(*geometry, bins) if flags else external_cdf
+        if cdf.device != raw.device:
+            raise ValueError('External CDF device differs')
         scales = raw[cdf_bytes:cdf_bytes + 2 * scale_bytes].view(_SCALES[scale])
         key, value = scales.view(2, layers, tokens, 1).unbind()
         dtype = torch.uint8 if width == 1 else torch.int32

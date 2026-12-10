@@ -86,7 +86,8 @@ def _load(engine, folder):
         if hashlib.sha256(wire).hexdigest() != c['sha256']:
             raise ValueError('Persisted prepared TTFT bytes corrupted')
         packets.append(PreparedChunk(c['index'], c['start'], c['end'], c['method'], wire,
-            engine.restore_function(c['method'], c['end'] - c['start']), c['encode_seconds'], c['metadata']))
+            engine.restore_function(c['method'], c['end'] - c['start']), c['encode_seconds'], c['metadata'],
+            obj['packets'][-1]['end']))
     return tuple(packets), obj['offline_prefill_seconds']
 
 

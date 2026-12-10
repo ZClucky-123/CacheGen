@@ -46,6 +46,7 @@ class PreparedChunk:
     restore: object
     encode_seconds: float
     metadata: dict
+    total_tokens: int = 0
 
     @cached_property
     def sha256(self):
@@ -68,12 +69,34 @@ def prepare_chunk(engine, ids, blob, method, index, start, end):
                 for i in range(0, end - start, INTERNAL_SEGMENT_TOKENS)] if method.startswith('cachegen') else []}
     wire, frame_seconds = timed(lambda: frame(payload, meta))
     meta['payload_bytes'] = len(payload)
-    return PreparedChunk(index, start, end, method, wire, restore, seconds + frame_seconds, meta)
+    return PreparedChunk(index, start, end, method, wire, restore, seconds + frame_seconds, meta, len(ids))
 
 
 def prepare(engine, ids, blob, method, chunk_size):
     return tuple(prepare_chunk(engine, ids, blob, method, index, start, min(start + chunk_size, len(ids)))
                  for index, start in enumerate(range(0, len(ids), chunk_size)))
+
+
+def _append(merged, decoded, start, end, total):
+    if not start and end == total:
+        return decoded
+    # Only extend our own allocation. Adaptive calibration may supply a view
+    # into the original source KV, which must never be overwritten.
+    storage = getattr(merged, '_cachegen_storage', None)
+    if storage is None:
+        shape = list(decoded.shape)
+        shape[3] = total
+        storage = decoded.new_empty(shape)
+        if start:
+            storage.narrow(3, 0, start).copy_(merged)
+    storage.narrow(3, start, end - start).copy_(decoded)
+    if end == total:
+        return storage
+    prefix = storage.narrow(3, 0, end)
+    # A prefix exposes exactly the written tokens, also under inference_mode
+    # where tensor._base is unavailable. No allocation survives the replay.
+    prefix._cachegen_storage = storage
+    return prefix
 
 
 def restore_chunk(engine, prepared, wire, merged):
@@ -92,7 +115,8 @@ def restore_chunk(engine, prepared, wire, merged):
         decoded = prepared.restore(payload)
         if list(decoded.shape) != meta['shape']:
             raise ValueError('Decoded chunk geometry differs')
-        result = decoded if merged is None else torch.cat((merged, decoded), dim=3)
+        result = _append(merged, decoded, prepared.start, prepared.end,
+                         prepared.total_tokens or prepared.end)
     if result.shape[3] != prepared.end:
         raise ValueError('Chunk restoration lost the tail')
     return result

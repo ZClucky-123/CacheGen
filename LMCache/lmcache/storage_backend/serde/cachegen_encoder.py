@@ -241,6 +241,7 @@ def encode_ntokens(cdf_int, encode_input, output_buffer, output_lengths) -> torc
             output_buffer,
             output_lengths,
     )
+    CGBasics.check_lengths(output_lengths)
     byte_tensor = collect_bytes(output_buffer, output_lengths)
     return byte_tensor
     #return byte_tensor.cpu().numpy().tobytes()
@@ -290,7 +291,7 @@ def encode_function(
         )
         data_chunks.append(CacheGenGPUBytestream(
             bytestream = bytestream, 
-            bytestream_lengths = CGBasics.compact_lengths(output_lengths),
+            bytestream_lengths = output_lengths.to(torch.uint8),
             ntokens = end - start,
         ))
 

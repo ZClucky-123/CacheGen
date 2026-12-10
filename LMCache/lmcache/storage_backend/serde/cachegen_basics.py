@@ -2,6 +2,7 @@ import torch
 import io
 import pickle
 import struct
+import numpy as np
 from dataclasses import dataclass
 from typing import List
 from lmcache.utils import _lmcache_nvtx_annotate
@@ -147,17 +148,16 @@ class CacheGenEncoderOutput:
         with io.BytesIO(bs) as f:
             return pickle.load(f)
 
-def compact_lengths(output_lengths):
+def check_lengths(output_lengths):
     # encode_fast_new writes through an int32 accessor. Check before narrowing.
     if not (output_lengths.max() <= 255 and output_lengths.min() >= 0):
         raise OverflowError('Arithmetic stream length outside uint8 range')
-    return output_lengths.to(torch.uint8)
 
 
 @dataclass
 class CacheGenGPUBytestream:
     bytestream: torch.Tensor
-    bytestream_lengths: torch.Tensor  # [nlayers, nchannels, bytestream_length]
+    bytestream_lengths: torch.Tensor  # [nlayers, nchannels]
     ntokens: int
 
     def __getitem__(self, key: str) -> int:
@@ -243,6 +243,15 @@ class CacheGenGPUEncoderOutput:
             segments.append((n, offset, end))
         if total != tokens or start + end != len(bs):
             raise ValueError('Invalid CGF1 payload size')
+
+        # The CUDA decoder indexes each stream by an unchecked prefix sum.
+        # Validate on the host before launching it, without a device sync.
+        for _, offset, end in segments:
+            lengths = np.frombuffer(bs, dtype=np.uint8 if width == 1 else '<i4',
+                                    count=geometry[0] * geometry[1], offset=start + offset)
+            if ((width == 4 and (lengths.min() < 0 or lengths.max() > 255)) or
+                    lengths.sum(dtype=np.int64) != end - offset - length_bytes):
+                raise ValueError('CGF1 lengths differ from stream size')
 
         # One H2D copy from the pinned receive slot. All GPU views share its storage.
         if device is None:

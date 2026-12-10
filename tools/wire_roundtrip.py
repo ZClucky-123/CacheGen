@@ -56,7 +56,7 @@ def main():
     cdf = torch.randint(-32768, 32768, (64, 1024, 33), dtype=torch.int16)
     for invalid in (-1, 256):
         try:
-            basics.compact_lengths(torch.tensor([invalid], dtype=torch.int32))
+            basics.check_lengths(torch.tensor([invalid], dtype=torch.int32))
         except OverflowError:
             continue
         raise AssertionError('length overflow accepted')
@@ -64,7 +64,8 @@ def main():
     before = len(original.to_bytes())
     for part in original.data_chunks:
         wide = part.bytestream_lengths
-        part.bytestream_lengths = basics.compact_lengths(wide)
+        basics.check_lengths(wide)
+        part.bytestream_lengths = wide.to(torch.uint8)
         same(wide, part.bytestream_lengths.int())
         same(wide.flatten().cumsum(0), part.bytestream_lengths.flatten().cumsum(0))
     print('4K length bytes saved', 16 * 3 * 64 * 1024 * 3,
@@ -73,7 +74,10 @@ def main():
         src = sample(cdf, dtype)
         wire = src.to_bytes()
         check(src, type(src).from_bytes(bytearray(wire)))
-        for bad in (wire[:-1], b'CGV3' + wire[4:], wire[:4] + b'X' + wire[5:],
+        corrupt = bytearray(wire)
+        offset = basics._SEGMENT.unpack_from(wire, basics._HEADER.size)[1]
+        corrupt[basics._HEADER.size + 3 * basics._SEGMENT.size + offset] ^= 1
+        for bad in (corrupt, wire[:-1], b'CGV3' + wire[4:], wire[:4] + b'X' + wire[5:],
                     wire[:36] + bytes(4) + wire[40:]):
             try:
                 type(src).from_bytes(bad)

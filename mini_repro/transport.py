@@ -11,6 +11,35 @@ import threading
 import time
 
 
+class ReceivePool:
+    """One slot per message. Views stay valid until the next replay on this thread."""
+
+    def __init__(self):
+        self.slots = []
+
+    def reserve(self, messages):
+        import torch
+        views = []
+        for i, message in enumerate(messages):
+            n = len(message)
+            if i == len(self.slots):
+                self.slots.append(memoryview(b''))
+            if len(self.slots[i]) < n:
+                storage = torch.empty(n, dtype=torch.uint8, pin_memory=True)
+                self.slots[i] = memoryview(storage.numpy())
+            views.append(self.slots[i][:n])
+        return views
+
+
+_replay_state = threading.local()
+
+
+def replay_pool():
+    if not hasattr(_replay_state, 'pool'):
+        _replay_state.pool = ReceivePool()
+    return _replay_state.pool
+
+
 def _bandwidth(value):
     if value is not None and (not math.isfinite(value) or value <= 0):
         raise ValueError('bandwidth must be positive or None for unlimited')
@@ -33,7 +62,8 @@ def _get(items, cancelled):
 
 
 def transfer_chunks(messages, bandwidth_gbps, restore, *, mode='chunk_serial',
-                    queue_capacity=1, chunk_bytes=None, origin=None, analyze_timeline=True):
+                    queue_capacity=1, chunk_bytes=None, origin=None, analyze_timeline=True,
+                    receive_pool=None):
     """Transfer prepared complete messages over ONE connection and restore them.
 
     All times are relative to origin, taken by TTFT callers before socket setup.
@@ -55,6 +85,7 @@ def transfer_chunks(messages, bandwidth_gbps, restore, *, mode='chunk_serial',
     origin = time.perf_counter() if origin is None else origin
     clock = lambda: time.perf_counter() - origin
     quantum = chunk_bytes or min(1 << 20, max(65536, int((bandwidth_gbps or 10) * 125000)))
+    buffers = receive_pool.reserve(messages) if receive_pool is not None else None
     sender, receiver = socket.socketpair()
     sender.settimeout(.2)
     receiver.settimeout(.2)
@@ -117,7 +148,7 @@ def transfer_chunks(messages, bandwidth_gbps, restore, *, mode='chunk_serial',
                 capacity_start = clock()
                 _acquire(slots, cancelled)
                 capacity_end = clock()
-                buffer = bytearray(len(payload))
+                buffer = buffers[index] if buffers is not None else bytearray(len(payload))
                 target = memoryview(buffer)
                 row.update(chunk_index=index, message_bytes=len(payload),
                     receiver_permission_wait_seconds=capacity_start - permission_start,

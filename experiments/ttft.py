@@ -9,7 +9,7 @@ from experiments.chunks import PreparedChunk, prepare, preparation_metadata, res
 from experiments.config import ttft_variants
 from experiments.engine import timed, validate_blob
 from experiments.records import save, ttft_key
-from mini_repro.transport import transfer_chunks, overlap_timeline
+from mini_repro.transport import transfer_chunks, overlap_timeline, replay_pool
 from mini_repro.ttft import measurement_schedule
 from experiments.numerics import cached_reference, audit_generation, compare_kv
 
@@ -35,7 +35,8 @@ def replay(engine, cfg, packets, bandwidth, mode, context, suffix):
         return merged
     result = transfer_chunks([c.wire for c in packets], bandwidth, restore, mode=mode,
         queue_capacity=cfg['transport']['queue_capacity'],
-        chunk_bytes=cfg['transport']['pacing_quantum_bytes'], origin=start, analyze_timeline=False)
+        chunk_bytes=cfg['transport']['pacing_quantum_bytes'], origin=start, analyze_timeline=False,
+        receive_pool=replay_pool())
     token, first_s = timed(lambda: engine.first(merged, suffix) if whole_text else engine.first(context, suffix, merged))
     wall = time.perf_counter() - start  # CPU integer token is ready.
     # All equality, finite checks and metadata enrichment are outside TTFT.

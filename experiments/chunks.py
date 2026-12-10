@@ -28,10 +28,12 @@ def unframe(wire):
     magic, metadata_bytes, payload_bytes = HEADER.unpack_from(wire)
     if magic != MAGIC or len(wire) != HEADER.size + metadata_bytes + payload_bytes:
         raise ValueError('Invalid complete message size/magic')
-    metadata = json.loads(wire[HEADER.size:HEADER.size + metadata_bytes])
+    metadata = json.loads(bytes(wire[HEADER.size:HEADER.size + metadata_bytes]))
     if metadata['payload_bytes'] != payload_bytes:
         raise ValueError('Payload size differs from metadata')
-    return metadata, wire[HEADER.size + metadata_bytes:]
+    payload = wire[HEADER.size + metadata_bytes:]
+    # Only text token repair needs a decode() method.
+    return metadata, bytes(payload) if metadata.get('method') == 'text' else payload
 
 
 @dataclass(frozen=True)

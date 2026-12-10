@@ -1,6 +1,7 @@
 import torch
 import io
 import pickle
+import struct
 from dataclasses import dataclass
 from typing import List
 from lmcache.utils import _lmcache_nvtx_annotate
@@ -162,7 +163,19 @@ class CacheGenGPUBytestream:
     def __getitem__(self, key: str) -> int:
         return getattr(self, key)
 
-@dataclass 
+# Little-endian CGF1: magic/version, scale type, length width, flags,
+# layers, heads, head width, CDF width, tokens and segment count.
+# Body: CDF, K/V scales, then [lengths, stream] for each segment.
+_HEADER = struct.Struct('<4s4B6I')
+_SEGMENT = struct.Struct('<III')  # tokens, body-relative offset, stream bytes
+_SCALES = (torch.float16, torch.bfloat16, torch.float32)
+
+
+def _raw(tensor):
+    return tensor.contiguous().view(torch.uint8).cpu().numpy().tobytes()
+
+
+@dataclass
 class CacheGenGPUEncoderOutput:
     data_chunks: List[CacheGenGPUBytestream]
     cdf: torch.Tensor
@@ -176,13 +189,73 @@ class CacheGenGPUEncoderOutput:
 
     @_lmcache_nvtx_annotate
     def to_bytes(self) -> bytes:
-        """ Save the output to a file """
-        with io.BytesIO() as f:
-            pickle.dump(self, f)
-            return f.getvalue()
+        key, value = self.max_tensors_key, self.max_tensors_value
+        layers, tokens, _ = key.shape
+        geometry = (2 * layers, self.num_heads * self.head_size)
+        if (key.shape != (layers, tokens, 1) or value.shape != key.shape or
+                key.dtype != value.dtype or self.cdf.shape[:2] != geometry or
+                self.cdf.dtype != torch.int16):
+            raise ValueError('Invalid CacheGen tensor geometry')
+        length_type = self.data_chunks[0].bytestream_lengths.dtype
+        width = {torch.uint8: 1, torch.int32: 4}[length_type]
+        header = _HEADER.pack(b'CGF1', 1, _SCALES.index(key.dtype), width, 1,
+                              layers, self.num_heads, self.head_size, self.cdf.shape[2],
+                              tokens, len(self.data_chunks))
+        body = bytearray(_raw(self.cdf))
+        body.extend(_raw(key))
+        body.extend(_raw(value))
+        table = bytearray()
+        for part in self.data_chunks:
+            lengths = part.bytestream_lengths
+            if (lengths.shape != geometry or lengths.dtype != length_type or
+                    part.bytestream.dtype != torch.uint8 or part.bytestream.ndim != 1):
+                raise ValueError('Invalid CacheGen segment')
+            body.extend(bytes(-len(body) % width))
+            table.extend(_SEGMENT.pack(part.ntokens, len(body), part.bytestream.numel()))
+            body.extend(_raw(lengths))
+            body.extend(_raw(part.bytestream))
+        return b''.join((header, table, body))
 
     @staticmethod
     @_lmcache_nvtx_annotate
-    def from_bytes(bs: bytes) -> "CacheGenGPUEncoderOutput":
-        with io.BytesIO(bs) as f:
-            return pickle.load(f)
+    def from_bytes(bs, *, device=None) -> "CacheGenGPUEncoderOutput":
+        if len(bs) < _HEADER.size:
+            raise ValueError('Truncated CGF1 header')
+        magic, version, scale, width, flags, layers, heads, dim, bins, tokens, count = _HEADER.unpack_from(bs)
+        start = _HEADER.size + count * _SEGMENT.size
+        if (magic != b'CGF1' or version != 1 or flags != 1 or scale >= len(_SCALES)
+                or width not in (1, 4) or not min(layers, heads, dim, bins, tokens, count)
+                or start >= len(bs)):
+            raise ValueError('Invalid CGF1 header')
+        geometry = (2 * layers, heads * dim)
+        cdf_bytes = 2 * geometry[0] * geometry[1] * bins
+        scale_bytes = layers * tokens * (4 if scale == 2 else 2)
+        length_bytes = geometry[0] * geometry[1] * width
+        end = cdf_bytes + 2 * scale_bytes
+        segments = []
+        total = 0
+        for i in range(count):
+            n, offset, size = _SEGMENT.unpack_from(bs, _HEADER.size + i * _SEGMENT.size)
+            if not 0 < n <= CACHEGEN_SAFE_ENCODE_TOKENS or offset != end + (-end % width):
+                raise ValueError('Invalid CGF1 segment descriptor')
+            total += n
+            end = offset + length_bytes + size
+            segments.append((n, offset, end))
+        if total != tokens or start + end != len(bs):
+            raise ValueError('Invalid CGF1 payload size')
+
+        # One H2D copy from the pinned receive slot. All GPU views share its storage.
+        if device is None:
+            device = 'cuda' if torch.cuda.is_available() else 'cpu'
+        host = torch.frombuffer(bs, dtype=torch.uint8, offset=start)
+        raw = host.to(device, non_blocking=True)
+        cdf = raw[:cdf_bytes].view(torch.int16).view(*geometry, bins)
+        scales = raw[cdf_bytes:cdf_bytes + 2 * scale_bytes].view(_SCALES[scale])
+        key, value = scales.view(2, layers, tokens, 1).unbind()
+        dtype = torch.uint8 if width == 1 else torch.int32
+        parts = []
+        for n, offset, end in segments:
+            split = offset + length_bytes
+            lengths = raw[offset:split].view(dtype).view(geometry)
+            parts.append(CacheGenGPUBytestream(raw[split:end], lengths, n))
+        return CacheGenGPUEncoderOutput(parts, cdf, key, value, heads, dim)

@@ -73,6 +73,13 @@ def main():
         src = sample(cdf, dtype)
         wire = src.to_bytes()
         check(src, type(src).from_bytes(bytearray(wire)))
+        for bad in (wire[:-1], b'CGV3' + wire[4:], wire[:4] + b'X' + wire[5:],
+                    wire[:36] + bytes(4) + wire[40:]):
+            try:
+                type(src).from_bytes(bad)
+            except ValueError:
+                continue
+            raise AssertionError('corrupt frame accepted')
         print(dtype, len(wire), 'OK')
 
 

@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-10",
+  "branch": "feat/shared-cdf-wireformat",
+  "baseline": "274ecfaf80be252955b933cd54ccdd10d6c65cb3",
+  "environment": {
+    "local": "Windows, RTX 4060 Laptop, d2l, PyTorch 2.11.0+cu128",
+    "cuda": "Conda cuda-nvcc 12.8 in a separate prefix. Built the repo CUDA kernels in a scratch directory with MSVC 14.44, using ATen headers/names instead of the full torch headers for NVCC, and qualifying pybind11::bytes. Repository CUDA sources unchanged.",
+    "dependencies": "Local V-2 used real torchac_cuda and an empty shim for the frozen encoder’s unused CPU torchac import. The shim does not implement the separate paper CPU codec. Optional nvtx, redis and async_timeout installed outside d2l."
+  },
+  "server": {
+    "command": "python tools/wire_server_series.py > wire-4k.jsonl",
+    "requirements": "Full branch history, model snapshot and HF_HOME, frozen FastChat/Transformers dependencies, torchac and torchac_cuda. Run at repo root. Each process archives 274ecfa for reference and compares symbols and KV before timing.",
+    "case": "longchat-0-4096 / cachegen2 / 16 x 256 / chunk_serial / 10 Gbps / warmup 2 / repeats 10",
+    "status": "Pending. Local socketpair is throughput limited and the pinned Mistral checkpoint is absent. Nulls denote unmeasured server values.",
+    "series": [
+      {
+        "step": "baseline",
+        "commit": "274ecfa",
+        "mean_ttft_seconds": 0.5408856429159641,
+        "wire_bytes": 151829189,
+        "mean_reconstruct_seconds": 0.17420581057667733
+      },
+      {
+        "step": "A-1",
+        "commit": "1910904",
+        "mean_ttft_seconds": null,
+        "wire_bytes": null,
+        "mean_reconstruct_seconds": null
+      },
+      {
+        "step": "A-2",
+        "commit": "a087e94",
+        "mean_ttft_seconds": null,
+        "wire_bytes": null,
+        "mean_reconstruct_seconds": null
+      },
+      {
+        "step": "B-3",
+        "commit": "72d14cf",
+        "mean_ttft_seconds": null,
+        "wire_bytes": null,
+        "mean_reconstruct_seconds": null
+      },
+      {
+        "step": "B-6",
+        "commit": "1480a54",
+        "mean_ttft_seconds": null,
+        "wire_bytes": null,
+        "mean_reconstruct_seconds": null
+      },
+      {
+        "step": "C",
+        "commit": "9989ac9",
+        "mean_ttft_seconds": null,
+        "wire_bytes": null,
+        "mean_reconstruct_seconds": null
+      },
+      {
+        "step": "length checks",
+        "commit": "f7a7a52",
+        "mean_ttft_seconds": null,
+        "wire_bytes": null,
+        "mean_reconstruct_seconds": null
+      },
+      {
+        "step": "B-1",
+        "commit": "ce1b9ba",
+        "mean_ttft_seconds": null,
+        "wire_bytes": null,
+        "mean_reconstruct_seconds": null
+      }
+    ]
+  },
+  "historical": {
+    "source": "output/brainstorm-transport/ttft_records.json, filtered by 4096, cachegen2, chunk_serial, 10 Gbps. Series baseline above is the first case only.",
+    "observations": 50,
+    "mean_ttft_seconds": 0.5104932770133018,
+    "mean_reconstruct_seconds": 0.17319923922419547,
+    "mean_wire_bytes": 151884628.6,
+    "copy_ms": 38.639037,
+    "allocation_window_ms": 67.536703,
+    "definition": "Sum data_available minus receive_end and receive_start minus capacity_wait_end across frames. Allocation window includes view creation and bookkeeping."
+  },
+  "local_isolation": {
+    "method": "No sockets. Exact 16 frame sizes from first historical row. Two warmups, 20 paired randomized rounds. Retain allocated buffers and copies until timer stop. Pinned pool pre-touched. Reused harness.payload and harness.spin_restore(0.1732/16) for separate serial and pipeline byte checks with transport_nocopy and pooled transport.",
+    "frame_bytes": [
+      9704684,
+      9490749,
+      9536692,
+      9486353,
+      9515360,
+      9436584,
+      9488084,
+      9403394,
+      9436049,
+      9458763,
+      9492789,
+      9466036,
+      9428972,
+      9486807,
+      9465404,
+      9532469
+    ],
+    "columns": [
+      "bytearray+bytes",
+      "A-1 only",
+      "A-2 only",
+      "A-1+A-2"
+    ],
+    "mean_ms": [
+      128.03447,
+      60.43438,
+      63.544985,
+      0.05914
+    ],
+    "sample_sd_ms": [
+      10.9164,
+      6.738,
+      7.29,
+      0.0194
+    ],
+    "savings_ms": [
+      0,
+      67.60009,
+      64.489485,
+      127.97533
+    ],
+    "samples_ms": [
+      [
+        115.6343,
+        62.4002,
+        62.668,
+        0.0363
+      ],
+      [
+        124.0439,
+        61.1264,
+        62.8991,
+        0.0353
+      ],
+      [
+        122.2143,
+        49.2714,
+        52.371,
+        0.0402
+      ],
+      [
+        105.4518,
+        48.5239,
+        50.1623,
+        0.0648
+      ],
+      [
+        104.734,
+        48.0695,
+        49.7786,
+        0.0369
+      ],
+      [
+        115.2793,
+        49.3264,
+        50.5281,
+        0.038
+      ],
+      [
+        137.2066,
+        63.5447,
+        62.933,
+        0.0614
+      ],
+      [
+        133.8142,
+        60.2916,
+        72.1538,
+        0.0811
+      ],
+      [
+        141.7433,
+        63.6398,
+        68.3853,
+        0.0559
+      ],
+      [
+        131.8986,
+        69.0247,
+        69.2125,
+        0.0474
+      ],
+      [
+        137.9681,
+        65.3135,
+        73.297,
+        0.056
+      ],
+      [
+        136.8073,
+        67.1705,
+        64.0829,
+        0.0659
+      ],
+      [
+        139.6956,
+        67.4787,
+        64.2172,
+        0.0984
+      ],
+      [
+        135.4311,
+        66.3477,
+        64.774,
+        0.065
+      ],
+      [
+        133.2282,
+        60.0776,
+        67.6611,
+        0.0757
+      ],
+      [
+        137.1984,
+        62.2812,
+        71.695,
+        0.0531
+      ],
+      [
+        122.6073,
+        60.0799,
+        64.2252,
+        0.0462
+      ],
+      [
+        125.2878,
+        59.2367,
+        68.0452,
+        0.0772
+      ],
+      [
+        130.8499,
+        57.6308,
+        67.1359,
+        0.0986
+      ],
+      [
+        129.5954,
+        67.8524,
+        64.6745,
+        0.0494
+      ]
+    ]
+  },
+  "synthetic_serde": {
+    "method": "wire_roundtrip.sample, seed 274, 16 copies of one 256-token CUDA fixture with local CDF in each frame, 1 warmup + 10 trials. Pinned input, synchronize per frame. Deserialization only. Separate Windows runs with varying load. Pickle GPU load times are environment-specific. No extrapolation to server TTFT.",
+    "rows": [
+      {
+        "format": "pickle int32",
+        "bytes_16_frames": 140397312,
+        "mean_seconds": 2.779108,
+        "sd_seconds": 0.031505
+      },
+      {
+        "format": "pickle uint8",
+        "bytes_16_frames": 130960176,
+        "mean_seconds": 7.389503,
+        "sd_seconds": 0.11757
+      },
+      {
+        "format": "CGF1 uint8 before length sum check",
+        "bytes_16_frames": 130911856,
+        "mean_seconds": 0.013128,
+        "sd_seconds": 0.000758
+      },
+      {
+        "format": "CGF1 uint8 with length sum check",
+        "bytes_16_frames": 130911856,
+        "mean_seconds": 0.017663,
+        "sd_seconds": 0.001459
+      }
+    ],
+    "length_data_saved_bytes": 9437184,
+    "pickle_net_saved_bytes": 9437136,
+    "flat_net_saved_bytes": 48320
+  },
+  "assembly": {
+    "method": "brainstorm-restore/bench_restore.py cat_incremental vs actual _append, FP16 [32,2,8,4096,128], zero creation included, synchronized, 2 warmups + 10 trials. Prefix storage and 3/3/1 tail checked.",
+    "median_cat_ms": 49.03025,
+    "median_preallocated_ms": 7.90985
+  },
+  "v2_local": {
+    "method": "python tools/codec_roundtrip.py, seeded two-layer Llama prefill, 4096 tokens, real GPU codec. Checked persisted replay against pipeline, validate_blob, wire identity, raw first token, frozen decoded uint8 symbols and FP16 KV as values and bytes.",
+    "baseline": {
+      "baseline": "274ecfaf80be252955b933cd54ccdd10d6c65cb3",
+      "wire_bytes": 511172,
+      "frames": [
+        31955,
+        31933,
+        31940,
+        31946,
+        31928,
+        31944,
+        31916,
+        31937,
+        31929,
+        31976,
+        31958,
+        31968,
+        31935,
+        31959,
+        31973,
+        31975
+      ],
+      "stream_bytes": 262487
+    },
+    "optimized": {
+      "bitwise_equal": true,
+      "wire_bytes": 321671,
+      "frames": [
+        28072,
+        19579,
+        19567,
+        19572,
+        19551,
+        19560,
+        19546,
+        19548,
+        19551,
+        19599,
+        19582,
+        19581,
+        19573,
+        19581,
+        19605,
+        19604
+      ],
+      "stream_bytes": 265466
+    }
+  },
+  "mistral_projection_only": {
+    "baseline_bytes": 151829189,
+    "cdf_bytes_removed": 64880640,
+    "stream_bytes_before": 69459816,
+    "stream_bytes_after": 73183595,
+    "shared_cdf_net_saved": 61156861,
+    "uint8_data_saved": 9437184,
+    "before_framing_adjustment": 81235144,
+    "acceptance": "Approximately 81.2 MB. Report actual CGF1 sizes separately. B-6 must not increase bytes."
+  },
+  "tests": {
+    "passed": [
+      "V-1, including bad lengths, truncated header/body, missing and incompatible CDF",
+      "V-2 local",
+      "test_receive_pool, test_codec_levels_gpu, test_v3_mechanisms and test_larger_readiness"
+    ],
+    "full": "PYTHONUTF8=1 python -m unittest discover -s tests. 149 tests, 1 failure and 21 errors. Windows path separators, shell/Unix fcntl, archive integrity, missing FastChat, separate paper CPU/CUDA extensions, FP16/FP32 comparisons and SQLite file lock. The last three individual tests (two dtype and one lock) also failed on exported 274ecfa.",
+    "review": "Independent cross-module review. Added host-side segment sum validation and pre-gather overflow rejection.",
+    "hashes": "Existing persistence, test provenance and archive checks only."
+  }
+}

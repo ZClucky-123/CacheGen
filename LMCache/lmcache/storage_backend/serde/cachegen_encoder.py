@@ -291,7 +291,7 @@ def encode_function(
         )
         data_chunks.append(CacheGenGPUBytestream(
             bytestream = bytestream, 
-            bytestream_lengths = output_lengths.clone(),
+            bytestream_lengths = CGBasics.compact_lengths(output_lengths),
             ntokens = end - start,
         ))
 

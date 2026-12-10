@@ -146,6 +146,13 @@ class CacheGenEncoderOutput:
         with io.BytesIO(bs) as f:
             return pickle.load(f)
 
+def compact_lengths(output_lengths):
+    # encode_fast_new writes through an int32 accessor. Check before narrowing.
+    if not (output_lengths.max() <= 255 and output_lengths.min() >= 0):
+        raise OverflowError('Arithmetic stream length outside uint8 range')
+    return output_lengths.to(torch.uint8)
+
+
 @dataclass
 class CacheGenGPUBytestream:
     bytestream: torch.Tensor

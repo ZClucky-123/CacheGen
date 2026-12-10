@@ -54,6 +54,21 @@ def main():
     torch.manual_seed(274)
     torch.set_num_threads(2)
     cdf = torch.randint(-32768, 32768, (64, 1024, 33), dtype=torch.int16)
+    for invalid in (-1, 256):
+        try:
+            basics.compact_lengths(torch.tensor([invalid], dtype=torch.int32))
+        except OverflowError:
+            continue
+        raise AssertionError('length overflow accepted')
+    original = sample(cdf, torch.int32)
+    before = len(original.to_bytes())
+    for part in original.data_chunks:
+        wide = part.bytestream_lengths
+        part.bytestream_lengths = basics.compact_lengths(wide)
+        same(wide, part.bytestream_lengths.int())
+        same(wide.flatten().cumsum(0), part.bytestream_lengths.flatten().cumsum(0))
+    print('4K length bytes saved', 16 * 3 * 64 * 1024 * 3,
+          'serialized delta', 16 * (before - len(original.to_bytes())))
     for dtype in (torch.int32, torch.uint8):
         src = sample(cdf, dtype)
         wire = src.to_bytes()

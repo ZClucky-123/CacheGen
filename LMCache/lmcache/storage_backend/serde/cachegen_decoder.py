@@ -67,7 +67,7 @@ def decode_chunk(
     #        target_buffer)
     #bytes_tensor = bytes_to_tensor(data_chunk.bytestream)
     bytes_tensor = data_chunk.bytestream
-    length_prefsum = data_chunk.bytestream_lengths.flatten().cumsum(0).reshape(data_chunk.bytestream_lengths.shape)
+    length_prefsum = data_chunk.bytestream_lengths.flatten().cumsum(0, dtype=torch.int64).reshape(data_chunk.bytestream_lengths.shape)
     torchac_cuda.decode_fast_prefsum(
             cdf,
             bytes_tensor,

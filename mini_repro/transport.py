@@ -137,11 +137,10 @@ def transfer_chunks(messages, bandwidth_gbps, restore, *, mode='chunk_serial',
                         raise RuntimeError('Truncated local transport')
                     offset += count
                 row['receive_end'] = clock()
-                received = bytes(buffer)
                 row['data_available'] = clock()
                 row['effective_transfer_seconds'] = row['data_available'] - row['receive_start']
                 row['actual_bandwidth_gbps'] = len(payload) * 8 / max(row['effective_transfer_seconds'], 1e-12) / 1e9
-                completed.put((index, received))
+                completed.put((index, buffer))
         except BaseException as error:
             errors.append(error)
             cancelled.set()

@@ -20,6 +20,19 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 class StreamingTests(unittest.TestCase):
+    def test_invalid_persisted_ends_fail_before_reading_payloads(self):
+        from experiments.ttft import _load
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for ends, reason in [([], 'token count'), ([3, 3, 7], 'strictly increasing'),
+                                 ([5, 3, 7], 'strictly increasing'), ([3, 6], 'token count'),
+                                 ([3, 8], 'token count')]:
+                with self.subTest(ends=ends):
+                    manifest = {'packets': [{'end': end} for end in ends]}
+                    (folder / 'prepared.json').write_text(json.dumps(manifest))
+                    with self.assertRaisesRegex(ValueError, reason):
+                        _load(None, folder, 7)
+
     def test_receiver_availability_waits_for_full_budget_including_short_tail(self):
         # One short final quantum is the whole message: send-then-sleep would
         # make the receiver observe it immediately, despite a correct total time.
@@ -184,7 +197,7 @@ class MechanismGPUTests(unittest.TestCase):
             self.assertEqual([c.end - c.start for c in packets], [3, 3, 1])
             with tempfile.TemporaryDirectory() as temp:
                 _persist(Path(temp), packets, .1)
-                reopened, _ = _load(engine, Path(temp))
+                reopened, _ = _load(engine, Path(temp), len(ids))
                 self.assertEqual([p.wire for p in reopened], [p.wire for p in packets])
             results = [replay(engine, cfg, packets, None, mode, ids, suffix) for mode in ('chunk_serial', 'chunk_pipeline')]
             self.assertTrue(torch.equal(results[0][0], results[1][0]))

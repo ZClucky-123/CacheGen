@@ -78,10 +78,18 @@ def _persist(folder, packets, prefill_s):
     save(folder / 'prepared.json', {'packets': entries, 'offline_prefill_seconds': prefill_s})
 
 
-def _load(engine, folder):
+def _load(engine, folder, expected_tokens):
     obj = json.loads((folder / 'prepared.json').read_text())
     packets = []
     entries = obj['packets']
+    previous = 0
+    for entry in entries:
+        end = entry['end']
+        if type(end) is not int or end <= previous:
+            raise ValueError('Persisted chunk ends must be strictly increasing')
+        previous = end
+    if not entries or previous != expected_tokens:
+        raise ValueError('Persisted token count differs from context')
     context = DecodeContext() if len(entries) > 1 and entries[0]['method'].startswith('cachegen') else None
     for c in entries:
         wire = (folder / c['file']).read_bytes()
@@ -89,7 +97,7 @@ def _load(engine, folder):
             raise ValueError('Persisted prepared TTFT bytes corrupted')
         packets.append(PreparedChunk(c['index'], c['start'], c['end'], c['method'], wire,
             engine.restore_function(c['method'], c['end'] - c['start']), c['encode_seconds'], c['metadata'],
-            entries[-1]['end'], context))
+            expected_tokens, context))
     return tuple(packets), obj['offline_prefill_seconds']
 
 
@@ -119,7 +127,7 @@ def ttft(engine, cfg, selected, run, journal, job, progress):
             for method in p['methods']:
                 folder = pending / str(size) / method
                 if (folder / 'prepared.json').exists():
-                    packets, original_prefill_s = _load(engine, folder)
+                    packets, original_prefill_s = _load(engine, folder, len(context))
                 else:
                     packets = prepare(engine, context, blob, method, size)
                     original_prefill_s = prefill_s

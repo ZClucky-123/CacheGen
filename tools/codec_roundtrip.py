@@ -5,6 +5,7 @@ python tools/codec_roundtrip.py --mistral          # frozen 4K case and TTFT
 Use --source DIR to measure another checkout with this same harness.
 """
 import argparse
+import inspect
 import json
 from pathlib import Path
 import statistics
@@ -53,7 +54,9 @@ def verify(args):
     packets = prepare(engine, ids, blob, 'cachegen2', 256)
     with tempfile.TemporaryDirectory() as folder:
         _persist(Path(folder), packets, 0.)
-        reopened, _ = _load(engine, Path(folder))
+        # The frozen checkout and earlier series steps use the two-argument API.
+        kwargs = {'expected_tokens': len(ids)} if 'expected_tokens' in inspect.signature(_load).parameters else {}
+        reopened, _ = _load(engine, Path(folder), **kwargs)
     if [p.wire for p in packets] != [p.wire for p in reopened]:
         raise RuntimeError('Persisted wire differs')
     ctx = getattr(reopened[0], 'context', None)

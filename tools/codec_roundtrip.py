@@ -3,11 +3,15 @@
 python tools/codec_roundtrip.py                    # small local Llama prefill
 python tools/codec_roundtrip.py --geometry mistral # random weights, full KV geometry
 python tools/codec_roundtrip.py --mistral          # frozen 4K case and TTFT
+python tools/codec_roundtrip.py --whole           # frozen quality-gate inputs
 Use --source DIR to measure another checkout with this same harness.
 Use --expect-shared-cdf for revisions that transmit one CDF per context.
 """
 import argparse
+from contextlib import contextmanager
+import hashlib
 import inspect
+from itertools import product
 import json
 from pathlib import Path
 import statistics
@@ -19,6 +23,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = '274ecfaf80be252955b933cd54ccdd10d6c65cb3'
+CONFIG = ROOT / 'experiments/configs/larger-mistral.json'
+SELECTION = ROOT / 'results/mistral/larger/v3-larger-stable-20261025/selection.json'
+MODES = ('chunk_serial', 'chunk_pipeline')
 
 
 def coverage(cdf, codec):
@@ -42,13 +49,7 @@ def coverage(cdf, codec):
     return dict(cdf_shape=list(cdf.shape), cdf_bytes=cdf.nbytes, groups=groups)
 
 
-def describe_wire(packets, header, lengths):
-    prefixes = []
-    for packet in packets:
-        _, metadata_bytes, _ = header.unpack_from(packet.wire)
-        start = header.size + metadata_bytes
-        prefixes.append(packet.wire[start:start + 8])
-
+def describe_wire(prefixes, lengths):
     dtypes = {str(length.dtype).removeprefix('torch.') for length in lengths}
     if len(dtypes) != 1 or not dtypes <= {'int32', 'uint8'}:
         raise RuntimeError(f'Unexpected wire length dtypes: {dtypes}')
@@ -71,7 +72,8 @@ def describe_wire(packets, header, lengths):
     raise RuntimeError('Unexpected or mixed wire containers')
 
 
-def capture_replay(replay, decoder, *args):
+@contextmanager
+def capture_decode(decoder):
     decode = decoder.decode_function_gpu
     output_type = decoder.CacheGenGPUEncoderOutput
     from_bytes = output_type.from_bytes
@@ -92,6 +94,11 @@ def capture_replay(replay, decoder, *args):
     # comparisons, or coverage statistics are performed inside the timing window.
     with patch.object(output_type, 'from_bytes', staticmethod(capture_scales)), \
             patch.object(decoder, 'decode_function_gpu', capture_symbols):
+        yield frames, scales
+
+
+def capture_replay(replay, decoder, *args):
+    with capture_decode(decoder) as (frames, scales):
         kv, row = replay(*args)
     return kv, row, frames, scales
 
@@ -138,6 +145,70 @@ def compare_tensors(actual, expected, run, comparisons):
         comparisons[label] = all(matches)
 
 
+def tensor_identity(tensor):
+    import torch
+
+    # Hash the complete byte representation, along with shape and dtype.
+    raw = tensor.contiguous().view(torch.uint8).cpu().numpy()
+    return dict(shape=list(tensor.shape), dtype=str(tensor.dtype),
+                sha256=hashlib.sha256(raw).hexdigest())
+
+
+def verify_whole(args, engine, decoder, validate_blob, selected):
+    import torch
+
+    # These are exactly the two input sets used to compute quality.csv acceptance.
+    references = {} if args.write_reference else json.loads(args.reference.read_text(encoding='utf8'))
+    for kind, field in (('quality', 'context_ids'), ('controlled', 'input_ids')):
+        for case in selected[kind]:
+            ids = case[field]
+            case_id = case['case_id']
+            blob = engine.prefill(ids)
+            raw_identity = tensor_identity(blob)
+            for level in (1, 2, 3):
+                method = f'cachegen{level}'
+                key = f'{kind}/{case_id}/{method}'
+                payload, _, restore = engine.encode(blob, method)
+                with capture_decode(decoder) as (frames, scales):
+                    kv = restore(payload)
+                if len(frames) != 1 or len(scales) != 1:
+                    raise RuntimeError(f'{key}: whole restore must decode one frame')
+                cdf, parts, layers, tokens, symbols = frames[0]
+                if (layers != blob.shape[0] or tokens != len(ids) or symbols.dtype != torch.uint8 or
+                        symbols.numel() != 2 * layers * tokens * cdf.shape[1] or
+                        sum(part.ntokens for part in parts) != tokens):
+                    raise RuntimeError(f'{key}: unexpected whole-frame decode geometry')
+                validate_blob(kv, blob)
+                max_key, max_value = scales[0]
+                tensors = dict(raw_kv=raw_identity, symbols=tensor_identity(symbols),
+                               kv=tensor_identity(kv), max_tensors_key=tensor_identity(max_key),
+                               max_tensors_value=tensor_identity(max_value))
+                info = dict(wire_bytes=len(payload), kv_mae=float((blob - kv).abs().float().mean()),
+                            wire_format=describe_wire([payload[:8]], [p.bytestream_lengths for p in parts]),
+                            tensors=tensors)
+                if args.write_reference:
+                    references[key] = info
+                else:
+                    reference = references[key]
+                    for name, identity in tensors.items():
+                        if reference['tensors'][name] != identity:
+                            raise RuntimeError(f'{key}.{name}: tensor bytes differ from {BASE}')
+                    if info['kv_mae'] != reference['kv_mae']:
+                        raise RuntimeError(f'{key}: KV MAE differs from {BASE}')
+                    print(json.dumps(dict(
+                        step='whole', baseline=BASE, kind=kind, case_id=case_id, context_tokens=tokens,
+                        method=method, bitwise_equal=True, compared=list(tensors),
+                        baseline_wire_bytes=reference['wire_bytes'],
+                        wire_delta_bytes=info['wire_bytes'] - reference['wire_bytes'],
+                        baseline_kv_mae=reference['kv_mae'],
+                        baseline_wire_format=reference['wire_format'], **info)), flush=True)
+                del payload, restore, kv, frames, scales, cdf, parts, symbols, max_key, max_value
+            del blob
+            print(f'Whole {kind}/{case_id}: all levels complete', file=sys.stderr, flush=True)
+    if args.write_reference:
+        args.write_reference.write_text(json.dumps(references), encoding='utf8')
+
+
 def verify(args):
     sys.path[:0] = [str(args.source), str(args.source / 'LMCache')]
     import torch
@@ -147,13 +218,18 @@ def verify(args):
     from experiments.ttft import replay, _persist, _load
     from lmcache.storage_backend.serde import cachegen_decoder as decoder
 
-    torch.manual_seed(274)
-    cfg = load_config(ROOT / 'experiments/configs/larger-mistral.json')
+    cfg = load_config(CONFIG)
     torch.set_num_threads(cfg['cpu_threads'])
+    torch.manual_seed(cfg['seed'] if args.whole else 274)
+    if args.whole:
+        selected = json.loads(SELECTION.read_text(encoding='utf8'))
+        engine = Engine(cfg['model'], execution=cfg['execution'])
+        verify_whole(args, engine, decoder, validate_blob, selected)
+        return
+
     mistral_geometry = args.mistral or args.geometry == 'mistral'
     if args.mistral:
-        selection = ROOT / 'results/mistral/larger/v3-larger-stable-20261025/selection.json'
-        cases = json.loads(selection.read_text(encoding='utf8'))['ttft']
+        cases = json.loads(SELECTION.read_text(encoding='utf8'))['ttft']
         case = next(row for row in cases if row['case_id'] == 'longchat-0-4096')
         ids, suffix = case['context_ids'], case['suffix_ids']
         engine = Engine(cfg['model'], execution=cfg['execution'])
@@ -206,7 +282,12 @@ def verify(args):
     stats = {}
     if mistral_geometry:
         stats = coverage(frames[0][0], reopened[0].restore.__self__)
-    wire_format = describe_wire(packets, HEADER, [
+    prefixes = []
+    for packet in packets:
+        _, metadata_bytes, _ = HEADER.unpack_from(packet.wire)
+        start = HEADER.size + metadata_bytes
+        prefixes.append(packet.wire[start:start + 8])
+    wire_format = describe_wire(prefixes, [
         part.bytestream_lengths for _, parts, _, _, _ in frames for part in parts])
     if (wire_format['cdf_mode'] == 'shared') != (ctx is not None):
         raise RuntimeError('Receiver context disagrees with wire CDF placement')
@@ -232,33 +313,50 @@ def verify(args):
         print(json.dumps(dict(baseline=BASE, **info)), flush=True)
         return
     if args.mistral:
-        rows = []
+        conditions = (product(cfg['ttft']['bandwidth_gbps'], MODES) if args.sweep else
+                      [(args.bandwidth, args.mode)])
+        untimed_comparisons = dict(comparisons)
         warmup, repeats = cfg['ttft']['warmup'], cfg['ttft']['repeats']
-        for i in range(warmup + repeats):
-            label = f'timed[{i - warmup + 1}]' if i >= warmup else f'warmup[{i + 1}]'
-            row, frames, actual = checked_replay(packets, 10, 'chunk_serial', label)
-            del frames
-            if i >= warmup:
-                compare_tensors(actual, expected, label, comparisons)
-                rows.append(row)
-            del actual
-        walls = [r['ttft_wall_seconds'] for r in rows]
-        info.update(mean_ttft_seconds=statistics.mean(walls), stdev_ttft_seconds=statistics.stdev(walls),
-                    mean_reconstruct_seconds=statistics.mean(r['reconstruct_seconds'] for r in rows),
-                    ttft_seconds=walls)
-    print(json.dumps(dict(bitwise_equal=bool(comparisons) and all(comparisons.values()),
-                          compared=list(comparisons), **info)))
+        for bandwidth, mode in conditions:
+            comparisons = dict(untimed_comparisons)
+            rows = []
+            for i in range(warmup + repeats):
+                label = f'timed[{i - warmup + 1}]' if i >= warmup else f'warmup[{i + 1}]'
+                row, frames, actual = checked_replay(packets, bandwidth, mode, label)
+                del frames
+                if i >= warmup:
+                    compare_tensors(actual, expected, label, comparisons)
+                    rows.append(row)
+                del actual
+            walls = [r['ttft_wall_seconds'] for r in rows]
+            reconstruction = [r['reconstruct_seconds'] for r in rows]
+            print(json.dumps(dict(
+                bitwise_equal=all(comparisons.values()), compared=list(comparisons),
+                bandwidth=bandwidth, mode=mode, warmup=warmup, repeats=repeats,
+                mean_ttft_seconds=statistics.mean(walls), stdev_ttft_seconds=statistics.stdev(walls),
+                mean_reconstruct_seconds=statistics.mean(reconstruction),
+                ttft_seconds=walls, reconstruct_seconds=reconstruction, **info)), flush=True)
+    else:
+        print(json.dumps(dict(bitwise_equal=bool(comparisons) and all(comparisons.values()),
+                              compared=list(comparisons), **info)))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--mistral', action='store_true')
+    mode.add_argument('--whole', action='store_true')
     mode.add_argument('--geometry', choices=['small', 'mistral'], default='small')
+    bandwidths = json.loads(CONFIG.read_text(encoding='utf8'))['ttft']['bandwidth_gbps']
+    parser.add_argument('--bandwidth', type=float, choices=bandwidths, default=10)
+    parser.add_argument('--mode', choices=MODES, default='chunk_serial')
+    parser.add_argument('--sweep', action='store_true', help='measure every configured bandwidth and mode')
     parser.add_argument('--expect-shared-cdf', action='store_true')
     parser.add_argument('--source', type=Path, default=ROOT)
     parser.add_argument('--write-reference', type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.sweep and not args.mistral:
+        parser.error('--sweep requires --mistral')
     args.source = args.source.resolve()
     if args.write_reference:
         verify(args)
@@ -272,11 +370,14 @@ def main():
                         'experiments', 'mini_repro', 'LMCache/lmcache'], cwd=ROOT, check=True)
         with zipfile.ZipFile(archive) as z:
             z.extractall(path)
-        args.reference = path / 'reference.pt'
+        args.reference = path / ('reference.json' if args.whole else 'reference.pt')
         command = [sys.executable, str(Path(__file__).resolve()), '--source', str(path),
                    '--write-reference', str(args.reference)]
-        command.extend(['--mistral'] if args.mistral else ['--geometry', args.geometry])
-        subprocess.run(command, check=True)
+        if args.whole:
+            command.append('--whole')
+        else:
+            command.extend(['--mistral'] if args.mistral else ['--geometry', args.geometry])
+        subprocess.run(command, check=True, stdout=sys.stderr)
         verify(args)
 
 

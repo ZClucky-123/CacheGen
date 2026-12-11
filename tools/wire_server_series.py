@@ -1,5 +1,6 @@
 """Measure the 4K Mistral case in commit order without switching worktrees."""
 from importlib import import_module
+from itertools import product
 import json
 import os
 from pathlib import Path
@@ -7,6 +8,11 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+
+if __package__:
+    from .codec_roundtrip import CONFIG, MODES
+else:
+    from codec_roundtrip import CONFIG, MODES
 
 ROOT = Path(__file__).resolve().parents[1]
 STEPS = [('baseline', '274ecfa'), ('A-1', '1910904'), ('A-2', 'a087e94'),
@@ -53,7 +59,11 @@ def receive_timing_includes_frame_copy(commit, a1):
 
 
 def main():
-    preflight()
+    # Extension initialization can emit native build logs on stdout.
+    subprocess.run([sys.executable, '-c', 'from wire_server_series import preflight; preflight()'],
+                   cwd=ROOT / 'tools', stdout=sys.stderr, check=True)
+    bandwidths = json.loads(CONFIG.read_text(encoding='utf8'))['ttft']['bandwidth_gbps']
+    conditions = set(product(bandwidths, MODES))
     driver_sha = resolve_revision('HEAD')
     a1 = resolve_revision('1910904')
     steps = [(step, resolve_revision(revision)) for step, revision in STEPS]
@@ -66,16 +76,27 @@ def main():
             with zipfile.ZipFile(archive) as z:
                 z.extractall(folder)
             command = [sys.executable, str(ROOT / 'tools/codec_roundtrip.py'),
-                       '--mistral', '--source', folder]
+                       '--mistral', '--sweep', '--source', folder]
             if step in ('B-1', 'HEAD'):
                 command.append('--expect-shared-cdf')
-            result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, text=True)
-            if result.returncode:
-                sys.stderr.write(result.stdout)
-                raise SystemExit(result.returncode)
-            row = json.loads(result.stdout.splitlines()[-1])
-            print(json.dumps(dict(step=step, commit=commit, driver_sha=driver_sha,
-                                  receive_timing_includes_frame_copy=includes_copy, **row)), flush=True)
+            remaining = conditions.copy()
+            with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, text=True) as process:
+                try:
+                    for line in process.stdout:
+                        if not line.startswith('{"bitwise_equal":'):
+                            sys.stderr.write(line)
+                            continue
+                        row = json.loads(line)
+                        remaining.remove((row['bandwidth'], row['mode']))
+                        print(json.dumps(dict(step=step, commit=commit, driver_sha=driver_sha,
+                                              receive_timing_includes_frame_copy=includes_copy, **row)), flush=True)
+                except BaseException:
+                    process.terminate()
+                    raise
+                if process.wait():
+                    raise SystemExit(process.returncode)
+            if remaining:
+                raise RuntimeError(f'{step} did not emit all measurement conditions: {sorted(remaining)}')
 
 
 if __name__ == '__main__':

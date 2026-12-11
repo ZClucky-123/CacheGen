@@ -69,7 +69,8 @@
         "wire_bytes": null,
         "mean_reconstruct_seconds": null
       }
-    ]
+    ],
+    "expected_a1_a2_ttft_saving_ms": 106
   },
   "historical": {
     "source": "output/brainstorm-transport/ttft_records.json, filtered by 4096, cachegen2, chunk_serial, 10 Gbps. Series baseline above is the first case only.",
@@ -246,7 +247,8 @@
         64.6745,
         0.0494
       ]
-    ]
+    ],
+    "note": "The 127.98 ms combined saving is the contention-free local upper-bound estimate for these isolated operations. Allocation and copying run serially without sockets or competing transport threads. Individual effects sum to 132.09 ms, about 4.11 ms above the measured combination. The server projection of about 106 ms comes from the frozen chunk_serial timeline windows (38.64 + 67.54 ms). Allocation completes before send permission in this mode. Across all 50 historical runs the measured overlap between allocation windows and send intervals was zero. The local and server measurements differ in host, allocation conditions and measurement boundaries. The data do not isolate the individual causes of the difference."
   },
   "synthetic_serde": {
     "method": "wire_roundtrip.sample, seed 274, 16 copies of one 256-token CUDA fixture with local CDF in each frame, 1 warmup + 10 trials. Pinned input, synchronize per frame. Deserialization only. Separate Windows runs with varying load. Pickle GPU load times are environment-specific. No extrapolation to server TTFT.",
@@ -255,13 +257,15 @@
         "format": "pickle int32",
         "bytes_16_frames": 140397312,
         "mean_seconds": 2.779108,
-        "sd_seconds": 0.031505
+        "sd_seconds": 0.031505,
+        "applicability": "Local environment only. Server timing required for extrapolation."
       },
       {
         "format": "pickle uint8",
         "bytes_16_frames": 130960176,
         "mean_seconds": 7.389503,
-        "sd_seconds": 0.11757
+        "sd_seconds": 0.11757,
+        "applicability": "Local environment only. Server timing required for extrapolation."
       },
       {
         "format": "CGF1 uint8 before length sum check",
@@ -278,7 +282,8 @@
     ],
     "length_data_saved_bytes": 9437184,
     "pickle_net_saved_bytes": 9437136,
-    "flat_net_saved_bytes": 48320
+    "flat_net_saved_bytes": 48320,
+    "interpretation": "Environment-specific Windows pickle results. Per-frame GPU synchronization and allocator behavior affect the measured load. Each run allocated and populated a fresh set of 16 pinned input buffers before timing and reused them across repetitions. This setup can affect memory pressure, but allocation time was outside the timed loop. Use server measurements for pickle performance. The local CGF1 result of 0.013128 s for 130,911,856 bytes includes pinned H2D (about 10 GB/s). The later run with segment-length checks took 0.017663 s."
   },
   "assembly": {
     "method": "brainstorm-restore/bench_restore.py cat_incremental vs actual _append, FP16 [32,2,8,4096,128], zero creation included, synchronized, 2 warmups + 10 trials. Prefix storage and 3/3/1 tail checked.",
@@ -350,8 +355,267 @@
       "V-2 local",
       "test_receive_pool, test_codec_levels_gpu, test_v3_mechanisms and test_larger_readiness"
     ],
-    "full": "PYTHONUTF8=1 python -m unittest discover -s tests. 149 tests, 1 failure and 21 errors. Windows path separators, shell/Unix fcntl, archive integrity, missing FastChat, separate paper CPU/CUDA extensions, FP16/FP32 comparisons and SQLite file lock. The last three individual tests (two dtype and one lock) also failed on exported 274ecfa.",
+    "full": "Both worktrees ran the same discovery command with the same Python, dependencies and GPU. The frozen checkout ran 148 tests and the branch ran 151. All 21 errors and the single failure match by test ID, subtest parameters, outcome category and exception types.",
     "review": "Independent cross-module review. Added host-side segment sum validation and pre-gather overflow rejection.",
-    "hashes": "Existing persistence, test provenance and archive checks only."
+    "hashes": "Existing persistence, test provenance and archive checks only.",
+    "comparison": {
+      "baseline": "274ecfa",
+      "branch": "d2caa51",
+      "command": "PYTHONUTF8=1 python -m unittest discover -s tests -v",
+      "baseline_tests": 148,
+      "branch_tests": 151,
+      "existing_errors": 21,
+      "existing_failures": 1,
+      "introduced": [],
+      "resolved": [],
+      "existing": {
+        "ERROR: test_plan_keeps_original_targets_and_control_source (test_4k_loss_probe.LossProbePlanTests)": [
+          "ValueError"
+        ],
+        "ERROR: test_resume_does_not_override_recorded_model (test_mistral_runner.MistralRunnerTests)": [
+          "json.decoder.JSONDecodeError"
+        ],
+        "ERROR: test_wrappers_share_runner_and_preserve_arguments_and_exit_code (test_mistral_runner.MistralRunnerTests)": [
+          "NotADirectoryError"
+        ],
+        "ERROR: test_cpu_codec_and_anchor_only_packet (test_paper_compression.ArithmeticTests)": [
+          "AttributeError"
+        ],
+        "ERROR: test_cpu_cuda_quantized_identity (test_paper_compression.ArithmeticTests)": [
+          "RuntimeError"
+        ],
+        "ERROR: test_cpu_full_alphabet_and_empty_tail (test_paper_compression.ArithmeticTests) (tokens=1)": [
+          "AttributeError"
+        ],
+        "ERROR: test_cpu_full_alphabet_and_empty_tail (test_paper_compression.ArithmeticTests) (tokens=257)": [
+          "AttributeError"
+        ],
+        "ERROR: test_cpu_rare_symbols_and_corrupt_segment (test_paper_compression.ArithmeticTests)": [
+          "AttributeError"
+        ],
+        "ERROR: test_cuda_all_byte_values_tails_and_worst_probability (test_paper_compression.ArithmeticTests) (tokens=1)": [
+          "ImportError"
+        ],
+        "ERROR: test_cuda_all_byte_values_tails_and_worst_probability (test_paper_compression.ArithmeticTests) (tokens=257)": [
+          "ImportError"
+        ],
+        "ERROR: test_cuda_all_byte_values_tails_and_worst_probability (test_paper_compression.ArithmeticTests) (tokens=4096)": [
+          "ImportError"
+        ],
+        "ERROR: test_cuda_all_byte_values_tails_and_worst_probability (test_paper_compression.ArithmeticTests)": [
+          "ImportError"
+        ],
+        "ERROR: test_new_codec_reuses_preparation_and_both_replay_modes (test_paper_study.NetworkBridgeTests)": [
+          "ImportError"
+        ],
+        "ERROR: test_dry_run_never_collects_gpu_metadata_or_creates_results (test_reproduce.ReproduceTests)": [
+          "ModuleNotFoundError"
+        ],
+        "ERROR: test_positions_multitoken_nll_and_cache_mutation (test_shared_framework.SharedEngineGPUTests)": [
+          "RuntimeError"
+        ],
+        "ERROR: test_text_projection_uses_only_last_hidden_position (test_shared_framework.SharedEngineGPUTests)": [
+          "RuntimeError"
+        ],
+        "ERROR: test_complete_matrix_without_offline_prefill_is_rejected (test_shared_framework.SharedProtocolTests)": [
+          "PermissionError",
+          "PermissionError",
+          "NotADirectoryError"
+        ],
+        "ERROR: test_gqa_prefill_positions_tail_generation_and_last_only_head (test_stable_execution.StableExecutionGPUTests)": [
+          "ModuleNotFoundError"
+        ],
+        "ERROR: test_original_fastchat_quantized_weights_are_reused_without_recompression (test_stable_execution.StableExecutionGPUTests)": [
+          "ModuleNotFoundError"
+        ],
+        "ERROR: test_linear_keeps_row_values_and_tail_under_chunking (test_stable_execution.StableExecutionTests)": [
+          "ModuleNotFoundError"
+        ],
+        "ERROR: test_workspace (unittest.loader._FailedTest)": [
+          "ImportError",
+          "ModuleNotFoundError"
+        ],
+        "FAIL: test_scope_contains_shared_code_and_excludes_network_and_tests (test_paper_provenance.ProvenanceTests)": [
+          "AssertionError"
+        ]
+      }
+    }
+  },
+  "v2_mistral_geometry": {
+    "command": "python tools/codec_roundtrip.py --geometry mistral",
+    "fixture": "Randomly initialized Llama with Mistral KV dimensions, 32 layers, 8 KV heads, head_dim 128, 4096 tokens. Smaller feed-forward width. cachegen2, 16 chunks of 256. Seed 274.",
+    "coverage_metric": "Count occupied (layer, channel, symbol) entries using unsigned CDF differences greater than one to remove the mandatory unit increment. Statistics use the first decoded frame, containing a local 256-token table on the baseline and the shared 4096-token table on the branch.",
+    "baseline": {
+      "baseline": "274ecfaf80be252955b933cd54ccdd10d6c65cb3",
+      "cdf_shape": [
+        64,
+        1024,
+        33
+      ],
+      "cdf_bytes": 4325376,
+      "groups": [
+        {
+          "kind": "key",
+          "layers": [
+            0,
+            9
+          ],
+          "layer_count": 10,
+          "bins": 32,
+          "nonzero_entries": 140694,
+          "distinct_symbols": 31
+        },
+        {
+          "kind": "key",
+          "layers": [
+            10,
+            19
+          ],
+          "layer_count": 10,
+          "bins": 16,
+          "nonzero_entries": 58258,
+          "distinct_symbols": 15
+        },
+        {
+          "kind": "key",
+          "layers": [
+            20,
+            31
+          ],
+          "layer_count": 12,
+          "bins": 16,
+          "nonzero_entries": 69399,
+          "distinct_symbols": 15
+        },
+        {
+          "kind": "value",
+          "layers": [
+            0,
+            1
+          ],
+          "layer_count": 2,
+          "bins": 32,
+          "nonzero_entries": 34231,
+          "distinct_symbols": 31
+        },
+        {
+          "kind": "value",
+          "layers": [
+            2,
+            31
+          ],
+          "layer_count": 30,
+          "bins": 16,
+          "nonzero_entries": 116707,
+          "distinct_symbols": 15
+        }
+      ],
+      "wire_bytes": 123639804,
+      "frames": [
+        8846804,
+        7830098,
+        7730184,
+        7688585,
+        7659902,
+        7652839,
+        7649924,
+        7643095,
+        7624864,
+        7625888,
+        7619481,
+        7618588,
+        7620688,
+        7611691,
+        7603758,
+        7613415
+      ],
+      "stream_bytes": 41268815
+    },
+    "optimized": {
+      "bitwise_equal": true,
+      "cdf_shape": [
+        64,
+        1024,
+        33
+      ],
+      "cdf_bytes": 4325376,
+      "groups": [
+        {
+          "kind": "key",
+          "layers": [
+            0,
+            9
+          ],
+          "layer_count": 10,
+          "bins": 32,
+          "nonzero_entries": 178564,
+          "distinct_symbols": 31
+        },
+        {
+          "kind": "key",
+          "layers": [
+            10,
+            19
+          ],
+          "layer_count": 10,
+          "bins": 16,
+          "nonzero_entries": 75542,
+          "distinct_symbols": 15
+        },
+        {
+          "kind": "key",
+          "layers": [
+            20,
+            31
+          ],
+          "layer_count": 12,
+          "bins": 16,
+          "nonzero_entries": 90608,
+          "distinct_symbols": 15
+        },
+        {
+          "kind": "value",
+          "layers": [
+            0,
+            1
+          ],
+          "layer_count": 2,
+          "bins": 32,
+          "nonzero_entries": 34696,
+          "distinct_symbols": 31
+        },
+        {
+          "kind": "value",
+          "layers": [
+            2,
+            31
+          ],
+          "layer_count": 30,
+          "bins": 16,
+          "nonzero_entries": 133066,
+          "distinct_symbols": 15
+        }
+      ],
+      "wire_bytes": 69241588,
+      "frames": [
+        11388145,
+        5004995,
+        4353122,
+        4006163,
+        3822621,
+        3710793,
+        3652079,
+        3621306,
+        3595389,
+        3610374,
+        3622148,
+        3654396,
+        3703257,
+        3744716,
+        3810934,
+        3941150
+      ],
+      "stream_bytes": 61237238
+    }
   }
 }

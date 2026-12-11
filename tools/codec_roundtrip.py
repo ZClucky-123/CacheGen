@@ -4,6 +4,7 @@ python tools/codec_roundtrip.py                    # small local Llama prefill
 python tools/codec_roundtrip.py --geometry mistral # random weights, full KV geometry
 python tools/codec_roundtrip.py --mistral          # frozen 4K case and TTFT
 Use --source DIR to measure another checkout with this same harness.
+Use --expect-shared-cdf for revisions that transmit one CDF per context.
 """
 import argparse
 import inspect
@@ -41,18 +42,115 @@ def coverage(cdf, codec):
     return dict(cdf_shape=list(cdf.shape), cdf_bytes=cdf.nbytes, groups=groups)
 
 
+def describe_wire(packets, header, lengths):
+    prefixes = []
+    for packet in packets:
+        _, metadata_bytes, _ = header.unpack_from(packet.wire)
+        start = header.size + metadata_bytes
+        prefixes.append(packet.wire[start:start + 8])
+
+    dtypes = {str(length.dtype).removeprefix('torch.') for length in lengths}
+    if len(dtypes) != 1 or not dtypes <= {'int32', 'uint8'}:
+        raise RuntimeError(f'Unexpected wire length dtypes: {dtypes}')
+    length_dtype = dtypes.pop()
+    if all(prefix.startswith(b'CGF1') for prefix in prefixes):
+        width = 1 if length_dtype == 'uint8' else 4
+        if any(len(prefix) != 8 or prefix[4] != 1 or prefix[6] != width for prefix in prefixes):
+            raise RuntimeError('CGF1 header disagrees with decoded length dtype')
+        # Version, scale dtype, length width, then the embedded-CDF flag.
+        flags = [prefix[7] for prefix in prefixes]
+        if all(flag == 1 for flag in flags):
+            cdf_mode = 'per_frame'
+        elif flags == [1] + [0] * (len(flags) - 1):
+            cdf_mode = 'shared'
+        else:
+            raise RuntimeError('Unexpected CGF1 CDF placement')
+        return dict(container='CGF1', length_dtype=length_dtype, cdf_mode=cdf_mode)
+    if all(prefix.startswith(b'\x80') for prefix in prefixes):
+        return dict(container='pickle', length_dtype=length_dtype, cdf_mode='per_frame')
+    raise RuntimeError('Unexpected or mixed wire containers')
+
+
+def capture_replay(replay, decoder, *args):
+    decode = decoder.decode_function_gpu
+    output_type = decoder.CacheGenGPUEncoderOutput
+    from_bytes = output_type.from_bytes
+    frames, scales = [], []
+
+    def capture_scales(*args, **kwargs):
+        restored = from_bytes(*args, **kwargs)
+        scales.append((restored.max_tensors_key, restored.max_tensors_value))
+        return restored
+
+    def capture_symbols(cdf, parts, layers, tokens, output):
+        result = decode(cdf, parts, layers, tokens, output)
+        frames.append((cdf, parts, layers, tokens, output))
+        return result
+
+    # Each packet owns its decoder buffer. Keep references until replay returns,
+    # then check them before another replay can overwrite them. No tensor copies,
+    # comparisons, or coverage statistics are performed inside the timing window.
+    with patch.object(output_type, 'from_bytes', staticmethod(capture_scales)), \
+            patch.object(decoder, 'decode_function_gpu', capture_symbols):
+        kv, row = replay(*args)
+    return kv, row, frames, scales
+
+
+def decoded_tensors(kv, frames, scales, packets, mistral_geometry, run):
+    import torch
+
+    if len(packets) != 16 or len(frames) != len(packets) or len(scales) != len(packets):
+        raise RuntimeError(f'{run}: incomplete decoded frames or quantization scales')
+    ctx = getattr(packets[0], 'context', None)
+    symbols = []
+    for cdf, parts, layers, tokens, output in frames:
+        if mistral_geometry and (
+                cdf.shape != (64, 1024, 33) or cdf.nbytes != 4325376 or
+                layers != 32 or tokens != 256 or output.dtype != torch.uint8 or
+                any(p.bytestream_lengths.shape != (64, 1024) for p in parts)):
+            raise RuntimeError(f'{run}: unexpected CDF or prefix-sum geometry')
+        if mistral_geometry and ctx is not None and cdf is not ctx.cdf:
+            raise RuntimeError(f'{run}: decoder did not reuse the received CDF')
+        symbols.append(output.reshape(2 * layers, tokens, -1))
+    if mistral_geometry and any(s.shape != (64, 256, 1024) for s in symbols):
+        raise RuntimeError(f'{run}: incomplete Mistral symbols for (64, 4096, 1024) context')
+    keys, values = zip(*scales)
+    return dict(symbols=symbols, kv=(kv,), max_tensors_key=keys, max_tensors_value=values)
+
+
+def compare_tensors(actual, expected, run, comparisons):
+    import torch
+
+    for key, tensors in actual.items():
+        reference = expected[key]
+        label = f'{run}.{key}'
+        if len(tensors) != len(reference):
+            raise RuntimeError(f'{label}: tensor count differs from {BASE}')
+        matches = []
+        for frame, (value, ref) in enumerate(zip(tensors, reference)):
+            value = value.cpu()
+            equal = (ref.shape == value.shape and ref.dtype == value.dtype and torch.equal(ref, value)
+                     and torch.equal(ref.contiguous().view(torch.uint8),
+                                     value.contiguous().view(torch.uint8)))
+            if not equal:
+                raise RuntimeError(f'{label}[{frame}] differs from {BASE}')
+            matches.append(equal)
+        comparisons[label] = all(matches)
+
+
 def verify(args):
     sys.path[:0] = [str(args.source), str(args.source / 'LMCache')]
     import torch
     from experiments.config import load_config
     from experiments.engine import Engine, validate_blob
-    from experiments.chunks import prepare
+    from experiments.chunks import HEADER, prepare
     from experiments.ttft import replay, _persist, _load
     from lmcache.storage_backend.serde import cachegen_decoder as decoder
 
     torch.manual_seed(274)
     cfg = load_config(ROOT / 'experiments/configs/larger-mistral.json')
     torch.set_num_threads(cfg['cpu_threads'])
+    mistral_geometry = args.mistral or args.geometry == 'mistral'
     if args.mistral:
         selection = ROOT / 'results/mistral/larger/v3-larger-stable-20261025/selection.json'
         cases = json.loads(selection.read_text(encoding='utf8'))['ttft']
@@ -78,8 +176,7 @@ def verify(args):
         ids, suffix = [i % 61 + 1 for i in range(4096)], [7, 11]
 
     blob = engine.prefill(ids)
-    large = args.geometry == 'mistral'
-    if large and (blob.shape != (32, 2, 8, 4096, 128) or blob.dtype != torch.float16):
+    if mistral_geometry and (blob.shape != (32, 2, 8, 4096, 128) or blob.dtype != torch.float16):
         raise RuntimeError('Unexpected Mistral KV geometry or dtype')
     if engine.first(ids, suffix, blob) != engine.first(ids, suffix):
         raise RuntimeError('Raw prefill first-token mismatch')
@@ -94,63 +191,63 @@ def verify(args):
     ctx = getattr(reopened[0], 'context', None)
     if ctx is not None and (ctx.cdf is not None or any(p.context is not ctx for p in reopened)):
         raise RuntimeError('Reopened context is seeded or not shared')
+    if args.expect_shared_cdf and ctx is None:
+        raise RuntimeError('Expected a shared CDF for this revision')
 
-    decode = decoder.decode_function_gpu
-    symbols, stream_sizes = [], []
+    def checked_replay(run_packets, bandwidth, mode, label):
+        kv, row, frames, scales = capture_replay(
+            replay, decoder, engine, cfg, run_packets, bandwidth, mode, ids, suffix)
+        return row, frames, decoded_tensors(
+            kv, frames, scales, run_packets, mistral_geometry, label)
+
+    _, frames, actual = checked_replay(reopened, None, 'chunk_serial', 'serial')
+    validate_blob(actual['kv'][0], blob)
+    del blob
     stats = {}
-    if large and not args.write_reference and ctx is None:
-        raise RuntimeError('Expected a shared CDF for the geometry regression')
-
-    def capture(cdf, parts, layers, tokens, output):
-        if large:
-            if (cdf.shape != (64, 1024, 33) or cdf.nbytes != 4325376 or
-                    layers != 32 or tokens != 256 or output.dtype != torch.uint8 or
-                    any(p.bytestream_lengths.shape != (64, 1024) for p in parts)):
-                raise RuntimeError('Unexpected CDF or prefix-sum geometry')
-            if ctx is not None and cdf is not ctx.cdf:
-                raise RuntimeError('Decoder did not reuse the received CDF')
-            if not symbols:
-                stats.update(coverage(cdf, reopened[0].restore.__self__))
-        result = decode(cdf, parts, layers, tokens, output)
-        symbols.append(output.reshape(2 * layers, tokens, -1).cpu().clone())
-        stream_sizes.append(sum(part.bytestream.nbytes for part in parts))
-        return result
-
-    with patch.object(decoder, 'decode_function_gpu', capture):
-        serial, _ = replay(engine, cfg, reopened, None, 'chunk_serial', ids, suffix)
-    pipelined, _ = replay(engine, cfg, packets, None, 'chunk_pipeline', ids, suffix)
-    validate_blob(serial, blob)
-    if len(symbols) != 16 or not torch.equal(serial, pipelined):
-        raise RuntimeError('Decoded segment count or pipeline parity failed')
-    actual = dict(symbols=torch.cat(symbols, dim=1), kv=serial.cpu())
-    if large and actual['symbols'].shape != (64, 4096, 1024):
-        raise RuntimeError('Incomplete Mistral symbols')
+    if mistral_geometry:
+        stats = coverage(frames[0][0], reopened[0].restore.__self__)
+    wire_format = describe_wire(packets, HEADER, [
+        part.bytestream_lengths for _, parts, _, _, _ in frames for part in parts])
+    if (wire_format['cdf_mode'] == 'shared') != (ctx is not None):
+        raise RuntimeError('Receiver context disagrees with wire CDF placement')
     info = dict(**stats, wire_bytes=sum(len(p.wire) for p in packets),
-                frames=[len(p.wire) for p in packets], stream_bytes=sum(stream_sizes))
+                frames=[len(p.wire) for p in packets],
+                stream_bytes=sum(part.bytestream.nbytes
+                                 for _, parts, _, _, _ in frames for part in parts),
+                wire_format=wire_format)
+    del frames, reopened, ctx
+    comparisons = {}
     if args.write_reference:
-        torch.save(actual, args.write_reference)
+        expected = {key: tuple(tensor.cpu() for tensor in tensors) for key, tensors in actual.items()}
+    else:
+        expected = torch.load(args.reference, map_location='cpu', weights_only=True)
+        compare_tensors(actual, expected, 'serial', comparisons)
+    del actual
+    _, frames, actual = checked_replay(packets, None, 'chunk_pipeline', 'pipeline')
+    del frames
+    compare_tensors(actual, expected, 'pipeline', comparisons)
+    del actual
+    if args.write_reference:
+        torch.save(expected, args.write_reference)
         print(json.dumps(dict(baseline=BASE, **info)), flush=True)
         return
-    expected = torch.load(args.reference, map_location='cpu', weights_only=True)
-    for key, value in actual.items():
-        ref = expected[key]
-        if (ref.dtype != value.dtype or not torch.equal(ref, value)
-                or not torch.equal(ref.contiguous().view(torch.uint8), value.contiguous().view(torch.uint8))):
-            raise RuntimeError(f'{key} differs from {BASE}')
-    del expected, actual, serial, pipelined, reopened, blob
     if args.mistral:
         rows = []
         warmup, repeats = cfg['ttft']['warmup'], cfg['ttft']['repeats']
         for i in range(warmup + repeats):
-            merged, row = replay(engine, cfg, packets, 10, 'chunk_serial', ids, suffix)
-            del merged
+            label = f'timed[{i - warmup + 1}]' if i >= warmup else f'warmup[{i + 1}]'
+            row, frames, actual = checked_replay(packets, 10, 'chunk_serial', label)
+            del frames
             if i >= warmup:
+                compare_tensors(actual, expected, label, comparisons)
                 rows.append(row)
+            del actual
         walls = [r['ttft_wall_seconds'] for r in rows]
         info.update(mean_ttft_seconds=statistics.mean(walls), stdev_ttft_seconds=statistics.stdev(walls),
                     mean_reconstruct_seconds=statistics.mean(r['reconstruct_seconds'] for r in rows),
                     ttft_seconds=walls)
-    print(json.dumps(dict(bitwise_equal=True, **info)))
+    print(json.dumps(dict(bitwise_equal=bool(comparisons) and all(comparisons.values()),
+                          compared=list(comparisons), **info)))
 
 
 def main():
@@ -158,6 +255,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--mistral', action='store_true')
     mode.add_argument('--geometry', choices=['small', 'mistral'], default='small')
+    parser.add_argument('--expect-shared-cdf', action='store_true')
     parser.add_argument('--source', type=Path, default=ROOT)
     parser.add_argument('--write-reference', type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()

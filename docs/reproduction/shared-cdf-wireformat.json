@@ -9,9 +9,17 @@
   },
   "server": {
     "command": "python tools/wire_server_series.py > wire-4k.jsonl",
-    "requirements": "Full branch history, model snapshot and HF_HOME, frozen FastChat/Transformers dependencies, torchac and torchac_cuda. Run at repo root. Each process archives 274ecfa for reference and compares symbols and KV before timing.",
+    "requirements": "Full branch history, a local Mistral snapshot, HF_HOME, the frozen FastChat/Transformers dependencies, CUDA-enabled PyTorch, torchac and torchac_cuda. Preflight checks HF_HOME, the snapshot directory under the effective Hugging Face cache, the codec imports and CUDA availability. Every step imports the frozen reference, which requires torchac.",
     "case": "longchat-0-4096 / cachegen2 / 16 x 256 / chunk_serial / 10 Gbps / warmup 2 / repeats 10",
     "status": "Pending. Local socketpair is throughput limited and the pinned Mistral checkpoint is absent. Nulls denote unmeasured server values.",
+    "output": {
+      "commit": "Full SHA of the archived revision. The last step resolves HEAD at launch.",
+      "driver_sha": "Full SHA of the outer checkout HEAD. Run the committed driver to make this identify the harness.",
+      "wire_format": "Container and CDF placement come from the encoded frames. Length dtype comes from the decoder inputs and is checked against the CGF1 header.",
+      "receive_timing_includes_frame_copy": "True before A-1 and false from A-1 onward.",
+      "compared": "Symbols, reconstructed KV, and both scale tensors are compared against frozen serial output for the serial check, the pipeline check, and each of the 10 measured serial replays.",
+      "timing": "The timed replay uses Python hooks that retain decoded tensor references for validation. Tensor comparisons and coverage analysis run after the replay timing stops. The matched series baseline uses the same hooks."
+    },
     "series": [
       {
         "step": "baseline",
@@ -68,19 +76,86 @@
         "mean_ttft_seconds": null,
         "wire_bytes": null,
         "mean_reconstruct_seconds": null
+      },
+      {
+        "step": "HEAD",
+        "commit": null,
+        "mean_ttft_seconds": null,
+        "wire_bytes": null,
+        "mean_reconstruct_seconds": null
       }
     ],
     "expected_a1_a2_ttft_saving_ms": 106
   },
   "historical": {
-    "source": "output/brainstorm-transport/ttft_records.json, filtered by 4096, cachegen2, chunk_serial, 10 Gbps. Series baseline above is the first case only.",
+    "source": "Frozen records.jsonl in results/mistral/larger/v3-larger-stable-20261025/archive/raw.tar.gz.part*, filtered by 4096, cachegen2, chunk_serial, 256 tokens per frame, queue capacity 1, and 10 Gbps.",
+    "cases": 5,
+    "repeats_per_case": 10,
     "observations": 50,
     "mean_ttft_seconds": 0.5104932770133018,
     "mean_reconstruct_seconds": 0.17319923922419547,
     "mean_wire_bytes": 151884628.6,
     "copy_ms": 38.639037,
     "allocation_window_ms": 67.536703,
-    "definition": "Sum data_available minus receive_end and receive_start minus capacity_wait_end across frames. Allocation window includes view creation and bookkeeping."
+    "definition": "Each observation sums the two windows across 16 frames. The 38.639 ms copy window and 67.537 ms allocation window are means across all 50 observations. The allocation window includes view creation and bookkeeping.",
+    "matched_case": {
+      "case_id": "longchat-0-4096",
+      "observations": 10,
+      "mean_ttft_ms": 540.886,
+      "sample_stdev_ttft_ms": 27.722,
+      "mean_reconstruct_ms": 174.206,
+      "mean_wire_bytes": 151829189,
+      "copy_ms": 47.548,
+      "allocation_window_ms": 86.017,
+      "comparison_scope": "Use these 10 frozen observations for the single-case series comparison. The five-case aggregate describes a broader sample."
+    }
+  },
+  "metric_comparability": [
+    {
+      "fields": ["ttft_wall_seconds", "ttft_seconds", "mean_ttft_seconds", "stdev_ttft_seconds"],
+      "directly_comparable": true,
+      "basis": "The timing window begins before socket setup and ends at the CPU first token. Match the case and configuration. The frozen schedule interleaves conditions, while the series runs one condition consecutively."
+    },
+    {
+      "fields": ["restore_seconds", "reconstruct_seconds", "mean_reconstruct_seconds"],
+      "directly_comparable": true,
+      "basis": "The same complete restore callback window includes deserialization or staging, arithmetic decoding, KV assembly and GPU synchronization."
+    },
+    {
+      "fields": ["wire_bytes", "frames", "stream_bytes"],
+      "directly_comparable": true,
+      "basis": "The fields count full wire bytes, individual frame bytes and arithmetic stream bytes respectively."
+    },
+    {
+      "fields": ["effective_transfer_seconds", "transfer_seconds", "actual_bandwidth_gbps", "actual_to_target"],
+      "directly_comparable": false,
+      "basis": "A-1 removes the full-frame copy between receive_end and data_available. Use receive_end minus receive_start in both revisions for a common receive window."
+    },
+    {
+      "fields": ["queue_residence_seconds", "overlap_seconds", "overlap_intervals"],
+      "directly_comparable": false,
+      "basis": "Queue residence starts at data_available, which moves earlier after A-1. Pipeline overlap uses data_available as the receive interval endpoint. Recompute pipeline overlap using receive_end in both revisions. Serial overlap remains zero."
+    },
+    {
+      "fields": ["capacity_wait_seconds"],
+      "directly_comparable": true,
+      "basis": "Both revisions measure the wait for the receiver semaphore."
+    },
+    {
+      "fields": ["receive_start - capacity_wait_end"],
+      "directly_comparable": false,
+      "basis": "The post-wait interval loses per-frame allocation when A-2 reserves the pool before socket setup."
+    },
+    {
+      "fields": ["adaptive_history results"],
+      "directly_comparable": false,
+      "basis": "At the same byte count and socket duration, removing the frame copy raises the estimate in experiments/feedback.py:21. The estimate feeds the next chunk decision. The fixed chunk_serial cachegen2 series bypasses this feedback."
+    }
+  ],
+  "transport_interface": {
+    "change": "A-1 changes rate_limited_transfer() from returning immutable bytes to returning a writable bytearray as the first tuple element.",
+    "impact": "Callers that depend on immutability or hashability are affected.",
+    "source": "mini_repro/transport.py:245"
   },
   "local_isolation": {
     "method": "No sockets. Exact 16 frame sizes from first historical row. Two warmups, 20 paired randomized rounds. Retain allocated buffers and copies until timer stop. Pinned pool pre-touched. Reused harness.payload and harness.spin_restore(0.1732/16) for separate serial and pipeline byte checks with transport_nocopy and pooled transport.",

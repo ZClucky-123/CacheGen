@@ -9,7 +9,7 @@ from experiments.scoring import extract_answer, score_qa, phrase_match
 from mini_repro.adaptive import next_decision
 from mini_repro.ttft import measurement_schedule
 from mini_repro.transport import transfer_chunks
-from experiments.chunks import prepare_chunk, unframe, restore_chunk
+from experiments.chunks import DecodeContext, prepare_chunk, reference_cdf_chunk, unframe, restore_chunk
 from experiments.feedback import CompletedTransfer, history_decision
 from experiments.numerics import compare_logits, compare_kv, audit_generation, cached_reference, MAX_TIE_ULPS
 
@@ -195,16 +195,32 @@ def prepare_chunks(engine, cfg, case, blob):
     p = cfg['adaptive']
     chunks = []
     ids = case['input_ids']
+    calibration_contexts = {level: DecodeContext() for level in (1, 2, 3)}
+    cdfs = {}
+    for level in calibration_contexts:
+        encoder, _ = engine.codec(p['chunk_size'], level)
+        cdfs[level] = timed(lambda: encoder.context_cdf(blob))
     for index, start in enumerate(range(0, len(ids), p['chunk_size'])):
         end = min(start + p['chunk_size'], len(ids))
         previous = blob[:, :, :, :start, :] if start else None
         prepared = {}
         row = {'start': start, 'end': end, 'levels': {}, 'prepared': prepared}
         for level in (0, 1, 2, 3):
-            packet = prepare_chunk(engine, ids, blob, 'text' if level == 0 else f'cachegen{level}', index, start, end)
-            prepared[level] = packet
+            context = calibration_contexts.get(level)
+            if level == 0:
+                inline = reference = prepare_chunk(engine, ids, blob, 'text', index, start, end)
+                cdf_bytes = 0
+            else:
+                cdf, setup = cdfs[level]
+                inline = prepare_chunk(engine, ids, blob, f'cachegen{level}', index, start, end,
+                                       cdf=cdf, setup_seconds=setup if index == 0 else 0., include_cdf=True)
+                reference, cdf_bytes = reference_cdf_chunk(inline)
+                if index == 0:
+                    restore_chunk(engine, inline, inline.wire, previous, context=context, first=True)
+            prepared[level] = (inline, reference)
+
             def work():
-                return restore_chunk(engine, packet, packet.wire, previous)
+                return restore_chunk(engine, reference, reference.wire, previous, context=context, first=False)
             for _ in range(p['warmup']):
                 work()
             timings = []
@@ -214,14 +230,12 @@ def prepare_chunks(engine, cfg, case, blob):
                 if restored.shape[3] != end or not bool(torch.isfinite(restored).all()):
                     raise RuntimeError('Adaptive preparation shape or finite check failed')
                 del restored
-            cost = {'bytes': len(packet.wire), 'calibration_seconds': timings,
-                    'offline_encode_seconds': packet.encode_seconds,
-                    'message_sha256': packet.sha256, **packet.metadata}
-            # Wire byte count includes frame; payload_bytes remains separately named.
-            cost['bytes'] = len(packet.wire)
+            cost = {'bytes': len(inline.wire), 'reference_bytes': len(reference.wire), 'cdf_bytes': cdf_bytes,
+                    'calibration_seconds': timings, 'offline_encode_seconds': inline.encode_seconds,
+                    'message_sha256': inline.sha256, **inline.metadata}
             if level == 0:
                 cost.update(prefill_seconds=statistics.median(timings),
-                            **engine.text_metadata(unframe(packet.wire)[1]))
+                            **engine.text_metadata(unframe(inline.wire)[1]))
                 row['text'] = cost
             else:
                 cost['decode_seconds'] = statistics.median(timings)
@@ -234,6 +248,10 @@ def execute_adaptive(engine, cfg, case, chunks, trace, strategy, slo, reserve):
     merged = None
     decisions = []
     completed = []
+    contexts = {level: DecodeContext() for level in (1, 2, 3)}
+    empty_at_start = {level: context.cdf is None for level, context in contexts.items()}
+    if not all(empty_at_start.values()):
+        raise RuntimeError('Adaptive receiver CDF contexts must start empty')
     torch.cuda.synchronize()
     start = time.perf_counter()
     for index, chunk in enumerate(chunks):
@@ -248,10 +266,15 @@ def execute_adaptive(engine, cfg, case, chunks, trace, strategy, slo, reserve):
         decision.update(decision_start=decision_start - start,
                         decision_seconds=time.perf_counter() - decision_start)
         level = decision['level']
-        packet = chunk['prepared'][level]
+        inline, reference = chunk['prepared'][level]
+        context = contexts.get(level)
+        carries_cdf = context is not None and context.cdf is None
+        packet = inline if carries_cdf else reference
+        cost = chunk['levels'][level] if level else chunk['text']
+
         def reconstruct(_, received):
             nonlocal merged
-            merged = restore_chunk(engine, packet, received, merged)
+            merged = restore_chunk(engine, packet, received, merged, context=context, first=carries_cdf)
             torch.cuda.synchronize()
             return merged
         # Only the executor reads the current trace for the history variant.
@@ -259,9 +282,12 @@ def execute_adaptive(engine, cfg, case, chunks, trace, strategy, slo, reserve):
             queue_capacity=1, chunk_bytes=cfg['transport']['pacing_quantum_bytes'], origin=start)
         network = result['chunks'][0]
         transfer_s = network['effective_transfer_seconds']
-        completed.append(CompletedTransfer(index, len(packet.wire), transfer_s))
+        completed.append(CompletedTransfer(index, network['message_bytes'], transfer_s))
+        actual_bytes = len(result['received'][0])
         decision.update(start=chunk['start'], end=chunk['end'], cache_tokens_after=merged.shape[3],
-                        bytes=len(packet.wire), message_sha256=packet.sha256,
+                        bytes=actual_bytes, actual_bytes=actual_bytes, predicted_bytes=cost['bytes'],
+                        reference_bytes=cost['reference_bytes'], cdf_bytes=cost['cdf_bytes'],
+                        carries_cdf=carries_cdf, message_sha256=packet.sha256,
                         transfer_seconds=transfer_s, effective_transfer_seconds=transfer_s,
                         reconstruct_seconds=network['restore_seconds'], network_timeline=network,
                         configured_bandwidth_gbps=trace[index], actual_bandwidth_gbps=network['actual_bandwidth_gbps'],
@@ -280,6 +306,8 @@ def execute_adaptive(engine, cfg, case, chunks, trace, strategy, slo, reserve):
         raise RuntimeError('Adaptive merged cache contains nonfinite values')
     return {**generated, **score_qa(generated['prediction'], case['answers']),
            'scored_answer': extract_answer(generated['prediction']), 'decisions': decisions,
+           'receiver_cdf_empty_at_start': empty_at_start,
+           'actual_transfer_bytes': sum(item.message_bytes for item in completed),
            'levels': [d['level'] for d in decisions], 'text_fallback_chunks': sum(d['level'] == 0 for d in decisions),
            'mode': 'socket_serial', 'throughput_estimator': cfg['adaptive']['throughput_estimator'] if strategy == 'adaptive_history' else 'current_trace',
            'initial_bandwidth_gbps': cfg['adaptive']['initial_bandwidth_gbps'], 'chunk_size': cfg['adaptive']['chunk_size'],

@@ -163,10 +163,14 @@ def verify_whole(args, engine, decoder, validate_blob, selected):
         for case in selected[kind]:
             ids = case[field]
             case_id = case['case_id']
+            methods = [f'cachegen{level}' for level in (1, 2, 3)]
+            if args.whole_keys:
+                methods = [method for method in methods if f'{kind}/{case_id}/{method}' in args.whole_keys]
+            if not methods:
+                continue
             blob = engine.prefill(ids)
             raw_identity = tensor_identity(blob)
-            for level in (1, 2, 3):
-                method = f'cachegen{level}'
+            for method in methods:
                 key = f'{kind}/{case_id}/{method}'
                 payload, _, restore = engine.encode(blob, method)
                 with capture_decode(decoder) as (frames, scales):
@@ -201,7 +205,8 @@ def verify_whole(args, engine, decoder, validate_blob, selected):
                         baseline_wire_bytes=reference['wire_bytes'],
                         wire_delta_bytes=info['wire_bytes'] - reference['wire_bytes'],
                         baseline_kv_mae=reference['kv_mae'],
-                        baseline_wire_format=reference['wire_format'], **info)), flush=True)
+                        baseline_wire_format=reference['wire_format'],
+                        baseline_tensors=reference['tensors'], **info)), flush=True)
                 del payload, restore, kv, frames, scales, cdf, parts, symbols, max_key, max_value
             del blob
             print(f'Whole {kind}/{case_id}: all levels complete', file=sys.stderr, flush=True)
@@ -314,7 +319,7 @@ def verify(args):
         return
     if args.mistral:
         conditions = (product(cfg['ttft']['bandwidth_gbps'], MODES) if args.sweep else
-                      [(args.bandwidth, args.mode)])
+                      args.condition or [(args.bandwidth, args.mode)])
         untimed_comparisons = dict(comparisons)
         warmup, repeats = cfg['ttft']['warmup'], cfg['ttft']['repeats']
         for bandwidth, mode in conditions:
@@ -351,12 +356,37 @@ def main():
     parser.add_argument('--bandwidth', type=float, choices=bandwidths, default=10)
     parser.add_argument('--mode', choices=MODES, default='chunk_serial')
     parser.add_argument('--sweep', action='store_true', help='measure every configured bandwidth and mode')
+    parser.add_argument('--condition', nargs=2, action='append', metavar=('GBPS', 'MODE'),
+                        help='measure only these repeatable Mistral bandwidth and mode pairs')
+    parser.add_argument('--whole-keys', type=Path,
+                        help='JSON list of kind/case_id/method keys to check in whole mode')
     parser.add_argument('--expect-shared-cdf', action='store_true')
     parser.add_argument('--source', type=Path, default=ROOT)
     parser.add_argument('--write-reference', type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.sweep and not args.mistral:
         parser.error('--sweep requires --mistral')
+    if args.condition:
+        if not args.mistral or args.sweep:
+            parser.error('--condition requires --mistral without --sweep')
+        supported = {(str(float(bw)), mode): (bw, mode) for bw, mode in product(bandwidths, MODES)}
+        try:
+            args.condition = [supported[str(float(bw)), mode] for bw, mode in args.condition]
+        except (KeyError, ValueError):
+            parser.error('--condition must name a configured bandwidth and chunk mode')
+    whole_keys_path = args.whole_keys
+    if whole_keys_path:
+        if not args.whole:
+            parser.error('--whole-keys requires --whole')
+        keys = json.loads(whole_keys_path.read_text(encoding='utf8'))
+        if not isinstance(keys, list) or not keys or not all(isinstance(key, str) for key in keys):
+            parser.error('--whole-keys must contain a nonempty JSON list of strings')
+        selected = json.loads(SELECTION.read_text(encoding='utf8'))
+        valid = {f'{kind}/{case["case_id"]}/cachegen{level}'
+                 for kind in ('quality', 'controlled') for case in selected[kind] for level in (1, 2, 3)}
+        args.whole_keys = set(keys)
+        if len(args.whole_keys) != len(keys) or not args.whole_keys <= valid:
+            parser.error('--whole-keys contains duplicate or unknown keys')
     args.source = args.source.resolve()
     if args.write_reference:
         verify(args)
@@ -375,6 +405,8 @@ def main():
                    '--write-reference', str(args.reference)]
         if args.whole:
             command.append('--whole')
+            if whole_keys_path:
+                command.extend(['--whole-keys', str(whole_keys_path.resolve())])
         else:
             command.extend(['--mistral'] if args.mistral else ['--geometry', args.geometry])
         subprocess.run(command, check=True, stdout=sys.stderr)

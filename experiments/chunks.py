@@ -2,7 +2,7 @@
 import hashlib
 import json
 import struct
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property
 from dataclasses import asdict
 import torch
@@ -13,12 +13,16 @@ MAGIC = b'CGV3'
 from lmcache.storage_backend.serde.cachegen_basics import (
     CACHEGEN_SAFE_ENCODE_TOKENS as INTERNAL_SEGMENT_TOKENS,
     CACHEGEN_GPU_MAX_TOKENS_PER_CHUNK as KERNEL_MAX_SEGMENT_TOKENS,
+    _HEADER as CGF1_HEADER,
+    _SEGMENT as CGF1_SEGMENT,
 )
 
 
-def frame(payload, metadata):
+def frame(payload, metadata, *, metadata_size=None):
     meta = {**metadata, 'payload_bytes': len(payload)}
     encoded = json.dumps(meta, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    if metadata_size is not None:
+        encoded = encoded.ljust(metadata_size, b' ')
     return HEADER.pack(MAGIC, len(encoded), len(payload)) + encoded + payload
 
 
@@ -60,14 +64,15 @@ class PreparedChunk:
 
 
 def prepare_chunk(engine, ids, blob, method, index, start, end, *,
-                  context=None, cdf=None, setup_seconds=0.):
+                  context=None, cdf=None, setup_seconds=0., include_cdf=None):
     if method == 'text':
         payload, seconds = timed(lambda: engine.text_payload(ids[start:end]))
         restore = engine.restore_text
-    elif context is not None:
+    elif context is not None or include_cdf is not None:
         encoder, decoder = engine.codec(end - start, int(method[-1]))
         payload, seconds = timed(lambda: encoder.to_bytes(
-            blob[:, :, :, start:end, :], cdf=cdf, include_cdf=index == 0))
+            blob[:, :, :, start:end, :], cdf=cdf,
+            include_cdf=index == 0 if include_cdf is None else include_cdf))
         restore = decoder.from_bytes
     else:
         payload, seconds, restore = engine.encode(blob[:, :, :, start:end, :], method)
@@ -83,6 +88,32 @@ def prepare_chunk(engine, ids, blob, method, index, start, end, *,
     meta['payload_bytes'] = len(payload)
     return PreparedChunk(index, start, end, method, wire, restore,
                          seconds + frame_seconds + setup_seconds, meta, len(ids), context)
+
+
+def reference_cdf_chunk(packet):
+    """Derive the external-CDF variant from an already encoded inline CGF1 frame."""
+    _, metadata_size, _ = HEADER.unpack_from(packet.wire)
+    metadata, payload = unframe(packet.wire)
+    header = list(CGF1_HEADER.unpack_from(payload))
+    magic, version, _, width, flags, layers, heads, dim, bins, _, count = header
+    body_start = CGF1_HEADER.size + count * CGF1_SEGMENT.size
+    cdf_bytes = 4 * layers * heads * dim * bins
+    if ((magic, version, flags) != (b'CGF1', 1, 1) or width not in (1, 4) or
+            not cdf_bytes or cdf_bytes % width or body_start + cdf_bytes >= len(payload)):
+        raise ValueError('Expected a complete inline CGF1 frame')
+    header[4] = 0
+    prefix = bytearray(CGF1_HEADER.pack(*header))
+    for start in range(CGF1_HEADER.size, body_start, CGF1_SEGMENT.size):
+        tokens, offset, length = CGF1_SEGMENT.unpack_from(payload, start)
+        prefix.extend(CGF1_SEGMENT.pack(tokens, offset - cdf_bytes, length))
+    payload = b''.join((prefix, payload[body_start + cdf_bytes:]))
+    metadata['payload_bytes'] = len(payload)
+    # Padding the shorter metadata keeps the wire delta equal to the CDF size
+    # even when removing the CDF changes the digit count of payload_bytes.
+    wire = frame(payload, metadata, metadata_size=metadata_size)
+    if len(packet.wire) - len(wire) != cdf_bytes:
+        raise ValueError('Reference frame size differs from inline size minus CDF')
+    return replace(packet, wire=wire, metadata=metadata), cdf_bytes
 
 
 def prepare(engine, ids, blob, method, chunk_size):
@@ -119,7 +150,7 @@ def _append(merged, decoded, start, end, total):
     return prefix
 
 
-def restore_chunk(engine, prepared, wire, merged):
+def restore_chunk(engine, prepared, wire, merged, *, context=None, first=None):
     meta, payload = unframe(wire)
     if meta != prepared.metadata:
         raise ValueError('Chunk order, token range, method or shape differs')
@@ -132,10 +163,12 @@ def restore_chunk(engine, prepared, wire, merged):
             raise ValueError('Text chunk token count differs')
         result = engine.prefill(ids, merged)
     else:
-        if prepared.context is None:
+        context = prepared.context if context is None else context
+        if context is None:
             decoded = prepared.restore(payload)
         else:
-            decoded = prepared.restore(payload, context=prepared.context, first=prepared.index == 0)
+            decoded = prepared.restore(payload, context=context,
+                                       first=prepared.index == 0 if first is None else first)
         if list(decoded.shape) != meta['shape']:
             raise ValueError('Decoded chunk geometry differs')
         result = _append(merged, decoded, prepared.start, prepared.end,

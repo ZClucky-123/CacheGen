@@ -1,0 +1,73 @@
+{
+  "main": {
+    "archive_sha256": "fe2ed39fbdfe9d9bfb1b8999404de7ede8f8b55ecb3c551587a50a129baed755",
+    "revision": "9c33697195c79370d7d2985fc6e6ab33cd7287c0",
+    "driver": "0498e924f558f4e58e82127f990249de7088beff58c0a83f523c922cc2688e3d",
+    "documents": 50,
+    "blocks": [
+      "V2",
+      "X1",
+      "X2",
+      "X3",
+      "Y1",
+      "X4",
+      "X5",
+      "X6",
+      "Y2",
+      "Y3",
+      "Y4"
+    ],
+    "units": 1105,
+    "coverage": {
+      "codec": 5460,
+      "ttft": 21875
+    },
+    "ttft_measured": {
+      "V2": 3625,
+      "X1": 1000,
+      "X2": 1000,
+      "X3": 1000,
+      "X4": 1000,
+      "X5": 1000,
+      "X6": 1000,
+      "Y1": 1500,
+      "Y2": 1500,
+      "Y3": 1500,
+      "Y4": 1500
+    },
+    "ttft_warmup": 6250,
+    "codec_reference_groups": 315,
+    "nontext_token_disagreements": 0,
+    "elapsed_s": 25640.54,
+    "termination": "reserve_closeout",
+    "fixed_calibration": 4.800016452092677
+  },
+  "smoke": {
+    "archive_sha256": "d1a11427218b047d7abdf49faf96df836a031d77d26fc22c63073183f999cc64",
+    "revision": "9c33697195c79370d7d2985fc6e6ab33cd7287c0",
+    "driver": "0498e924f558f4e58e82127f990249de7088beff58c0a83f523c922cc2688e3d",
+    "documents": 50,
+    "blocks": [
+      "V2",
+      "X1",
+      "Y1"
+    ],
+    "units": 26,
+    "coverage": {
+      "codec": 42,
+      "ttft": 122
+    },
+    "ttft_measured": {
+      "V2": 51,
+      "X1": 4,
+      "Y1": 6
+    },
+    "ttft_warmup": 61,
+    "codec_reference_groups": 6,
+    "nontext_token_disagreements": 0,
+    "elapsed_s": 210.77,
+    "termination": "matrix_exhausted",
+    "fixed_calibration": 4.970588219817728
+  },
+  "identity_match": true
+}

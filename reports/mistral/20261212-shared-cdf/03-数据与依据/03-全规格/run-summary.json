@@ -1,0 +1,121 @@
+{
+  "protocol": "cachegen-shared-v3",
+  "status": "completed",
+  "started_utc": "2026-12-11T12:27:29.283002+00:00",
+  "finished_utc": "2026-12-12T03:07:04.301782+00:00",
+  "jobs": [
+    {
+      "name": "quality",
+      "kind": "quality",
+      "status": "completed",
+      "started_utc": "2026-12-11T12:32:24.034474+00:00",
+      "observations": 1020,
+      "finished_utc": "2026-12-11T13:04:50.663234+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "ttft",
+      "kind": "ttft",
+      "status": "completed",
+      "started_utc": "2026-12-11T13:04:50.695655+00:00",
+      "observations": 9450,
+      "finished_utc": "2026-12-12T00:26:28.277131+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "adaptive-scale-1-slo-0.2",
+      "kind": "adaptive",
+      "scale": 1,
+      "slo": 0.2,
+      "status": "completed",
+      "started_utc": "2026-12-12T00:26:28.299962+00:00",
+      "observations": 525,
+      "finished_utc": "2026-12-12T00:45:30.540520+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "adaptive-scale-1-slo-0.5",
+      "kind": "adaptive",
+      "scale": 1,
+      "slo": 0.5,
+      "status": "completed",
+      "started_utc": "2026-12-12T00:45:30.562872+00:00",
+      "observations": 525,
+      "finished_utc": "2026-12-12T01:04:33.151088+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "adaptive-scale-0.01-slo-0.2",
+      "kind": "adaptive",
+      "scale": 0.01,
+      "slo": 0.2,
+      "status": "completed",
+      "started_utc": "2026-12-12T01:04:33.175672+00:00",
+      "observations": 525,
+      "finished_utc": "2026-12-12T02:01:50.190021+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "adaptive-scale-0.01-slo-0.5",
+      "kind": "adaptive",
+      "scale": 0.01,
+      "slo": 0.5,
+      "status": "completed",
+      "started_utc": "2026-12-12T02:01:50.214816+00:00",
+      "observations": 525,
+      "finished_utc": "2026-12-12T03:02:14.927250+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "ablation",
+      "kind": "ablation",
+      "status": "completed",
+      "started_utc": "2026-12-12T03:02:14.949769+00:00",
+      "observations": 24,
+      "finished_utc": "2026-12-12T03:06:17.716472+00:00",
+      "exit_code": 0
+    }
+  ],
+  "expected_observations": 12594,
+  "exit_code": 0,
+  "git_head": "9c33697195c79370d7d2985fc6e6ab33cd7287c0",
+  "config_sha256": "bed02eb23a62264611695cc555bdb579f92872ed09b8e60a92eddc6ad51e5768",
+  "selection_sha256": "1878730619ae268d37e58b44d1f045e0e98e5d5d2721008ad0cbe4908bd5acd5",
+  "runtime": {
+    "packages": {
+      "torch": "2.3.1+cu121",
+      "transformers": "4.42.3",
+      "numpy": "1.26.4",
+      "fschat": "0.2.36",
+      "accelerate": "0.32.1",
+      "lmcache": "0.1",
+      "torchac": "0.9.3",
+      "torchac_cuda": "0.0.0",
+      "matplotlib": "3.8.4"
+    },
+    "python": "3.10.12",
+    "cuda": "12.1",
+    "gpu_name": "NVIDIA GeForce RTX 4090 D",
+    "capability": [
+      8,
+      9
+    ],
+    "driver": "580.105.08",
+    "visible_devices": "all",
+    "codec_binary_sha256": "df0b6c1320305e5084029f8ab31fb22bfbd25acab8ee5e20b11e14a4d8b6819b",
+    "threads": 8,
+    "cpu": "x86_64",
+    "cpu_quota": "1000000 100000",
+    "memory_limit": "32212254720",
+    "tf32_matmul": false,
+    "fp16_reduced_precision_reduction": false,
+    "bf16_reduced_precision_reduction": true,
+    "sdpa_backends": {
+      "flash": false,
+      "memory_efficient": true,
+      "math": false
+    },
+    "cublas_workspace_config": null,
+    "deterministic_algorithms": false
+  }
+}

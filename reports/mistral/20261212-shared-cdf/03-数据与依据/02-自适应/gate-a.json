@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "checks": {
+    "1": "pass",
+    "2": "pass",
+    "3": "pass",
+    "4": "pass",
+    "5": "pass",
+    "6": "pass",
+    "7": "pass"
+  },
+  "fixed2_reduction": 0.4138164941695166,
+  "fixed2_acceptance": [
+    0.25,
+    0.5
+  ],
+  "source_hashes_matched": 113,
+  "observations_per_side": 7,
+  "variant_pairs": 12,
+  "ttft_conditions": 3,
+  "whole_records": 20
+}

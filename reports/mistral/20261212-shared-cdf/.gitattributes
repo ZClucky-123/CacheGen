@@ -1,0 +1,7 @@
+*.jsonl -text whitespace=cr-at-eol
+*.csv -text -whitespace
+SHA256SUMS text eol=lf
+*.json -text whitespace=cr-at-eol
+*.gz binary
+*.docx binary
+*.png binary

@@ -1,0 +1,14 @@
+CacheGen 三级补充实验 V2.1
+
+组内分享
+Word 报告包含实验验收、分块大小、分组、语料、固定表、性能交叉点和独立消融。四张 PNG 可单独用于汇报。图 1 和图 2 采用逐文档中位数，图 3 比较每格 50 次正式回放的中位 TTFT，图 4 对各带宽的中位 TTFT 降幅取中位数。
+
+结果文件
+audit.json    正式包及冒烟包本地校验记录，含本地归档 SHA-256。服务器未额外提供整包哈希，归档采用 gzip 校验、任务矩阵、输入指纹与本地驱动指纹核验。
+codec-details.jsonl    5,460 组，按文档、上下文长度、档位、块长、共享范围和策略标识。encode_ms 与 restore_ms 为三次正式计时中位数。
+codec-pairs.jsonl    1,575 组，含 1,260 个多块配对、315 个单块端点。相同输入下逐块独立与上下文共享的字节差异。256-token 另含已预置模型表和全段表重复发送对照。fixed_minus_shared_B 为固定表在线字节减共享表字节，负数表示固定表更小。first_fixed_B 为实测在线字节加一张固定表的推算值。
+V2-ttft.jsonl    145 个条件。每格 5 篇 × 5 次正式回放，时间与字节分别汇总为中位数与均值。
+X-vs-text.jsonl    90 个条件。control 为整块文本，test 为共享 CDF 三级流水线之一。速度比为对照组 TTFT 中位数除以实验组 TTFT 中位数。文档级配对使用 LongChat 10–19。
+Y-cdf-only.jsonl    60 个条件。control 为同一实现里的逐块独立表，test 为上下文共享表。每格各侧 10 篇 × 5 次。paired_wins 表示逐文档逐次配对中共享表 TTFT 更低的次数。两系列的 doc_ratios 按 longchat-10 到 longchat-19 排列。
+
+可用本目录的 records.jsonl.gz 复核实测结果。audit.json 中的 archive_sha256 指原始服务器归档，仓库中的压缩观测使用独立的 SHA256SUMS 清单。

@@ -1,0 +1,16 @@
+{"block": "V2", "status": "estimate", "minutes_low": 159.0068936908501, "minutes_mid": 240.06576340221545, "minutes_high": 321.1246331135808, "ttft_formal": 3625}
+{"block": "X1", "status": "estimate", "minutes_low": 16.36108372921202, "minutes_mid": 21.451354661515023, "minutes_high": 26.541625593818026, "ttft_formal": 1000}
+{"block": "X2", "status": "estimate", "minutes_low": 19.36782604929442, "minutes_mid": 25.20978256161802, "minutes_high": 31.051739073941626, "ttft_formal": 1000}
+{"block": "X3", "status": "estimate", "minutes_low": 14.557038337162576, "minutes_mid": 19.19629792145322, "minutes_high": 23.835557505743864, "ttft_formal": 1000}
+{"block": "Y1", "status": "estimate", "minutes_low": 29.092168175057516, "minutes_mid": 37.3652102188219, "minutes_high": 45.63825226258628, "ttft_formal": 1500}
+{"block": "X4", "status": "estimate", "minutes_low": 13.354341409129612, "minutes_mid": 17.692926761412014, "minutes_high": 22.03151211369442, "ttft_formal": 1000}
+{"block": "X5", "status": "estimate", "minutes_low": 25.381310689459227, "minutes_mid": 32.72663836182403, "minutes_high": 40.07196603418884, "ttft_formal": 1000}
+{"block": "X6", "status": "estimate", "minutes_low": 11.850970249088412, "minutes_mid": 15.813712811360515, "minutes_high": 19.77645537363262, "ttft_formal": 1000}
+{"block": "Y2", "status": "estimate", "minutes_low": 36.950694062798036, "minutes_mid": 47.18836757849755, "minutes_high": 57.42604109419705, "ttft_formal": 1500}
+{"block": "Y3", "status": "estimate", "minutes_low": 24.377052642413204, "minutes_mid": 31.471315803016505, "minutes_high": 38.56557896361981, "ttft_formal": 1500}
+{"block": "Y4", "status": "estimate", "minutes_low": 21.23364228731699, "minutes_mid": 27.542052859146235, "minutes_high": 33.85046343097548, "ttft_formal": 1500}
+{"block": "Y5", "status": "estimate", "minutes_low": 52.66774583827909, "minutes_mid": 66.83468229784887, "minutes_high": 81.00161875741864, "ttft_formal": 1500}
+{"block": "Y6", "status": "estimate", "minutes_low": 17.304379343446726, "minutes_mid": 22.630474179308408, "minutes_high": 27.956569015170093, "ttft_formal": 1500}
+{"block": "X7", "status": "estimate", "minutes_low": 17.649687580675902, "minutes_mid": 23.062109475844878, "minutes_high": 28.474531371013853, "ttft_formal": 1000}
+{"block": "X8", "status": "estimate", "minutes_low": 15.358836289184548, "minutes_mid": 20.198545361480683, "minutes_high": 25.03825443377682, "ttft_formal": 1000}
+{"block": "close", "status": "estimate", "minutes_low": 15, "minutes_mid": 20.0, "minutes_high": 25, "ttft_formal": null}

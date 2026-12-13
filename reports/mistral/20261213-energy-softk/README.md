@@ -1,5 +1,7 @@
 # CacheGen 系统优化与同码流质量校正
 
+[两套实验驱动及复现说明](../../../tools/reproduction/) · [energy_softK 核心实现](../../../tools/reproduction/quality-night/centers.py) · [实测校准表](evidence/centers.pt)
+
 2026-12-13 更新。先读 [12 页组内联合总结](CacheGen-系统与质量联合总结.docx)，讲解顺序见 [15 分钟大纲与答辩提示](PPT大纲与讲述提示.md)。
 
 ![四条研究分支](figures/00-roadmap.png)

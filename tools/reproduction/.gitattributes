@@ -1,0 +1,3 @@
+# Preserve the archived drivers and their signed-off input bytes on every platform.
+quality-night/** -text -whitespace
+server-v21/** -text -whitespace

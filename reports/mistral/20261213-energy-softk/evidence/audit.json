@@ -1,0 +1,50 @@
+{
+  "status": {
+    "budget_hours": 8.0,
+    "completed": 654,
+    "delta_nll": {
+      "1024": 0.008816498517990112,
+      "2048": 0.01435681413859129,
+      "4096": 0.014891739143058658
+    },
+    "finished": 1797103211.8861485,
+    "gates": {
+      "1024": "pass",
+      "2048": "pass",
+      "4096": "pass"
+    },
+    "phase": "timing_extension",
+    "pid": 139068,
+    "primary": "energy_softK",
+    "reason": "matrix exhausted",
+    "started": 1797091045.8634589,
+    "status": "completed",
+    "updated": 1797103211.8861625
+  },
+  "archive_sha256": "e0b9d5a84021fcb6d69abaa47f5c4bca0950db6d5b0486712053c5e5f7a9e402",
+  "driver_identity": "1313c641c0424b8eba3dcfdf43798552cddbebca37a5eec757838849b543d7e6",
+  "cases": {
+    "development": 30,
+    "ablation": 60,
+    "frozen": 60,
+    "controlled": 90,
+    "triviaqa": 20,
+    "holdout": 30,
+    "narrative": 60,
+    "extensions": 30
+  },
+  "raw_records": 16741,
+  "matched_prior_records": 680,
+  "matches_cachegen1_payload": 5660,
+  "all_candidate_nll_pass": 7,
+  "confirmed_all_gates": [
+    "energy_softK",
+    "scale_softK",
+    "energy_softKV",
+    "static_softK"
+  ],
+  "formal_replays": 8100,
+  "timing_cells": 54,
+  "wins_vs_second": 54,
+  "faster_than_original": 0
+}

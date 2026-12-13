@@ -1,0 +1,3 @@
+evidence/** -text -whitespace
+*.docx binary
+*.png binary

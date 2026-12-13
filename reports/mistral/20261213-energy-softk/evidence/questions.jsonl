@@ -1,0 +1,22 @@
+{"split": "controlled", "method": "raw", "count": 90, "em": 1.0, "f1": 1.0, "changed_ids": 59, "improved": [], "regressed": []}
+{"split": "controlled", "method": "cachegen1", "count": 90, "em": 1.0, "f1": 1.0, "changed_ids": 0, "improved": [], "regressed": []}
+{"split": "controlled", "method": "cachegen2", "count": 90, "em": 1.0, "f1": 1.0, "changed_ids": 54, "improved": [], "regressed": []}
+{"split": "controlled", "method": "cachegen3", "count": 90, "em": 1.0, "f1": 1.0, "changed_ids": 55, "improved": [], "regressed": []}
+{"split": "controlled", "method": "energy_softK", "count": 90, "em": 1.0, "f1": 1.0, "changed_ids": 35, "improved": [], "regressed": []}
+{"split": "controlled", "method": "static_K", "count": 90, "em": 1.0, "f1": 1.0, "changed_ids": 79, "improved": [], "regressed": []}
+{"split": "controlled", "method": "scale_K", "count": 90, "em": 1.0, "f1": 1.0, "changed_ids": 79, "improved": [], "regressed": []}
+{"split": "controlled", "method": "scale_KV", "count": 90, "em": 1.0, "f1": 1.0, "changed_ids": 83, "improved": [], "regressed": []}
+{"split": "controlled", "method": "scale_softK", "count": 90, "em": 1.0, "f1": 1.0, "changed_ids": 40, "improved": [], "regressed": []}
+{"split": "controlled", "method": "energy_softKV", "count": 90, "em": 1.0, "f1": 1.0, "changed_ids": 40, "improved": [], "regressed": []}
+{"split": "controlled", "method": "static_softK", "count": 90, "em": 1.0, "f1": 1.0, "changed_ids": 36, "improved": [], "regressed": []}
+{"split": "triviaqa", "method": "raw", "count": 20, "em": 0.8, "f1": 0.8333333333333334, "changed_ids": 15, "improved": ["tqa-29"], "regressed": []}
+{"split": "triviaqa", "method": "cachegen1", "count": 20, "em": 0.75, "f1": 0.7833333333333333, "changed_ids": 0, "improved": [], "regressed": []}
+{"split": "triviaqa", "method": "cachegen2", "count": 20, "em": 0.75, "f1": 0.7833333333333333, "changed_ids": 12, "improved": ["tqa-29"], "regressed": ["tqa-32"]}
+{"split": "triviaqa", "method": "cachegen3", "count": 20, "em": 0.75, "f1": 0.7833333333333333, "changed_ids": 12, "improved": ["tqa-29"], "regressed": ["tqa-32"]}
+{"split": "triviaqa", "method": "energy_softK", "count": 20, "em": 0.75, "f1": 0.7833333333333333, "changed_ids": 5, "improved": [], "regressed": []}
+{"split": "triviaqa", "method": "static_K", "count": 20, "em": 0.85, "f1": 0.8833333333333333, "changed_ids": 13, "improved": ["tqa-22", "tqa-29"], "regressed": []}
+{"split": "triviaqa", "method": "scale_K", "count": 20, "em": 0.85, "f1": 0.8833333333333333, "changed_ids": 12, "improved": ["tqa-22", "tqa-29"], "regressed": []}
+{"split": "triviaqa", "method": "scale_KV", "count": 20, "em": 0.85, "f1": 0.8833333333333333, "changed_ids": 15, "improved": ["tqa-22", "tqa-29"], "regressed": []}
+{"split": "triviaqa", "method": "scale_softK", "count": 20, "em": 0.75, "f1": 0.7833333333333333, "changed_ids": 6, "improved": [], "regressed": []}
+{"split": "triviaqa", "method": "energy_softKV", "count": 20, "em": 0.75, "f1": 0.7833333333333333, "changed_ids": 9, "improved": [], "regressed": []}
+{"split": "triviaqa", "method": "static_softK", "count": 20, "em": 0.75, "f1": 0.7833333333333333, "changed_ids": 5, "improved": [], "regressed": []}

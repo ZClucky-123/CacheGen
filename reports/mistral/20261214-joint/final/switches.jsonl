@@ -1,0 +1,2 @@
+{"key": "adaptive-scale-1-slo-0.2/fact-3-1024-start/4/2/adaptive/current_trace/chunk-256", "system": [3, 2, 2, 3], "joint": [3, 3, 3, 3], "system_ms": 198.5953338444233, "joint_ms": 165.37498636171222}
+{"key": "adaptive-scale-1-slo-0.2/fact-4-1024-middle/1/1/adaptive/current_trace/chunk-256", "system": [3, 1, 3, 3], "joint": [3, 2, 3, 3], "system_ms": 160.47698119655252, "joint_ms": 168.71973406523466}

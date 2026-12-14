@@ -1,0 +1,18 @@
+{"method": "cachegen1", "kind": "controlled", "n": 90, "unchanged": {"bytes": 90, "kv_mae": 0, "generated_ids": 55, "em": 90, "f1": 90}, "joint": {"exact": 90.0, "f1": 1.0}, "system": {"exact": 90.0, "f1": 1.0}}
+{"method": "cachegen1", "kind": "quality", "n": 60, "unchanged": {"bytes": 60, "kv_mae": 0, "token_nll": 0, "scored_ids": 60, "nll": 0}}
+{"method": "cachegen1", "kind": "triviaqa", "n": 20, "unchanged": {"bytes": 20, "kv_mae": 0, "generated_ids": 15, "em": 20, "f1": 20}, "joint": {"exact": 15.0, "f1": 0.7833333333333333}, "system": {"exact": 15.0, "f1": 0.7833333333333333}}
+{"method": "cachegen2", "kind": "controlled", "n": 90, "unchanged": {"bytes": 90, "kv_mae": 90, "generated_ids": 90, "em": 90, "f1": 90}, "joint": {"exact": 90.0, "f1": 1.0}, "system": {"exact": 90.0, "f1": 1.0}}
+{"method": "cachegen2", "kind": "quality", "n": 60, "unchanged": {"bytes": 60, "kv_mae": 60, "token_nll": 60, "scored_ids": 60, "nll": 60}}
+{"method": "cachegen2", "kind": "triviaqa", "n": 20, "unchanged": {"bytes": 20, "kv_mae": 20, "generated_ids": 20, "em": 20, "f1": 20}, "joint": {"exact": 15.0, "f1": 0.7833333333333333}, "system": {"exact": 15.0, "f1": 0.7833333333333333}}
+{"method": "cachegen3", "kind": "controlled", "n": 90, "unchanged": {"bytes": 90, "kv_mae": 90, "generated_ids": 90, "em": 90, "f1": 90}, "joint": {"exact": 90.0, "f1": 1.0}, "system": {"exact": 90.0, "f1": 1.0}}
+{"method": "cachegen3", "kind": "quality", "n": 60, "unchanged": {"bytes": 60, "kv_mae": 60, "token_nll": 60, "scored_ids": 60, "nll": 60}}
+{"method": "cachegen3", "kind": "triviaqa", "n": 20, "unchanged": {"bytes": 20, "kv_mae": 20, "generated_ids": 20, "em": 20, "f1": 20}, "joint": {"exact": 15.0, "f1": 0.7833333333333333}, "system": {"exact": 15.0, "f1": 0.7833333333333333}}
+{"method": "raw", "kind": "controlled", "n": 90, "unchanged": {"bytes": 90, "kv_mae": 90, "generated_ids": 90, "em": 90, "f1": 90}, "joint": {"exact": 90.0, "f1": 1.0}, "system": {"exact": 90.0, "f1": 1.0}}
+{"method": "raw", "kind": "quality", "n": 60, "unchanged": {"bytes": 60, "kv_mae": 60, "token_nll": 60, "scored_ids": 60, "nll": 60}}
+{"method": "raw", "kind": "triviaqa", "n": 20, "unchanged": {"bytes": 20, "kv_mae": 20, "generated_ids": 20, "em": 20, "f1": 20}, "joint": {"exact": 16.0, "f1": 0.8333333333333334}, "system": {"exact": 16.0, "f1": 0.8333333333333334}}
+{"method": "uniform4", "kind": "controlled", "n": 90, "unchanged": {"bytes": 90, "kv_mae": 90, "generated_ids": 90, "em": 90, "f1": 90}, "joint": {"exact": 90.0, "f1": 1.0}, "system": {"exact": 90.0, "f1": 1.0}}
+{"method": "uniform4", "kind": "quality", "n": 60, "unchanged": {"bytes": 60, "kv_mae": 60, "token_nll": 60, "scored_ids": 60, "nll": 60}}
+{"method": "uniform4", "kind": "triviaqa", "n": 20, "unchanged": {"bytes": 20, "kv_mae": 20, "generated_ids": 20, "em": 20, "f1": 20}, "joint": {"exact": 15.0, "f1": 0.7833333333333333}, "system": {"exact": 15.0, "f1": 0.7833333333333333}}
+{"method": "uniform8", "kind": "controlled", "n": 90, "unchanged": {"bytes": 90, "kv_mae": 90, "generated_ids": 90, "em": 90, "f1": 90}, "joint": {"exact": 90.0, "f1": 1.0}, "system": {"exact": 90.0, "f1": 1.0}}
+{"method": "uniform8", "kind": "quality", "n": 60, "unchanged": {"bytes": 60, "kv_mae": 60, "token_nll": 60, "scored_ids": 60, "nll": 60}}
+{"method": "uniform8", "kind": "triviaqa", "n": 20, "unchanged": {"bytes": 20, "kv_mae": 20, "generated_ids": 20, "em": 20, "f1": 20}, "joint": {"exact": 16.0, "f1": 0.8333333333333334}, "system": {"exact": 16.0, "f1": 0.8333333333333334}}

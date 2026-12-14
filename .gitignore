@@ -101,3 +101,7 @@ results/mistral/minimal/*
 # Canonical SQLite databases are archived after checkpoint; sidecars are transient.
 **/records.sqlite3-wal
 **/records.sqlite3-shm
+
+# Verified phase 1 and joint E/C1/C2 evidence, 2026-12-14.
+!/reports/mistral/20261214-joint/
+!/reports/mistral/20261214-joint/**

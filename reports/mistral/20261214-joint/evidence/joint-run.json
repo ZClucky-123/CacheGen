@@ -1,0 +1,37 @@
+{
+  "started_utc": "2026-12-13T11:03:01.866804+00:00",
+  "finished_utc": "2026-12-14T01:35:44.113125+00:00",
+  "status": "completed",
+  "exit_code": 0,
+  "expected_observations": 12594,
+  "gpu_name": "NVIDIA GeForce RTX 4090 D",
+  "cpu_quota": "1000000 100000",
+  "memory_limit": "32212254720",
+  "threads": 8,
+  "cuda": "12.1",
+  "driver": "580.105.08",
+  "packages": {
+    "torch": "2.3.1+cu121",
+    "transformers": "4.42.3",
+    "numpy": "1.26.4",
+    "fschat": "0.2.36",
+    "accelerate": "0.32.1",
+    "lmcache": "0.1",
+    "torchac": "0.9.3",
+    "torchac_cuda": "0.0.0",
+    "matplotlib": "3.8.4"
+  },
+  "snapshot": {
+    "role": "joint",
+    "base_commit": "9c33697195c79370d7d2985fc6e6ab33cd7287c0",
+    "variant": "shared-cdf-energy-softK-v1",
+    "driver": "0f2ec2f76dbcf160bd09d94466434627a1dde1b7210cabbae6420a84e67a2de3",
+    "level1_rule": "energy_softK",
+    "table": {
+      "bytes": 18877008,
+      "sha256": "c2e388f976ac5157144e14534cbfe247d92843e167f7885f182943cb7690c14a"
+    }
+  },
+  "selection": "1878730619ae268d37e58b44d1f045e0e98e5d5d2721008ad0cbe4908bd5acd5",
+  "config": "bed02eb23a62264611695cc555bdb579f92872ed09b8e60a92eddc6ad51e5768"
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect width="1280" height="720" fill="white"/>
+<text x="50" y="66" text-anchor="start" font-size="36" fill="#162e46" font-weight="700">4K 同机对照：整块传输也能加速</text>
+<text x="50" y="110" text-anchor="start" font-size="22" fill="#465f72" font-weight="400">A1  ·  10 Gbps  ·  10 篇 LongChat × 10 次正式回放  ·  TTFT 中位数，单位 ms</text>
+<text x="50" y="179" text-anchor="start" font-size="26" fill="#162e46" font-weight="700">整块传输</text>
+<text x="50" y="245" text-anchor="start" font-size="22" fill="#162e46" font-weight="400">原版二档</text>
+<rect x="160" y="221" width="343.5044778510928" height="30" rx="3" fill="#a1b5c8"/>
+<text x="515.5044778510928" y="245" text-anchor="start" font-size="21" fill="#162e46" font-weight="600">429.38</text>
+<text x="50" y="321" text-anchor="start" font-size="22" fill="#162e46" font-weight="400">原版一档</text>
+<rect x="160" y="297" width="273.6434079706669" height="30" rx="3" fill="#a1b5c8"/>
+<text x="445.6434079706669" y="321" text-anchor="start" font-size="21" fill="#162e46" font-weight="600">342.05</text>
+<text x="50" y="397" text-anchor="start" font-size="22" fill="#162e46" font-weight="400">系统二档</text>
+<rect x="160" y="373" width="149.70397725701332" height="30" rx="3" fill="#3167a5"/>
+<text x="321.7039772570133" y="397" text-anchor="start" font-size="21" fill="#162e46" font-weight="600">187.13</text>
+<text x="50" y="473" text-anchor="start" font-size="22" fill="#162e46" font-weight="400">系统一档</text>
+<rect x="160" y="449" width="136.47026233375072" height="30" rx="3" fill="#3167a5"/>
+<text x="308.4702623337507" y="473" text-anchor="start" font-size="21" fill="#162e46" font-weight="600">170.59</text>
+<text x="50" y="549" text-anchor="start" font-size="22" fill="#162e46" font-weight="400">校正一档</text>
+<rect x="160" y="525" width="145.22830098867416" height="30" rx="3" fill="#007667"/>
+<text x="317.22830098867416" y="549" text-anchor="start" font-size="21" fill="#162e46" font-weight="600">181.54</text>
+<text x="654" y="179" text-anchor="start" font-size="26" fill="#162e46" font-weight="700">分块流水线</text>
+<text x="654" y="245" text-anchor="start" font-size="22" fill="#162e46" font-weight="400">原版二档</text>
+<rect x="764" y="221" width="357.41518158465624" height="30" rx="3" fill="#a1b5c8"/>
+<text x="1133.4151815846562" y="245" text-anchor="start" font-size="21" fill="#162e46" font-weight="600">446.77</text>
+<text x="654" y="321" text-anchor="start" font-size="22" fill="#162e46" font-weight="400">原版一档</text>
+<rect x="764" y="297" width="252.9528919607401" height="30" rx="3" fill="#a1b5c8"/>
+<text x="1028.95289196074" y="321" text-anchor="start" font-size="21" fill="#162e46" font-weight="600">316.19</text>
+<text x="654" y="397" text-anchor="start" font-size="22" fill="#162e46" font-weight="400">系统二档</text>
+<rect x="764" y="373" width="128.48677225410938" height="30" rx="3" fill="#3167a5"/>
+<text x="904.4867722541094" y="397" text-anchor="start" font-size="21" fill="#162e46" font-weight="600">160.61</text>
+<text x="654" y="473" text-anchor="start" font-size="22" fill="#162e46" font-weight="400">系统一档</text>
+<rect x="764" y="449" width="116.42072293907404" height="30" rx="3" fill="#3167a5"/>
+<text x="892.420722939074" y="473" text-anchor="start" font-size="21" fill="#162e46" font-weight="600">145.53</text>
+<text x="654" y="549" text-anchor="start" font-size="22" fill="#162e46" font-weight="400">校正一档</text>
+<rect x="764" y="525" width="116.75945222377777" height="30" rx="3" fill="#007667"/>
+<text x="892.7594522237778" y="549" text-anchor="start" font-size="21" fill="#162e46" font-weight="600">145.95</text>
+<line x1="50" y1="642" x2="1225" y2="642" stroke="#e1ebf2" stroke-width="2" stroke-dasharray="none"/>
+<text x="50" y="685" text-anchor="start" font-size="19" fill="#465f72" font-weight="400">灰色为原版，蓝色为系统优化版，绿色在系统一档上校正 K。整块路径无跨块共享。</text>
+</svg>

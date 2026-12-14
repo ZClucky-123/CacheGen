@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><rect width="1280" height="720" fill="white"/>
+<text x="50" y="66" text-anchor="start" font-size="36" fill="#162e46" font-weight="700">校正对续写损失的影响随评分窗口变化</text>
+<text x="50" y="110" text-anchor="start" font-size="22" fill="#465f72" font-weight="400">B1  ·  校正一档减去未校正一档  ·  每个长度 60 组新材料  ·  点为配对均值，线为 95% 区间</text>
+<line x1="319.0" y1="179" x2="319.0" y2="562" stroke="#e1ebf2" stroke-width="2" stroke-dasharray="none"/>
+<text x="319.0" y="600" text-anchor="middle" font-size="19" fill="#465f72" font-weight="400">-0.006</text>
+<line x1="501.0" y1="179" x2="501.0" y2="562" stroke="#e1ebf2" stroke-width="2" stroke-dasharray="none"/>
+<text x="501.0" y="600" text-anchor="middle" font-size="19" fill="#465f72" font-weight="400">-0.004</text>
+<line x1="683.0" y1="179" x2="683.0" y2="562" stroke="#e1ebf2" stroke-width="2" stroke-dasharray="none"/>
+<text x="683.0" y="600" text-anchor="middle" font-size="19" fill="#465f72" font-weight="400">-0.002</text>
+<line x1="865" y1="179" x2="865" y2="562" stroke="#465f72" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="865" y="600" text-anchor="middle" font-size="19" fill="#465f72" font-weight="400">0.000</text>
+<line x1="1047.0" y1="179" x2="1047.0" y2="562" stroke="#e1ebf2" stroke-width="2" stroke-dasharray="none"/>
+<text x="1047.0" y="600" text-anchor="middle" font-size="19" fill="#465f72" font-weight="400">0.002</text>
+<line x1="1229.0" y1="179" x2="1229.0" y2="562" stroke="#e1ebf2" stroke-width="2" stroke-dasharray="none"/>
+<text x="1229.0" y="600" text-anchor="middle" font-size="19" fill="#465f72" font-weight="400">0.004</text>
+<text x="50" y="224" text-anchor="start" font-size="22" fill="#162e46" font-weight="600">2048  ·  32 token</text>
+<line x1="510.9155829095592" y1="217" x2="1041.6658015704404" y2="217" stroke="#3167a5" stroke-width="5" stroke-dasharray="none"/>
+<line x1="510.9155829095592" y1="207" x2="510.9155829095592" y2="227" stroke="#3167a5" stroke-width="3" stroke-dasharray="none"/>
+<line x1="1041.6658015704404" y1="207" x2="1041.6658015704404" y2="227" stroke="#3167a5" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="774.86965931952" cy="217" r="9" fill="#3167a5"/>
+<text x="774.86965931952" y="197" text-anchor="middle" font-size="20" fill="#3167a5" font-weight="700">-0.000990</text>
+<text x="50" y="323" text-anchor="start" font-size="22" fill="#162e46" font-weight="600">2048  ·  128 token</text>
+<line x1="569.4261153042316" y1="316" x2="809.6004788080851" y2="316" stroke="#007667" stroke-width="5" stroke-dasharray="none"/>
+<line x1="569.4261153042316" y1="306" x2="569.4261153042316" y2="326" stroke="#007667" stroke-width="3" stroke-dasharray="none"/>
+<line x1="809.6004788080851" y1="306" x2="809.6004788080851" y2="326" stroke="#007667" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="690.7968445618948" cy="316" r="9" fill="#007667"/>
+<text x="690.7968445618948" y="296" text-anchor="middle" font-size="20" fill="#007667" font-weight="700">-0.001914</text>
+<text x="50" y="422" text-anchor="start" font-size="22" fill="#162e46" font-weight="600">4096  ·  32 token</text>
+<line x1="391.71887510766584" y1="415" x2="1149.6585831604898" y2="415" stroke="#3167a5" stroke-width="5" stroke-dasharray="none"/>
+<line x1="391.71887510766584" y1="405" x2="391.71887510766584" y2="425" stroke="#3167a5" stroke-width="3" stroke-dasharray="none"/>
+<line x1="1149.6585831604898" y1="405" x2="1149.6585831604898" y2="425" stroke="#3167a5" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="784.0255790948868" cy="415" r="9" fill="#3167a5"/>
+<text x="784.0255790948868" y="395" text-anchor="middle" font-size="20" fill="#3167a5" font-weight="700">-0.000890</text>
+<text x="50" y="521" text-anchor="start" font-size="22" fill="#162e46" font-weight="600">4096  ·  128 token</text>
+<line x1="520.4865147173405" y1="514" x2="818.7872025122244" y2="514" stroke="#007667" stroke-width="5" stroke-dasharray="none"/>
+<line x1="520.4865147173405" y1="504" x2="520.4865147173405" y2="524" stroke="#007667" stroke-width="3" stroke-dasharray="none"/>
+<line x1="818.7872025122244" y1="504" x2="818.7872025122244" y2="524" stroke="#007667" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="671.2944094340006" cy="514" r="9" fill="#007667"/>
+<text x="671.2944094340006" y="494" text-anchor="middle" font-size="20" fill="#007667" font-weight="700">-0.002129</text>
+<line x1="50" y1="642" x2="1225" y2="642" stroke="#e1ebf2" stroke-width="2" stroke-dasharray="none"/>
+<text x="50" y="685" text-anchor="start" font-size="19" fill="#465f72" font-weight="400">零线左侧表示校正后损失下降。128 token 包含前 32 token，属于补充分析，质量门仍采用 32 token。</text>
+</svg>
